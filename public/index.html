@@ -99,6 +99,76 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
   /* iOS lastik-bant (rubber-band) kaydırması dokunma olaylarını canvas'tan
      çalabiliyor; sayfa zaten kaydırılmıyor, davranışı tamamen kapatıyoruz. */
   overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+/* Kişi kartı sıcak girişi */
+.kisiGiris{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.kisiGiris .kgBag{font-size:14.5px;line-height:1.5;font-weight:500}
+.kisiGiris .kgOzet{font-size:13px;color:var(--text-soft);margin-top:4px}
+.kisiGiris .kgEylem{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kisiGiris .kgEylem .tbtn{font-size:12.5px;padding:6px 10px}
+/* İRİ YAZI: büyüklerimiz için (ağaçtaki adlar YAZI_K ile ayrıca büyür) */
+:root[data-iri] .inspector,:root[data-iri] #gorevKart,:root[data-iri] #tunelTur,:root[data-iri] #canliPen,
+:root[data-iri] #tunelEkran,:root[data-iri] .rehber,:root[data-iri] #chatPanel,:root[data-iri] .tbtn,
+:root[data-iri] #hint,:root[data-iri] #toast,:root[data-iri] #activeCard{font-size:118%}
+:root[data-iri] .inspector .field input,:root[data-iri] .inspector .field select,:root[data-iri] .kidlist .k{font-size:17px !important}
+:root[data-iri] .inspector h2{font-size:23px}
+#yaziBtn.on{border-color:var(--accent-text);color:var(--accent-text)}
+@media (max-width:640px){ #yaziBtn{display:none} }
+/* CANLI: "şu an burada" hapı + olay akışı paneli */
+@keyframes canliNabiz{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.canliPil{gap:6px;pointer-events:auto}
+.canliNokta{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:canliNabiz 2s infinite;flex:none}
+.canliPil.sessiz .canliNokta{background:var(--muted);animation:none}
+#canliPen{position:fixed;top:62px;right:16px;z-index:18;width:min(360px,92vw);max-height:70vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 16px 50px var(--shadow);padding:14px}
+#canliPen h4{margin:4px 0 8px;font:600 11px "Google Sans Code",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.canliKisi{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px}
+.canliKisi i{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;flex:none}
+.canliOlay{display:flex;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;cursor:pointer}
+.canliOlay:first-of-type{border-top:0}
+.canliOlay small{color:var(--muted);display:block;font-size:11.5px}
+.canliOlay .ik{flex:none;width:26px;text-align:center;font-size:16px}
+@media (max-width:640px){ .canliPil .lbl{display:none}
+  /* alt kartlar dock çubuğunun ÜSTÜNDE dursun */
+  :root #tunelTur,:root #gorevKart,:root #ilkAdim{bottom:calc(env(safe-area-inset-bottom,0px) + 84px);max-height:62vh;overflow:auto} }
+/* ZAMAN TÜNELİ: nesil şeridi + anlatımlı yolculuk */
+#tunelEkran{position:fixed;inset:0;z-index:60;background:var(--overlay);display:flex;flex-direction:column;padding:22px 0 18px;overflow:hidden}
+#tunelEkran .tUst{padding:0 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#tunelEkran h2{margin:0;font-size:24px;letter-spacing:-.4px}
+#tunelEkran .tAlt{color:var(--text-soft);font-size:13.5px;margin-top:4px;max-width:640px;line-height:1.5}
+.tSerit{flex:1;display:flex;gap:14px;overflow-x:auto;padding:22px 22px 10px;scroll-snap-type:x mandatory;align-items:stretch}
+.tKart{flex:0 0 min(270px,78vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:auto}
+.tKart.benim{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tKart .tYil{font:600 30px "Google Sans Code",monospace;letter-spacing:-1px;color:var(--text)}
+.tKart .tYil small{font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.tKart .tNesil{font:600 10.5px "Google Sans Code",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.tKart .tAta{font-weight:700;font-size:15px;color:var(--accent-text);cursor:pointer}
+.tKart .tOlay{border-top:1px dashed var(--line);padding-top:8px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+.tKart .tOlay b{color:var(--text);display:block;font-size:13.5px}
+.tGuven{display:inline-block;font:600 9.5px "Google Sans Code",monospace;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--panel2);color:var(--muted);margin-top:3px}
+.tAlt2{padding:0 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#gorevKart .gSoru{font-size:16.5px;line-height:1.5;margin:6px 0 12px;font-weight:500}
+#gorevKart .gUst{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 11px "Google Sans Code",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+#gorevKart .gBar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:8px}
+#gorevKart .gBar i{display:block;height:100%;background:var(--ok);transition:width .6s}
+#gorevKart .gCevap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#gorevKart input{font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);width:120px}
+#gorevKart .gYuz{width:44px;height:44px;border-radius:50%;flex:none;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:18px}
+@keyframes parla{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.parla{animation:parla 1.4s infinite;border-color:var(--accent) !important;position:relative;z-index:31}
+#ilkAdim .iaNo{font:600 11px "Google Sans Code",monospace;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+#ilkAdim h3{margin:6px 0 4px;font-size:19px;letter-spacing:-.3px}
+#ilkAdim p{margin:0;font-size:14.5px;line-height:1.55;color:var(--text-soft)}
+#tunelTur,#gorevKart,#ilkAdim{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:min(560px,94vw);background:var(--panel);
+  border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 60px var(--shadow);padding:16px 18px 12px;animation:turGir .4s ease}
+@keyframes turGir{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+#tunelTur .tYil{font:600 28px "Google Sans Code",monospace;letter-spacing:-1px}
+#tunelTur .tYil small{font-size:12px;color:var(--muted);letter-spacing:0;margin-left:6px}
+#tunelTur .tCumle{font-size:15.5px;line-height:1.55;margin:4px 0 8px}
+#tunelTur .tDonem{font-size:13px;line-height:1.5;color:var(--text-soft);background:var(--panel2);border-radius:10px;padding:8px 10px}
+#tunelTur .tKontrol{display:flex;align-items:center;gap:8px;margin-top:10px}
+#tunelTur .tNokta{flex:1;display:flex;gap:4px}
+#tunelTur .tNokta i{flex:1;height:3px;border-radius:2px;background:var(--line2)}
+#tunelTur .tNokta i.on{background:var(--accent)}
 /* Sesli komut: dinlerken mikrofon düğmesi nabız atar (görsel geri bildirim) */
 @keyframes micNabiz{0%{box-shadow:0 0 0 0 rgba(220,80,70,.55)}70%{box-shadow:0 0 0 9px rgba(220,80,70,0)}100%{box-shadow:0 0 0 0 rgba(220,80,70,0)}}
 #rehberMic.dinliyor{border-color:var(--danger);animation:micNabiz 1.3s infinite}
@@ -665,6 +735,8 @@ body:has(.inspector.show) #activeCard{display:none !important}
 <div class="topbar">
   <div class="brand"><svg class="logoIsaret" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"> <path d="M10.1 29.9 A23 23 0 0 1 53.9 29.9" stroke-width="1.8" opacity=".45"/> <path d="M32 44 C28.715 41.9 11.852 35.9 10.1 29.9"/><path d="M32 44 C29.975 30.4 19.58 24.4 18.5 18.4"/><path d="M32 44 C32.0 26.0 32.0 20.0 32.0 14.0"/><path d="M32 44 C34.025 30.4 44.42 24.4 45.5 18.4"/><path d="M32 44 C35.285 41.9 52.147999999999996 35.9 53.9 29.9"/> <path d="M32 44 V56"/> <path d="M32 56 C29 58 25 59 21 59 M32 56 C35 58 39 59 43 59"/> </g> <g fill="currentColor"><circle cx="10.1" cy="29.9" r="4.3"/><circle cx="18.5" cy="18.4" r="4.3"/><circle cx="32.0" cy="14.0" r="4.3"/><circle cx="45.5" cy="18.4" r="4.3"/><circle cx="53.9" cy="29.9" r="4.3"/><circle cx="32" cy="56.5" r="3.6"/></g></svg><span id="brandName">soyevrenim<span style="color:var(--muted);font-weight:500">.com</span></span><div class="sub" id="brandSub">Abdurrahman Oğulları · 1615'ten beri</div></div>
   <div class="spacer"></div>
+  <button class="tbtn" id="yaziBtn" title="İri yazı — büyüklerimiz için daha okunaklı" aria-pressed="false" style="pointer-events:auto;font-weight:700;letter-spacing:-.5px">A<span style="font-size:.78em">A</span></button>
+  <button class="tbtn canliPil" id="canliBtn" title="Canlı — şu an burada olanlar ve son olaylar" style="display:none"><span class="canliNokta"></span><span id="canliSay">0</span><span class="lbl"> burada</span></button>
   <div class="search"><input id="q" placeholder="kişi ara…" autocomplete="off"><div class="results" id="res"></div></div>
   <button class="tbtn" id="addBtn">＋<span class="lbl"> Kişi</span></button>
   <button class="tbtn primary" id="exportBtn">↧<span class="lbl"> Dışa aktar</span></button>
@@ -687,6 +759,8 @@ body:has(.inspector.show) #activeCard{display:none !important}
   <div class="sep"></div>
   <button id="statsBtn" title="İstatistikler"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
   <button id="kokenBtn" title="Köken — 1956, Fahri Arslan'ın eseri"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/></svg></button>
+  <button id="tunelBtn" title="Zaman tüneli — 1615'ten bugüne nesil nesil, senin yolculuğun"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg></button>
+  <button id="tamamlaBtn" title="Ağacı birlikte tamamlayalım — sana göre küçük sorular" style="position:relative"><svg viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg><span id="tamamlaRozet" style="display:none;position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 0 0 2px var(--panel)"></span></button>
   <button id="lensBtn" title="Katman / renklendirme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
   <button id="meydanBtn" title="Aile Meydanı — kutlamalar, haftanın sorusu, büyüğe sor, etkinlikler" onclick="meydanAc()"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button>
   <button id="kilavuzBtn" title="Kullanma kılavuzu" onclick="window.open('/kilavuz.html','_blank','noopener')"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></svg></button>
@@ -2154,6 +2228,12 @@ function radius(n){
 let hoverNode=null, selNode=null, highlightSet=new Set();
 // DİNAMİK MERKEZ: ağaca bakan kişi (kalıcı değil, oturuma özel)
 let viewerId=null;              // o an merkez olan kişinin id'si
+const CANLI_PARILTI=new Map();
+// İRİ YAZI (büyükler için): arayüz yazıları büyür, ağaçtaki adlar da (canvas çarpanı)
+let YAZI_K=1;
+function yaziUygula(iri){ YAZI_K=iri?1.25:1; document.documentElement.toggleAttribute("data-iri", !!iri);
+  try{ localStorage.setItem("kok_iri_yazi", iri?"1":"0"); }catch(e){}
+  const b=document.getElementById("yaziBtn"); if(b){ b.classList.toggle("on", !!iri); b.setAttribute("aria-pressed", iri?"true":"false"); } }  // kişi id -> parıltının biteceği an (performance.now)
 let viewerSpine=new Set();      // viewer'dan köke inen soy hattı (id'ler)
 function setViewer(id){
   viewerId=id; viewerSpine.clear();
@@ -2232,6 +2312,10 @@ function esCocukCumlesi(n){
   const esler=(n.spouse||[])
     .map(s=>dispName(String(s).replace(" (aileden)","")))
     .filter(Boolean);
+  // evlilik bağı olup yazısı olmayan eşler de (kayıt/öneri ile bağlananlar)
+  const ilk=x=>String(x).toLocaleLowerCase("tr").split(" ")[0];
+  (marriages||[]).forEach(m=>{ const o=m.from===n.id?byId[m.to]:m.to===n.id?byId[m.from]:null;
+    if(o && !esler.some(e=>ilk(e)===ilk(dispName(o.name)))) esler.push(dispName(o.name)); });
   if(esler.length) parcalar.push(`${esler.join(" ve ")} ile evli`);
   // çocuk sayısı: baba hattı + yalnızca anne hattından gelenler (çift sayma yok)
   const cocuk=(n._kids?n._kids.length:0)
@@ -2252,6 +2336,7 @@ function relativesOf(id){
   // kardeşler (aynı ebeveynin çocukları)
   if(me._parent) (me._parent._kids||[]).forEach(k=>set.add(k.id));
   if(me.mother) (motherEdges||[]).forEach(m=>{ if(m.from===me.mother) set.add(m.to); });
+  if(window.AgacLib && AgacLib.kardesler) AgacLib.kardesler(currentGraphJSON(), id).forEach(k=>set.add(k.id));
   // çocuklar (baba hattı + anne olunanlar)
   (me._kids||[]).forEach(k=>set.add(k.id));
   (motherEdges||[]).forEach(m=>{ if(m.from===id) set.add(m.to); });
@@ -2412,7 +2497,7 @@ function draw(){
       }
       ctx.strokeStyle=getVar("--line2"); ctx.globalAlpha=telAlpha; ctx.lineWidth=1+zoomOut*0.6; ctx.stroke();
       ctx.globalAlpha=1;
-      ctx.font=`600 10.5px 'Google Sans Code', monospace`;
+      ctx.font=`600 ${(10.5*YAZI_K).toFixed(1)}px 'Google Sans Code', monospace`;
       const yazi=`${d}. nesil`, etW=ctx.measureText(yazi).width+12;
       // Halkanın solunda yer yoksa (dar ekran) etiket düğümlerin üstüne binmesin: atla
       if(scale>0.18 && sol && sol.x-etW-6>=4 && !etiketY.some(y=>Math.abs(y-sol.y)<NESIL_ETIKET_ARA)){
@@ -2520,6 +2605,13 @@ function draw(){
     // halo
     if(sel||hov||isViewer){ ctx.beginPath(); ctx.arc(p.x,p.y,r+6,0,6.283);
       ctx.fillStyle=isViewer?"rgba(245,209,90,.18)":"rgba(92,200,216,.16)"; ctx.fill(); }
+    // CANLI: az önce değişen kişi birkaç saniye parıldar (dalga halkası)
+    const parilti=CANLI_PARILTI.get(n.id);
+    if(parilti){ const kalan=parilti-performance.now();
+      if(kalan<=0) CANLI_PARILTI.delete(n.id);
+      else { const t=(performance.now()/900)%1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,r+4+t*16,0,6.283);
+        ctx.strokeStyle=getVar("--ok"); ctx.lineWidth=2.2; ctx.globalAlpha=(1-t)*Math.min(1,kalan/1500); ctx.stroke(); ctx.globalAlpha=1; } }
     // BLOOM: yol üzerindeki kişiye altın halka
     if(BLOOM.pathIds && BLOOM.pathIds.has(n.id)){
       ctx.beginPath(); ctx.arc(p.x,p.y,r+5,0,6.283);
@@ -2650,7 +2742,7 @@ function draw(){
     // ismi küçük, düğümün hemen üstünde (koniyi kapatmaz)
     if(g>0.4){
       ctx.globalAlpha=g;
-      ctx.font="700 13px Google Sans Flex, system-ui, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=`700 ${Math.round(13*YAZI_K)}px Google Sans Flex, system-ui, sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
       const nm=dispName(n.name); const nmw=ctx.measureText(nm).width;
       const nmy=p.y-r-14;
       ctx.fillStyle=getVar("--bg"); ctx.globalAlpha=g*0.75;
@@ -2724,7 +2816,7 @@ function isimleriYerlestir(adaylar){
   if(activeNode && (activeNode._grow||0)>0.3 && nodeVisible(activeNode)){
     const ap=project(activeNode.x,activeNode.y,nodeHeight(activeNode));
     const ar=radius(activeNode)*zoomK()*ap.k;
-    ctx.font="700 13px Google Sans Flex, system-ui, sans-serif";
+    ctx.font=`700 ${Math.round(13*YAZI_K)}px Google Sans Flex, system-ui, sans-serif`;
     const aw=ctx.measureText(dispName(activeNode.name)).width+14;
     yerlesen.push({x:ap.x-ar-6, y:ap.y-ar-6, w:2*ar+12, h:2*ar+12, dugum:true});
     yerlesen.push({x:ap.x-aw/2, y:ap.y-ar-24, w:aw, h:20, dugum:true});
@@ -2735,7 +2827,7 @@ function isimleriYerlestir(adaylar){
     const {n,p,r,depthK,depthAlpha,oncelik,isViewer,sel,hov,hl,onSpine,isFounder}=c;
     const t=dispName(n.name);
     const temelFs = isViewer?14.5 : isFounder?14 : onSpine?13 : oncelik===2?12.5 : 11.5;
-    const fs = Math.max(10, Math.min(19, Math.round(temelFs*Math.max(0.85,depthK))));
+    const fs = Math.round(Math.max(10, Math.min(19, Math.round(temelFs*Math.max(0.85,depthK))))*YAZI_K);
     const kalin = isViewer||onSpine||isFounder||sel||hov ? 700 : 500;
     ctx.font=`${kalin} ${fs}px Google Sans Flex, system-ui, sans-serif`;
     const tw=ctx.measureText(t).width, padX=fs*0.5, h=fs*1.45, w=tw+padX*2, ara=r+5;
@@ -3267,6 +3359,28 @@ function openInspector(n){
   iMeta.textContent=`${gen}. nesil · ${byId[n.id]?n.id:""}${damga(n.ekleyen,"ekleyen")}${n.duzenleyen&&(!n.ekleyen||n.duzenleyen.kisi!==n.ekleyen.kisi||n.duzenleyen.zaman!==n.ekleyen.zaman)?damga(n.duzenleyen,"son değiştiren"):""}`;
 
   iBody.innerHTML="";
+  // SICAK GİRİŞ: bu kişi bana neyin olur + kısa hikâye + hızlı eylemler (docs/kolay.md)
+  { const ben=benId&&byId[benId]?benId:null;
+    const giris=document.createElement("div"); giris.className="kisiGiris";
+    const an = ben && ben!==n.id && typeof akrabalikAnlatisi==="function" ? akrabalikAnlatisi(ben, n.id) : null;
+    const yasam = (()=>{ const y=window.AgacLib&&AgacLib.dogumYili?AgacLib.dogumYili({profile:getProfile(n.id)}):null;
+      return y ? (n.alive===false?`${y} doğumlu · rahmetli`:`${y} doğumlu · ${new Date().getFullYear()-y} yaşında`) : (n.alive===false?"Rahmetli":""); })();
+    const cumle=esCocukCumlesi(n), ani=(getProfile(n.id).memories||[]).length;
+    // ikinci tekil ("Kadir, senin deden.") — bilinmeyen yakınlıkta aile büyüğü anlatımı
+    const soz = ben && ben!==n.id && window.AgacLib && AgacLib.yakinlikSozu ? AgacLib.yakinlikSozu(AgacLib.grafKur(currentGraphJSON()), ben, n.id) : "";
+    const bag = soz ? `${dispName(n.name)}, senin ${soz}.` : (an&&an.ozet) || "";
+    giris.innerHTML=`${ben===n.id?`<div class="kgBag">Bu sensin 🌿</div>`:bag?`<div class="kgBag">${escapeHtml(bag)}</div>`:""}
+      ${yasam||cumle?`<div class="kgOzet">${escapeHtml([yasam,cumle].filter(Boolean).join(" · "))}</div>`:""}
+      <div class="kgEylem">
+        <button class="tbtn" data-yolculuk>⏳ ${ben===n.id?"Yolculuğum":"Köküne yolculuk"}</button>
+        <button class="tbtn" data-ani>📝 ${ani?ani+" anı":"Anı ekle"}</button>
+        ${ben&&ben!==n.id?`<button class="tbtn" data-yol>🔗 Bağımız</button>`:""}
+      </div>`;
+    iBody.appendChild(giris);
+    giris.querySelector("[data-yolculuk]").onclick=()=>{ if(!window.SoyTarihi) return; closeInspector(); soyTuru(SoyTarihi.soyYolculugu(currentGraphJSON(), n.id)); };
+    giris.querySelector("[data-ani]").onclick=()=>{ const h=[...iBody.querySelectorAll(".section-title")].find(x=>/Anılar/i.test(x.textContent)); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); };
+    const yb=giris.querySelector("[data-yol]"); if(yb) yb.onclick=()=>{ closeInspector(); yolBul(ben, n.id); };
+  }
   // düzenlenebilir alanlar
   const f=document.createElement("div");
   f.innerHTML=`
@@ -3374,16 +3488,18 @@ function openInspector(n){
   kc.appendChild(kl); iBody.appendChild(kc);
 
   // ——— KARDEŞLER (aynı ebeveynin diğer çocukları) ———
-  const sibs=[];
-  if(n._parent){ (n._parent._kids||[]).forEach(k=>{ if(k!==n) sibs.push(k); }); }
-  // anne üzerinden kardeşler (aynı anneye bağlı, henüz eklenmemiş)
-  if(n.mother){ motherEdges.forEach(m=>{ if(m.from===n.mother && m.to!==n.id){ const s=byId[m.to];
-    if(s && !sibs.includes(s)) sibs.push(s); } }); }
+  // Baba (edges) VE anne (motherEdges) üzerinden; kadın ağaç-ebeveyni anne sayılır; annesi boş
+  // kardeş, babanın tek eşinin çocuğu sayılır (AgacLib.kardesler). Eskiden yalnız ağaç-ebeveyninin
+  // çocuklarına bakılıyordu: annenin altında çizilen ya da yalnız anne bağıyla duran kardeş kopuk görünüyordu.
+  const KTUR={ "baba-bir":"baba bir", "anne-bir":"anne bir" };
+  const sibs = window.AgacLib && AgacLib.kardesler
+    ? AgacLib.kardesler(currentGraphJSON(), n.id).map(k=>({n:byId[k.id], tur:k.tur})).filter(k=>k.n)
+    : (n._parent?(n._parent._kids||[]).filter(k=>k!==n):[]).map(k=>({n:k, tur:"oz"}));
   const sc=document.createElement("div");
   sc.innerHTML=`<div class="section-title">Kardeşler (${sibs.length})</div>`;
   const sl=document.createElement("div"); sl.className="kidlist";
-  sibs.forEach(s=>{ const row=document.createElement("div"); row.className="k"; row.dataset.id=s.id;
-    row.innerHTML=`<span class="kd" style="background:${nodeColor(s)}"></span>${dispName(s.name)}`;
+  sibs.forEach(({n:s,tur})=>{ const row=document.createElement("div"); row.className="k"; row.dataset.id=s.id;
+    row.innerHTML=`<span class="kd" style="background:${nodeColor(s)}"></span>${dispName(s.name)}${KTUR[tur]?` <small style="color:var(--muted);margin-left:auto">${KTUR[tur]}</small>`:""}`;
     sl.appendChild(row); });
   // kardeş ekle — ebeveyni olan varsa aynı ebeveyne, yoksa uyar
   const addSib=document.createElement("div"); addSib.className="k"; addSib.style.color="var(--accent)";
@@ -3550,6 +3666,7 @@ function renderProfileSections(n){
   // — Kişisel bilgiler —
   const info = prof.info || {};
   const medeniOpts = ["", "Bekâr", "Evli", "Nişanlı", "Boşanmış", "Dul"];
+  const medeni = medeniGoster(n.id);   // boşsa eşlerden: Evli / Dul
   const isOpts = ["", "Çalışıyor", "Emekli", "Öğrenci", "Ev hanımı", "Çalışmıyor"];
   const infoSec = document.createElement("div");
   infoSec.innerHTML = `<div class="section-title">Kişisel bilgiler</div>
@@ -3557,8 +3674,8 @@ function renderProfileSections(n){
     <div class="field"><label>Meslek</label><input id="piJob" value="${escapeHtml(info.job||"")}" placeholder="örn. öğretmen, mühendis…"></div>
     <div class="field"><label>Eğitim</label><input id="piEdu" value="${escapeHtml(info.education||"")}" placeholder="örn. Lise, İstanbul Üniv. İşletme"></div>
     <div class="row2">
-      <div class="field"><label>Medeni durum</label>
-        <select id="piMarital">${medeniOpts.map(o=>`<option value="${o}"${(info.marital||"")===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
+      <div class="field"><label>Medeni durum${medeni.otomatik&&medeni.deger?` <small style="color:var(--muted)">· eşinden otomatik</small>`:""}</label>
+        <select id="piMarital">${medeniOpts.map(o=>`<option value="${o}"${medeni.deger===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
       <div class="field"><label>İş durumu</label>
         <select id="piWork">${isOpts.map(o=>`<option value="${o}"${(info.work||"")===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
     </div>`;
@@ -3895,9 +4012,56 @@ function renderSpouseChips(n){
     c.querySelector(".sp-name").onclick=(e)=>{ e.stopPropagation(); openSpouse(n, cleanName, isKin); };
     c.querySelector(".x").onclick=(e)=>{ e.stopPropagation(); n.spouse.splice(i,1); renderSpouseChips(n); touch(); };
     box.appendChild(c); });
+  // evlilik bağı olan ama kayıtta eş yazısı olmayan eşler (kayıt/öneri/Çınar ile bağlananlar)
+  const yazili=new Set(n.spouse.map(s=>adKatla(s.replace(" (aileden)","")).split(" ")[0]));
+  esBaglari(n.id).forEach(e=>{ if(yazili.has(adKatla(dispName(e.name)).split(" ")[0])) return;
+    const c=document.createElement("span"); c.className="chip"; c.style.cursor="pointer";
+    c.innerHTML=`<span class="sp-name">${escapeHtml(dispName(e.name))}</span> <small style="color:var(--muted)">aileden</small>`;
+    c.onclick=()=>{ openPanel(e); focus(e); };
+    box.appendChild(c); });
   const add=document.createElement("span"); add.className="chip add"; add.textContent="＋ eş ekle";
-  add.onclick=()=>{ const v=prompt("Eş adı (evlilikle katılan):"); if(v&&v.trim()){ n.spouse.push(v.trim()); renderSpouseChips(n); touch(); } };
+  add.onclick=()=>{ const v=prompt("Eş adı:"); if(!v||!v.trim()) return;
+    const ad=v.trim(), k=adKatla(ad);
+    // ağaçta bu adda biri varsa (eşi olmayan) evlilik bağıyla bağla — yazı değil gerçek bağ
+    const aday=nodes.filter(x=>x!==n && adKatla(dispName(x.name))===k && (!n.sex||!x.sex||x.sex!==n.sex)
+      && !esBaglari(x.id).length);
+    if(aday.length && confirm(`Ağaçtaki “${dispName(aday[0].name)}”${aday[0]._parent?` (${dispName(aday[0]._parent.name)} çocuğu)`:""} ile evlilik bağı kurulsun mu?\n\nİptal: yalnız ad olarak (dışarıdan eş) yazılır.`)){
+      evlilikBagla(n, aday[0]); renderSpouseChips(n); return;
+    }
+    n.spouse.push(ad); medeniTazele([n.id]); renderSpouseChips(n); touch(); };
   box.appendChild(add);
+}
+// Kişinin evlilik bağıyla bağlı eşleri (düğüm)
+function esBaglari(id){
+  return (marriages||[]).map(m=>m.from===id?m.to:m.to===id?m.from:null).filter(Boolean).map(i=>byId[i]).filter(Boolean);
+}
+// İki kişiyi evli olarak bağla (yazılar ve medeni durum da güncellenir)
+function evlilikBagla(a,b){
+  if(esBaglari(a.id).includes(b)) return;
+  marriages.push({from:a.id, to:b.id, type:"marriage"});
+  for(const [x,y] of [[a,b],[b,a]]){ x.spouse=x.spouse||[];
+    const k=adKatla(dispName(y.name)).split(" ")[0];
+    const i=x.spouse.findIndex(s=>adKatla(s.replace(" (aileden)","")).split(" ")[0]===k);
+    if(i>=0) x.spouse[i]=dispName(y.name)+" (aileden)"; else x.spouse.push(dispName(y.name)+" (aileden)");
+    if(!x.kin) x.kin=y.id; }
+  medeniTazele([a.id,b.id]);
+  reindex(); layoutRadial(); alpha=1; touch();
+  toast(`${dispName(a.name)} ile ${dispName(b.name)} evli olarak bağlandı ✓`);
+}
+// Medeni durum boşsa (ya da "Bekâr" yazılıysa) eşlerden otomatik doldur
+function medeniTazele(ids){
+  if(!window.AgacLib || !AgacLib.medeniOtomatik) return;
+  const veri=currentGraphJSON();
+  ids.forEach(id=>{ const oto=AgacLib.medeniOtomatik(veri,id); if(!oto) return;
+    const p=getProfile(id), m=(p.info||{}).marital||"";
+    if(m && m!=="Bekâr") return;
+    p.info={...(p.info||{}), marital:oto}; saveProfile(id,p); });
+}
+// Gösterilecek medeni durum: elle girilen, yoksa ilişkilerden
+function medeniGoster(id){
+  const m=(getProfile(id).info||{}).marital;
+  if(m) return {deger:m, otomatik:false};
+  return {deger: window.AgacLib&&AgacLib.medeniOtomatik ? AgacLib.medeniOtomatik(currentGraphJSON(),id) : "", otomatik:true};
 }
 // eş çipine tıklanınca: aileden→o düğümü aç; dışarıdan→düğüm ekle & bağla
 function openSpouse(n, spouseName, isKin){
@@ -3917,6 +4081,7 @@ function openSpouse(n, spouseName, isKin){
     nodes.push(nn);
     // eş bağı (marriage) ekle
     marriages.push({from:n.id, to:id, type:"marriage"});
+    medeniTazele([n.id, id]);
     // n'in kin'ini de işaretle
     n.kin=id;
     // n'in spouse listesinde "aileden" olarak güncelle (artık düğüm)
@@ -4420,6 +4585,190 @@ function renderAnalysis(){
   document.getElementById("analysisClose").onclick=()=>{ screen.style.display="none"; };
   renderStats(); // welcome özeti
 })();
+
+// ============================ ZAMAN TÜNELİ (docs/zaman-tuneli.md) ============================
+// Nesil şeridi (1615 → bugün, tahmini yıllar + dönemin olayları) ve anlatımlı yolculuk: kökten
+// kişiye adım adım; kamera atadan ataya gider, altın yol büyür, her adımda bir cümle + dönem.
+const tunelKimin=()=>byId[benId]||byId[viewerId]||activeNode||selNode||null;
+function zamanTuneliAc(){
+  if(!window.SoyTarihi || !SoyTarihi.nesilTakvimi){ toast("Zaman tüneli yükleniyor…"); return; }
+  const veri=currentGraphJSON(), T=SoyTarihi.nesilTakvimi(veri), kisi=tunelKimin();
+  const yol=kisi ? SoyTarihi.soyYolculugu(veri, kisi.id) : null;
+  const ataNeslinde=new Map((yol||[]).map(a=>[a.nesil,a]));
+  const G=SoyTarihi.GUVEN_ETIKETI||{};
+  document.getElementById("tunelEkran")?.remove();
+  const e=document.createElement("div"); e.id="tunelEkran";
+  const kartlar=T.nesiller.map(n=>{ const a=ataNeslinde.get(n.nesil);
+    return `<div class="tKart${a?" benim":""}" data-nesil="${n.nesil}">
+      <div class="tNesil">${n.nesil===0?"Kök":n.nesil+". nesil"} · ${n.kisiSay} kişi</div>
+      <div class="tYil">~${n.yil}<small>doğumlu</small></div>
+      ${a?`<div class="tAta" data-id="${a.id}">${escapeHtml(a.ad)}${kisi&&a.id===kisi.id?" (sen)":""}</div>`:""}
+      ${n.donem.map(o=>`<div class="tOlay"><b>${o.bitis&&o.bitis!==o.yil?o.yil+"–"+o.bitis:o.yil} · ${escapeHtml(o.baslik)}</b>${escapeHtml(o.metin)}<br><span class="tGuven">${escapeHtml(G[o.guven]||o.guven)}</span></div>`).join("")
+        || `<div class="tOlay" style="font-style:italic">Bu neslin hikâyesi henüz yazılmadı. Bir anı ekleyen ilk sen ol.</div>`}
+    </div>`; }).join("");
+  e.innerHTML=`<div class="tUst"><div><h2>⏳ Zaman tüneli</h2>
+      <div class="tAlt">Molla Memiş’ten bugüne ${T.nesiller.length} nesil. Yıllar <b>tahminidir</b>: kökün ~1615 yerleşimi ve ağaçtaki ${T.bilinen} doğum yılından nesil arası ~${T.aralik} yıl hesaplandı. Doğum yılı eklendikçe tünel kendini düzeltir.</div></div>
+      <button class="tbtn" data-kapat>Kapat</button></div>
+    <div class="tSerit">${kartlar}</div>
+    <div class="tAlt2">${yol?`<button class="tbtn primary" data-tur style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text);font-weight:600">▶ ${escapeHtml(dispName(kisi.name))} için yolculuğu başlat</button>`
+      :`<span style="color:var(--text-soft);font-size:13px">Kendi yolculuğunu görmek için önce ağaçta kendini seç (“Bu evrene kim bakıyor?”).</span>`}
+      <span style="color:var(--muted);font-size:12px">Kartı kaydır · atanın adına dokun</span></div>`;
+  document.body.appendChild(e);
+  e.querySelector("[data-kapat]").onclick=()=>e.remove();
+  e.querySelectorAll(".tAta").forEach(a=>a.onclick=()=>{ const n=byId[a.dataset.id]; if(n){ e.remove(); focusCenter(n); CANLI_PARILTI.set(n.id,performance.now()+5000); } });
+  const t=e.querySelector("[data-tur]"); if(t) t.onclick=()=>{ e.remove(); soyTuru(yol); };
+  const sonBenim=[...e.querySelectorAll(".tKart.benim")].pop(); if(sonBenim) setTimeout(()=>sonBenim.scrollIntoView({inline:"center",behavior:"smooth"}),120);
+}
+let _tur=null;
+function soyTuru(yol){
+  turBitir();
+  if(!yol || !yol.length) return;
+  _tur={yol, i:0, oynuyor:true, z:null};
+  const k=document.createElement("div"); k.id="tunelTur"; document.body.appendChild(k);
+  const adim=()=>{
+    clearTimeout(_tur.z);
+    const a=_tur.yol[_tur.i], n=byId[a.id];
+    // altın yol kökten bu adıma kadar büyür
+    BLOOM.pathIds=new Set(_tur.yol.slice(0,_tur.i+1).map(x=>x.id));
+    BLOOM.pathEdges=new Set(); for(let j=0;j<_tur.i;j++) BLOOM.pathEdges.add(edgeKey(_tur.yol[j].id,_tur.yol[j+1].id));
+    if(n){ focusCenter(n); CANLI_PARILTI.set(n.id, performance.now()+5500); }
+    const son=_tur.i===_tur.yol.length-1;
+    k.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <div class="tYil">${a.tahmini?"~":""}${a.yil}<small>${a.nesil===0?"kök":a.nesil+". nesil"}${a.tahmini?" · tahmini":""}</small></div>
+        <span style="font:600 11px 'Google Sans Code',monospace;color:var(--muted)">${_tur.i+1} / ${_tur.yol.length}</span></div>
+      <div class="tCumle">${escapeHtml(a.cumle)}${a.anilar?` <a href="#" data-ani style="color:var(--accent-text)">📝 ${a.anilar} anı</a>`:""}</div>
+      ${a.donem?`<div class="tDonem"><b>${a.donem.bitis&&a.donem.bitis!==a.donem.yil?a.donem.yil+"–"+a.donem.bitis:a.donem.yil} · ${escapeHtml(a.donem.baslik)}</b> — ${escapeHtml(a.donem.metin)}</div>`:""}
+      ${son?`<div class="tDonem" style="margin-top:6px;background:transparent;border:1px dashed var(--accent)">🌱 ${_tur.yol.length} nesil, ${_tur.yol[_tur.yol.length-1].yil-_tur.yol[0].yil}+ yıl. Bu yolculuğa bir hikâye eklemek ister misin? Atanın kartından “anı” ya da “🎙 Hikâye anlat”.</div>`:""}
+      <div class="tKontrol">
+        <button class="tbtn" data-geri ${_tur.i?"":"disabled"} aria-label="Önceki">◀</button>
+        <button class="tbtn" data-oynat aria-label="${_tur.oynuyor?"Duraklat":"Oynat"}">${_tur.oynuyor?"❚❚":"▶"}</button>
+        <button class="tbtn" data-ileri ${son?"disabled":""} aria-label="Sonraki">▶▶</button>
+        <div class="tNokta">${_tur.yol.map((_,j)=>`<i class="${j<=_tur.i?"on":""}"></i>`).join("")}</div>
+        <button class="tbtn" data-kapat aria-label="Kapat">✕</button></div>`;
+    k.querySelector("[data-geri]").onclick=()=>{ _tur.i=Math.max(0,_tur.i-1); adim(); };
+    k.querySelector("[data-ileri]").onclick=()=>{ _tur.i=Math.min(_tur.yol.length-1,_tur.i+1); adim(); };
+    k.querySelector("[data-oynat]").onclick=()=>{ _tur.oynuyor=!_tur.oynuyor; if(_tur.oynuyor&&son) _tur.i=0; adim(); };
+    k.querySelector("[data-kapat]").onclick=turBitir;
+    const an=k.querySelector("[data-ani]"); if(an) an.onclick=(ev)=>{ ev.preventDefault(); _tur.oynuyor=false; if(n) openPanel(n); };
+    if(_tur.oynuyor && !son) _tur.z=setTimeout(()=>{ _tur.i++; adim(); }, 6500);
+    if(son) _tur.oynuyor=false;
+  };
+  adim();
+}
+function turBitir(){ if(_tur){ clearTimeout(_tur.z); _tur=null; yolTemizle(); } document.getElementById("tunelTur")?.remove(); }
+document.getElementById("tunelBtn").onclick=zamanTuneliAc;
+addEventListener("keydown",ev=>{ if(ev.key!=="Escape") return; document.getElementById("tunelEkran")?.remove(); turBitir(); });
+
+// ============================ KENDİNİ TAMAMLAYAN AĞAÇ (docs/tamamla.md) ============================
+// AgacLib.tamamlamaGorevleri: bakanın gözünden eksik bilgiler ("Deden Kadir'in doğum yılını biliyor
+// musun?"). Kart tek soru gösterir, tek dokunuşla cevaplanır; "Bilmiyorum" bu cihazda atlanır.
+const GOREV_ATLA_KEY="kok_gorev_atla";
+const gorevAtla=()=>{ try{ return new Set(JSON.parse(localStorage.getItem(GOREV_ATLA_KEY)||"[]")); }catch(e){ return new Set(); } };
+function gorevAtlaEkle(k){ const a=gorevAtla(); a.add(k); try{ localStorage.setItem(GOREV_ATLA_KEY, JSON.stringify([...a].slice(-500))); }catch(e){} }
+function gorevler(){
+  const ben=benId&&byId[benId]?benId:null;
+  if(!ben || !window.AgacLib || !AgacLib.tamamlamaGorevleri) return [];
+  return AgacLib.tamamlamaGorevleri(currentGraphJSON(), ben, gorevAtla());
+}
+function tamamlaRozetGuncelle(){
+  const b=document.getElementById("tamamlaBtn"), r=document.getElementById("tamamlaRozet"); if(!b) return;
+  const l=gorevler(); b.style.display=(CLOUD.on&&benId)?"":"none";
+  r.textContent=l.length>9?"9+":l.length; r.style.display=l.length?"":"none";
+}
+const GOREV_IKON={ hayatta:"🕊️", anne:"👩", dogum:"🎂", foto:"📷", ani:"📝" };
+let _gorevTamam=0;
+function gorevKartiAc(){
+  document.getElementById("gorevKart")?.remove();
+  const l=gorevler();
+  const k=document.createElement("div"); k.id="gorevKart"; document.body.appendChild(k);
+  const dol=window.AgacLib&&AgacLib.agacDolulugu?AgacLib.agacDolulugu(currentGraphJSON()):0;
+  const kapat=()=>{ k.remove(); tamamlaRozetGuncelle(); };
+  const ust=`<div class="gUst"><span>🌱 Ağacı birlikte tamamlayalım${_gorevTamam?` · bugün ${_gorevTamam} katkı`:""}</span><span>Ağaç %${dol} dolu</span></div><div class="gBar"><i style="width:${dol}%"></i></div>`;
+  if(!benId){ k.innerHTML=ust+`<div class="gSoru">Sorular sana göre seçilir — önce ağaçta kendini seç (“Bu evrene kim bakıyor?”).</div><button class="tbtn" data-kapat>Tamam</button>`;
+    k.querySelector("[data-kapat]").onclick=kapat; return; }
+  if(!l.length){ k.innerHTML=ust+`<div class="gSoru">Yakınlarının bilgileri tamam görünüyor 🎉 Teşekkürler! Yeni bir şey hatırlarsan bir kartı açıp ekleyebilirsin.</div><button class="tbtn" data-kapat>Kapat</button>`;
+    k.querySelector("[data-kapat]").onclick=kapat; return; }
+  const g=l[0], n=byId[g.id]; if(!n){ gorevAtlaEkle(g.tur+":"+g.id); return gorevKartiAc(); }
+  const f=(PROFILES[n.id]||{}).photo;
+  const yetki=canEdit(n);
+  let cevap="";
+  if(!yetki) cevap=`<div style="font-size:13px;color:var(--text-soft);margin-bottom:8px">Cevabını kaydetmek için aile şifresiyle gir:</div>
+    <form class="gCevap" onsubmit="return false"><input type="text" name="username" value="aile" autocomplete="username" hidden>
+      <input id="gSifre" type="password" placeholder="Aile şifresi" autocomplete="current-password" style="flex:1;min-width:140px">
+      <button class="tbtn" data-gir type="button">Giriş</button></form>`;
+  else if(g.tur==="dogum") cevap=`<form class="gCevap" onsubmit="return false"><input id="gYil" inputmode="numeric" maxlength="4" placeholder="örn. 1938" autocomplete="off">
+      <button class="tbtn" data-kaydet type="button" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Kaydet</button>
+      <span style="font-size:12px;color:var(--muted)">Yaklaşık da olur</span></form>`;
+  else if(g.tur==="hayatta") cevap=`<div class="gCevap"><button class="tbtn" data-hayatta>Evet, hayatta</button><button class="tbtn" data-rahmetli>Rahmetli</button></div>`;
+  else if(g.tur==="anne") cevap=`<div class="gCevap"><button class="tbtn" data-anne style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">＋ Annesini ekle</button><button class="tbtn" data-kart>Kartını aç</button></div>`;
+  else if(g.tur==="foto") cevap=`<div class="gCevap"><button class="tbtn" data-foto style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">📷 Fotoğraf seç</button></div>`;
+  else if(g.tur==="ani") cevap=`<div class="gCevap" style="flex-direction:column;align-items:stretch"><textarea id="gAni" rows="3" maxlength="2000" placeholder="Örn. Bayramlarda herkese el yapımı helva dağıtırdı…" style="font:15px/1.5 inherit;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text)"></textarea>
+      <div style="display:flex;gap:8px"><button class="tbtn" data-ani style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Anıyı ekle</button><button class="tbtn" data-ses>🎙 Sesle anlat</button></div></div>`;
+  k.innerHTML=ust+`<div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+      <div class="gYuz" style="background:${f?`center/cover url(${escapeHtml(f)})`:"var(--panel2)"}">${f?"":GOREV_IKON[g.tur]}</div>
+      <div class="gSoru" style="margin:0">${escapeHtml(g.soru)}</div></div>
+    <div style="margin-top:12px">${cevap}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <button class="tbtn" data-atla style="font-size:13px">Bilmiyorum · sonraki</button>
+      <span style="font-size:12px;color:var(--muted)">${l.length} soru</span>
+      <button class="tbtn" data-kapat aria-label="Kapat">✕</button></div>`;
+  focusCenter(n); CANLI_PARILTI.set(n.id, performance.now()+4000);
+  const bitti=(mesaj)=>{ _gorevTamam++; touch(); if(typeof cloudSave==="function") cloudSave(true); toast(mesaj); setTimeout(gorevKartiAc, 400); };
+  const q=sel=>k.querySelector(sel);
+  q("[data-kapat]").onclick=kapat;
+  q("[data-atla]").onclick=()=>{ gorevAtlaEkle(g.tur+":"+g.id); gorevKartiAc(); };
+  if(q("[data-gir]")){ const gir=async()=>{ const j=await sifreyleGir(q("#gSifre").value); if(!j.ok){ toast(j.hata); return; } gorevKartiAc(); };
+    q("[data-gir]").onclick=gir; q("#gSifre").addEventListener("keydown",e=>{ if(e.key==="Enter") gir(); }); q("#gSifre").focus(); }
+  if(q("[data-kaydet]")){ const kay=()=>{ const v=q("#gYil").value.trim();
+      if(!/^\d{4}$/.test(v) || +v<1500 || +v>new Date().getFullYear()){ toast("Dört haneli bir yıl yaz (örn. 1938)"); return; }
+      const p=getProfile(n.id); p.info={...(p.info||{}), dogum:v}; saveProfile(n.id,p);
+      bitti(`🎂 ${dispName(n.name)}: ${v} — teşekkürler!`); };
+    q("[data-kaydet]").onclick=kay; q("#gYil").addEventListener("keydown",e=>{ if(e.key==="Enter") kay(); }); q("#gYil").focus(); }
+  if(q("[data-hayatta]")) q("[data-hayatta]").onclick=()=>{ gorevAtlaEkle(g.tur+":"+g.id); toast("Teşekkürler 🙏"); gorevKartiAc(); };
+  if(q("[data-rahmetli]")) q("[data-rahmetli]").onclick=()=>{ n.alive=false; reindex(); bitti(`🕊️ ${dispName(n.name)} rahmetli olarak işaretlendi`); };
+  if(q("[data-anne]")) q("[data-anne]").onclick=()=>{ k.remove(); addParent(n,"anne"); setTimeout(tamamlaRozetGuncelle,500); };
+  if(q("[data-kart]")) q("[data-kart]").onclick=()=>{ k.remove(); openPanel(n); };
+  if(q("[data-foto]")) q("[data-foto]").onclick=()=>{ k.remove(); pickPhoto(n); };
+  if(q("[data-ani]")) q("[data-ani]").onclick=()=>{ const t=q("#gAni").value.trim(); if(t.length<3){ toast("Bir cümle yaz"); return; }
+    const p=getProfile(n.id); p.memories=p.memories||[];
+    if(p.memories.length>=MEMORY_MAX_COUNT){ toast("Anı sınırına ulaşıldı"); return; }
+    p.memories.unshift({date:"", text:t.slice(0, MEMORY_MAX_CHARS), photo:null});
+    saveProfile(n.id,p); bitti(`📝 ${dispName(n.name)} için anın eklendi`); };
+  if(q("[data-ses]")) q("[data-ses]").onclick=()=>{ k.remove(); openPanel(n); toast("Kartta “🎙 Hikâye anlat” düğmesine dokun"); };
+}
+document.getElementById("tamamlaBtn").onclick=()=>{ const k=document.getElementById("gorevKart"); if(k) k.remove(); else gorevKartiAc(); };
+setInterval(tamamlaRozetGuncelle, 15000); setTimeout(tamamlaRozetGuncelle, 3000);
+
+// ============================ İLK ADIMLAR (3 adım, bir kez) ============================
+// Kişi kendini seçince: 1) sen buradasın 2) dokun / uzun bas 3) tünel ve tamamla. İlgili düğme parlar.
+const ILK_ADIM_KEY="kok_ilk_adim";
+function ilkAdimlar(zorla){
+  try{ if(!zorla && localStorage.getItem(ILK_ADIM_KEY)==="1") return; localStorage.setItem(ILK_ADIM_KEY,"1"); }catch(e){}
+  const ben=byId[benId]; if(!ben) return;
+  const baba=ben._parent||byId[ben.mother];
+  const ADIM=[
+    { b:`Hoş geldin, ${dispName(ben.name)} 🌿`, m:`Altın renkli nokta sensin. Kökten sana uzanan turuncu çizgi senin soy hattın: ${typeof chainOf==="function"?chainOf(ben).length:""} nesil, 1615’ten bugüne.`,
+      git:()=>{ focusCenter(ben); CANLI_PARILTI.set(ben.id,performance.now()+6000); }, parla:null },
+    { b:"Dokun, tanış", m:`Bir kişiye <b>dokununca</b> kısa kartı çıkar; <b>uzun basınca</b> (ya da çift tık) tüm hikâyesi: bu kişi senin neyin olur, fotoğrafları, anıları.${baba?` Dene: ${escapeHtml(dispName(baba.name))}.`:""}`,
+      git:()=>{ if(baba){ focusCenter(baba); CANLI_PARILTI.set(baba.id,performance.now()+6000); } }, parla:null },
+    { b:"Geçmişe yolculuk, ağaca katkı", m:"<b>⏳ Tünel</b>: Molla Memiş’ten sana nesil nesil, dönemin olaylarıyla. <b>🌱 Tamamla</b>: sana göre küçük sorular; bildiğini tek dokunuşla ekle. <b>● Canlı</b>: kim burada, ağaçta ne oldu.",
+      git:()=>focusCenter(ben), parla:["tunelBtn","tamamlaBtn","canliBtn"] },
+  ];
+  let i=0;
+  document.getElementById("ilkAdim")?.remove();
+  const k=document.createElement("div"); k.id="ilkAdim"; document.body.appendChild(k);
+  const temizle=()=>document.querySelectorAll(".parla").forEach(x=>x.classList.remove("parla"));
+  const kapat=()=>{ temizle(); k.remove(); };
+  const ciz=()=>{ temizle(); const a=ADIM[i]; a.git(); (a.parla||[]).forEach(id=>document.getElementById(id)?.classList.add("parla"));
+    k.innerHTML=`<div class="iaNo">${i+1} / ${ADIM.length}</div><h3>${escapeHtml(a.b)}</h3><p>${a.m}</p>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px">
+        <button class="tbtn" data-gec>Geç</button>
+        <button class="tbtn" data-ileri style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text);font-weight:600">${i<ADIM.length-1?"Devam →":"Başlayalım 🌱"}</button></div>`;
+    k.querySelector("[data-gec]").onclick=kapat;
+    k.querySelector("[data-ileri]").onclick=()=>{ if(i<ADIM.length-1){ i++; ciz(); } else kapat(); };
+  };
+  ciz();
+}
 
 // ============================ KÖKEN / MİRAS (babanın 1956 çizimi) ============================
 (function bindKoken(){
@@ -4993,7 +5342,7 @@ function kisiSecenekleri(k){
       if(info.dogum) c.push(`Doğum: ${info.dogum}`);
       if(info.job) c.push(`Meslek: ${info.job}`);
       if(info.education) c.push(`Eğitim: ${info.education}`);
-      if(info.marital) c.push(`Medeni durum: ${info.marital}`);
+      const md=medeniGoster(k.id); if(md.deger) c.push(`Medeni durum: ${md.deger}`);
       if(info.work) c.push(`Çalışma: ${info.work}`);
       return c.length ? `${ad}:\n${c.join("\n")}`
         : `${ad} için henüz kişisel bilgi girilmemiş. Biliyorsan ayrıntı kartından ekleyebilirsin (uzun bas).`;
@@ -6051,7 +6400,7 @@ function startAs(id){
   welcome.style.transition="opacity .5s"; welcome.style.opacity="0";
   setTimeout(()=>welcome.remove(),500);
   fit();
-  if(id){ selectNode(byId[id]); }
+  if(id){ selectNode(byId[id]); setTimeout(()=>ilkAdimlar(false), 1400); }
   // İpucu yetkiye göre DÜRÜST olmalı: ikisi de "düzenle" diyordu, ama isim
   // seçmek şifre istemiyor ve şifresiz kullanıcı hiçbir şey kaydedemiyor.
   // Yanlış vaat vermek yerine ne yapabileceğini söylüyoruz.
@@ -6198,7 +6547,7 @@ applyEvren();
 (function dockEtiketleri(){
   const E={ fitBtn:"Sığdır", zinBtn:"Yakın", zoutBtn:"Uzak", physBtn:"Fizik", reparentBtn:"Bağ",
     rehberBtn:"Çınar", duzBtn:"Görünüm", kafesBtn:"Örgü", pathBtn:"Yol bul", focusBtn:"Odak",
-    genBtn:"Nesil", statsBtn:"Sayılar", kokenBtn:"Köken", lensBtn:"Katman", meydanBtn:"Meydan", kilavuzBtn:"Kılavuz", themeBtn:"Tema",
+    genBtn:"Nesil", statsBtn:"Sayılar", kokenBtn:"Köken", tunelBtn:"Tünel", tamamlaBtn:"Tamamla", lensBtn:"Katman", meydanBtn:"Meydan", kilavuzBtn:"Kılavuz", themeBtn:"Tema",
     chatBtn:"Sohbet", adminBtn:"Yönetici", approvalBtn:"Öneriler" };
   document.querySelectorAll(".dock button").forEach(b=>{
     const e=E[b.id] || (b.title||"").split(/[—(/]/)[0].trim().split(" ")[0];
@@ -6482,9 +6831,88 @@ async function bulutYokla(){
     }
   }catch(e){}
 }
-setInterval(bulutYokla, 30000);
+// ============================ CANLI AĞAÇ (nabız) ============================
+// Her birkaç saniyede bir HAFİF istek: sürüm + şu an burada olanlar + yeni olaylar (docs/canli.md).
+// Sürüm değiştiyse tam ağaç çekilir (bulutYokla). Eskiden yalnız 30 sn'de bir tam ağaç çekiliyordu.
+const CANLI_CIHAZ=(()=>{ try{ let c=localStorage.getItem("kok_cihaz");
+  if(!c){ c=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)).slice(0,36); localStorage.setItem("kok_cihaz",c); }
+  return c; }catch(e){ return "c"+Math.random().toString(36).slice(2,12); } })();
+const CANLI_DURUM={ son:0, ilk:true, kisiler:[], misafir:0, olaylar:[], sonDegisim:Date.now(), zamanlayici:null, hata:0 };
+const canliAyar=()=>(AYAR&&AYAR.CANLI)||{ nabizMs:6000, nabizYavasMs:20000 };
+const OLAY_IKON={ kisi:"🌱", foto:"📷", galeri:"🖼️", ani:"📝", bilgi:"✏️", evlilik:"⚭", bag:"🔗", ad:"✏️", vefat:"🕊️", silme:"✂️", ozet:"…" };
+function canliZaman(t){ const sn=Math.max(0,(Date.now()-new Date(t).getTime())/1000);
+  if(sn<60) return "az önce"; if(sn<3600) return Math.floor(sn/60)+" dk önce";
+  if(sn<86400) return Math.floor(sn/3600)+" sa önce"; return new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}); }
+async function canliNabiz(){
+  clearTimeout(CANLI_DURUM.zamanlayici);
+  const sonraki=()=>{ const a=canliAyar();
+    const yavas=Date.now()-CANLI_DURUM.sonDegisim>120000 || CANLI_DURUM.hata>2;
+    CANLI_DURUM.zamanlayici=setTimeout(canliNabiz, yavas?a.nabizYavasMs:a.nabizMs); };
+  if(!CLOUD.on || document.hidden){ sonraki(); return; }
+  try{
+    const q=new URLSearchParams({adim:"nabiz", cihaz:CANLI_CIHAZ, son:String(CANLI_DURUM.son)});
+    const ben=benId||viewerId; if(ben) q.set("kisi",ben);
+    const r=await fetch(CLOUD.url+(CLOUD.url.includes("?")?"&":"?")+q, {cache:"no-store"});
+    const j=await r.json(); if(!j.ok) throw new Error(j.hata||"nabız");
+    CANLI_DURUM.hata=0;
+    // 1) ağaç değiştiyse tam sürümü çek
+    if(j.guncelleme && CLOUD.lastServer && j.guncelleme!==CLOUD.lastServer){ CANLI_DURUM.sonDegisim=Date.now(); await bulutYokla(); }
+    // 2) çevrimiçi
+    CANLI_DURUM.kisiler=(j.cevrimici&&j.cevrimici.kisiler||[]).filter(i=>byId[i]);
+    CANLI_DURUM.misafir=(j.cevrimici&&j.cevrimici.misafir)||0;
+    // 3) yeni olaylar: ilk açılışta yalnız listeye, sonra başkasınınki ipucu + parıltı
+    const yeni=(j.akis||[]).filter(o=>o.id>CANLI_DURUM.son);
+    if(yeni.length){
+      CANLI_DURUM.son=yeni[yeni.length-1].id;
+      CANLI_DURUM.olaylar=[...yeni.slice().reverse(), ...CANLI_DURUM.olaylar].slice(0,40);
+      if(!CANLI_DURUM.ilk){
+        CANLI_DURUM.sonDegisim=Date.now();
+        const baskasi=yeni.filter(o=>!o.kim_kisi || o.kim_kisi!==benId);
+        baskasi.forEach(o=>(o.ids||[]).forEach(i=>CANLI_PARILTI.set(i, performance.now()+9000)));
+        const o=baskasi[baskasi.length-1];
+        if(o){ const hedef=(o.ids||[]).map(i=>byId[i]).find(Boolean);
+          showHint(`${OLAY_IKON[o.tur]||"🌿"} ${o.kim?o.kim+": ":""}${o.mesaj}${baskasi.length>1?` (+${baskasi.length-1})`:""}`,
+            hedef?()=>{ if(typeof focusCenter==="function") focusCenter(hedef); }:null); }
+      }
+    }
+    CANLI_DURUM.ilk=false;
+    canliPilGuncelle();
+    if(document.getElementById("canliPen")) canliPanelCiz();
+  }catch(e){ CANLI_DURUM.hata++; }
+  sonraki();
+}
+function canliPilGuncelle(){
+  const b=document.getElementById("canliBtn"); if(!b) return;
+  if(!CLOUD.on){ b.style.display="none"; return; }
+  const say=CANLI_DURUM.kisiler.length+CANLI_DURUM.misafir;
+  b.style.display=""; b.classList.toggle("sessiz", !say);
+  document.getElementById("canliSay").textContent=say||"Canlı";
+  b.querySelector(".lbl").style.display=say?"":"none";
+  b.title=say?`Şu an ${say} kişi daha burada — son olaylar için dokun`:"Son olaylar";
+}
+function canliPanelCiz(){
+  let pen=document.getElementById("canliPen");
+  if(!pen){ pen=document.createElement("div"); pen.id="canliPen"; document.body.appendChild(pen);
+    setTimeout(()=>addEventListener("pointerdown", function kapa(e){ if(!pen.contains(e.target) && e.target.id!=="canliBtn" && !e.target.closest("#canliBtn")){ pen.remove(); removeEventListener("pointerdown",kapa); } }),0); }
+  const kisiHtml=CANLI_DURUM.kisiler.map(i=>{ const n=byId[i], f=(PROFILES[i]||{}).photo;
+    return `<span class="canliKisi" data-id="${i}"><i style="background:${f?`center/cover url(${escapeHtml(f)})`:nodeColor(n)}"></i>${escapeHtml(dispName(n.name))}</span>`; }).join("")
+    + (CANLI_DURUM.misafir?`<span class="canliKisi" style="cursor:default"><i style="background:var(--line2)"></i>${CANLI_DURUM.misafir} misafir</span>`:"");
+  const olayHtml=CANLI_DURUM.olaylar.map(o=>`<div class="canliOlay" data-ids="${escapeHtml((o.ids||[]).join(","))}">
+      <span class="ik">${OLAY_IKON[o.tur]||"🌿"}</span><div>${escapeHtml(o.mesaj)}<small>${o.kim?escapeHtml(o.kim)+" · ":""}${canliZaman(o.olusma)}</small></div></div>`).join("");
+  pen.innerHTML=`<h4>Şu an burada</h4>${kisiHtml||`<div style="color:var(--text-soft);font-size:13px;margin-bottom:6px">Şu an senden başka kimse yok — ilk izi sen bırak 🌱</div>`}
+    <h4 style="margin-top:12px">Ağaçta son olanlar</h4>${olayHtml||`<div style="color:var(--text-soft);font-size:13px">Henüz olay yok. Bir fotoğraf ya da anı ekleyince burada herkes görür.</div>`}`;
+  pen.querySelectorAll(".canliKisi[data-id]").forEach(el=>el.onclick=()=>{ const n=byId[el.dataset.id]; if(n){ pen.remove(); focusCenter(n); } });
+  pen.querySelectorAll(".canliOlay").forEach(el=>el.onclick=()=>{ const n=el.dataset.ids.split(",").map(i=>byId[i]).find(Boolean);
+    if(n){ pen.remove(); CANLI_PARILTI.set(n.id, performance.now()+6000); focusCenter(n); } });
+}
+try{ yaziUygula(localStorage.getItem("kok_iri_yazi")==="1"); }catch(e){}
+document.getElementById("yaziBtn").onclick=()=>{ yaziUygula(YAZI_K===1); toast(YAZI_K>1?"İri yazı açık":"Normal yazı"); };
+document.getElementById("canliBtn").onclick=()=>{ const p=document.getElementById("canliPen"); if(p) p.remove(); else canliPanelCiz(); };
+// Tam ağaç yoklaması yedek olarak kalır (nabız düşerse); asıl tetik nabız.
+setInterval(bulutYokla, 60000);
 // sekmeye geri dönülünce beklemeden bir kez tazele
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) bulutYokla(); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden){ bulutYokla(); canliNabiz(); } });
+setTimeout(canliNabiz, 1500);
 
 // açılışta bulutu dene (welcome ekranı kapanınca değil, hemen — sessiz)
 cloudLoad();
@@ -6541,6 +6969,7 @@ function hesapMenusu(hedef){
     ${sessionToken||isAdmin?`<button data-meydan>🏡 Aile Meydanı</button>`:""}
     ${sessionToken||isAdmin?`<button data-tanis>🤝 Tanışmalarım</button>`:""}
     <button data-kilavuz>📖 Kullanma kılavuzu</button>
+    <button data-ilkadim>🌿 Tanıtımı yeniden göster</button>
     <button data-degistir>🔄 Ben değilim — kişiyi değiştir</button>
     <button data-cikis style="color:var(--danger)">⎋ Çıkış yap</button>`;
   document.body.appendChild(m);
@@ -6559,6 +6988,7 @@ function hesapMenusu(hedef){
   const md=m.querySelector("[data-meydan]"); if(md) md.onclick=()=>{ kapat(); meydanAc(); };
   const tn=m.querySelector("[data-tanis]"); if(tn) tn.onclick=()=>{ kapat(); tanismalarimAc(); };
   m.querySelector("[data-kilavuz]").onclick=()=>{ kapat(); window.open("/kilavuz.html","_blank","noopener"); };
+  m.querySelector("[data-ilkadim]").onclick=()=>{ kapat(); if(benId) ilkAdimlar(true); else toast("Önce kendini seç: “Bu evrene kim bakıyor?”"); };
   const ck=m.querySelector("[data-cift]"); if(ck) ck.onclick=()=>{ kapat(); ciftKayitlariAc(); };
   const dn=m.querySelector("[data-denetim]"); if(dn) dn.onclick=()=>{ kapat(); veriDenetimiAc(); };
   const y=m.querySelector("[data-yonetici]");
@@ -7128,6 +7558,7 @@ function veriDenetimiAc(filtre){
   if(!window.AgacLib || !AgacLib.veriDenetimi) return;
   const veri=currentGraphJSON();
   const tum=AgacLib.veriDenetimi(veri), gd=AgacLib.guvenliDuzelt(veri);
+  const it=AgacLib.iliskileriTamamla ? AgacLib.iliskileriTamamla(veri) : {sayi:0};
   const l=filtre ? tum.filter(x=>x.tur===filtre) : tum;
   const cinsSay=tum.filter(x=>x.tur==="cinsiyet-suphe").length;
   document.getElementById("denetimPen")?.remove();
@@ -7147,6 +7578,12 @@ function veriDenetimiAc(filtre){
     ${gd.sayi?`<div style="border:1px dashed var(--accent);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between">
       <span>Kesin yanlışlar: babanın aynı zamanda “anne” yazıldığı <b>${gd.sayi}</b> kayıt. Güvenle temizlenebilir (gerçek anneyi sonra bağlarsın).</span>
       <button class="tbtn" data-guvenli style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Düzelt</button></div>`:""}
+    ${it.sayi?`<div style="border:1px dashed var(--accent);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px">
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+        <span>🔗 Eksik ilişkiler: ${escapeHtml(it.ozet.replace("tamamlandı","tamamlanabilir"))}. Hiçbir şey silinmez.</span>
+        <button class="tbtn" data-iliski style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Tamamla</button></div>
+      <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--text-soft)">Ayrıntı (${it.sayi})</summary>
+        <div style="margin-top:4px;color:var(--text-soft);line-height:1.6">${it.islemler.slice(0,80).map(x=>"• "+escapeHtml(x.mesaj)).join("<br>")}${it.sayi>80?"<br>…":""}</div></details></div>`:""}
     ${l.some(x=>x.tur==="cift-kayit")?`<button class="tbtn" data-cift style="width:100%;justify-content:center;margin-bottom:8px">🧹 Çift kayıtları aç</button>`:""}
     ${l.map(x=>`<div style="border:1px solid var(--line);border-left:3px solid ${ONEM[x.onem][1]};border-radius:8px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.5">
       <div style="font-size:10.5px;color:${ONEM[x.onem][1]};font-weight:700;letter-spacing:.3px;margin-bottom:2px">${ONEM[x.onem][0].toLocaleUpperCase("tr")}</div>
@@ -7163,6 +7600,12 @@ function veriDenetimiAc(filtre){
     n.sex = n.sex==="K" ? "E" : "K"; reindex(); touch(); if(typeof cloudSave==="function") cloudSave(true);
     toast(`${dispName(n.name)} artık ${n.sex==="K"?"kadın":"erkek"} ✓`); veriDenetimiAc(filtre); });
   const c=ort.querySelector("[data-cift]"); if(c) c.onclick=()=>{ ort.remove(); ciftKayitlariAc(); };
+  const ib=ort.querySelector("[data-iliski]");
+  if(ib) ib.onclick=()=>{
+    if(!confirm(it.ozet.replace("tamamlandı","tamamlanacak")+". Onaylıyor musun?")) return;
+    sunucuSurumunuUygula(it.veri); touch();
+    toast("✓ "+it.ozet); veriDenetimiAc(filtre);
+  };
   const g=ort.querySelector("[data-guvenli]");
   if(g) g.onclick=()=>{
     if(!confirm(gd.ozet.replace("temizlendi","temizlenecek")+". Onaylıyor musun?")) return;

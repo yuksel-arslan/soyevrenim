@@ -625,8 +625,254 @@ export function veriDenetimi(veri) {
   for (const c of ciftKayitlar(veri))
     ekle('cift-kayit', c.neden === 'kural' ? 'orta' : 'yuksek', `Aynı kişi olabilir: ${c.adlar.map(adiGoster).join(' ↔ ')} (${c.neden === 'kural' ? 'anne-babası ve adı aynı' : 'ad ve soyad örtüşüyor'}).`, c.ids);
 
+  // 13) Eksik/çelişkili ilişkiler (iliskileriTamamla ile tek dokunuşta düzelir)
+  for (const x of iliskileriTamamla(veri).islemler) {
+    if (x.tur === 'evlilik') ekle('ebeveyn-evli-degil', 'orta', `${x.ids.map((i) => ad(by[i])).join(' ile ')} ortak çocukları olduğu hâlde evli olarak bağlı değil — kardeşler kopuk görünür.`, x.ids);
+    else if (x.tur === 'anne') ekle('anne-eksik', 'orta', `${ad(by[x.ids[0]])} kişisinin annesi boş; kardeşlerinin annesi ${ad(by[x.ids[1]])} — kardeş bağı kopuk.`, x.ids);
+    else if (x.tur === 'medeni') {
+      const i = (by[x.ids[0]].profile || {}).info || {};
+      if (i.marital === 'Bekâr') ekle('medeni-celiski', 'orta', `${ad(by[x.ids[0]])} “Bekâr” yazılı ama eşi kayıtlı.`, x.ids);
+    }
+  }
+
   const sira = { yuksek: 0, orta: 1, dusuk: 2 };
   return out.sort((a, b) => sira[a.onem] - sira[b.onem]);
+}
+
+// ---- İLİŞKİLERDEN TÜRETİLEN BİLGİLER (canlı ağaç) ----
+// Kişi kartı, Çınar ve denetim aynı kuralları kullansın diye burada.
+
+const _esHaritasi = (veri) => {
+  const m = new Map(), ekle = (a, b) => { if (!m.has(a)) m.set(a, new Set()); m.get(a).add(b); };
+  for (const e of veri.marriages || []) if (e.from !== e.to) { ekle(e.from, e.to); ekle(e.to, e.from); }
+  return m;
+};
+
+// Medeni durum, eşlerden: eşi (bağ ya da yazı) olan → "Evli"; kişi yaşıyor ve bağlı eşlerin
+// HEPSİ vefat etmiş, yazılı başka eş yok → "Dul". Eşi yoksa "" (bilinmiyor — "Bekâr" denmez).
+export function medeniOtomatik(veri, id) {
+  const by = Object.fromEntries((veri.nodes || []).map((n) => [n.id, n]));
+  const n = by[id]; if (!n) return '';
+  const bagli = [...(_esHaritasi(veri).get(id) || [])].map((i) => by[i]).filter(Boolean);
+  const bagliAd = new Set(bagli.map((x) => adAnahtari(adiGoster(x.name)).split(' ')[0]));
+  const yalnizYazi = (n.spouse || []).map((s) => adAnahtari(String(s).replace(' (aileden)', '')).split(' ')[0])
+    .filter((a) => a && !bagliAd.has(a));
+  if (!bagli.length && !yalnizYazi.length) return '';
+  if (n.alive !== false && bagli.length && !yalnizYazi.length && bagli.every((x) => x.alive === false)) return 'Dul';
+  return 'Evli';
+}
+
+// Gösterilecek medeni durum: elle girilen önce, boşsa ilişkilerden.
+export function medeniDurum(veri, id) {
+  const n = (veri.nodes || []).find((x) => x.id === id);
+  const elle = n && n.profile && n.profile.info && n.profile.info.marital;
+  return elle ? { deger: elle, otomatik: false } : { deger: medeniOtomatik(veri, id), otomatik: true };
+}
+
+// Kardeşler: baba (edges) VE anne (motherEdges) üzerinden. tur: 'oz' | 'baba-bir' | 'anne-bir'.
+// Annesi kayıtlı olmayan kardeş, babanın TEK eşi ise o annenin çocuğu sayılır (çıkarım: 'oz').
+export function kardesler(veri, id) {
+  const baba = new Map(), anne = new Map();
+  for (const e of veri.edges || []) baba.set(e.to, e.from);
+  for (const e of veri.motherEdges || []) anne.set(e.to, e.from);
+  const by = Object.fromEntries((veri.nodes || []).map((n) => [n.id, n]));
+  // ağaç-ebeveyni kadınsa (kızın çocuğu annesinin altında) o, anne sayılır
+  const ebeveyn = (c) => {
+    let b = baba.get(c), a = anne.get(c);
+    if (b && by[b] && by[b].sex === 'K' && !a) { a = b; b = null; }
+    if (b && a === b) a = null;
+    return { b: b || null, a: a || null };
+  };
+  const es = _esHaritasi(veri);
+  const tekEs = (b) => { const l = [...(es.get(b) || [])]; return l.length === 1 ? l[0] : null; };
+  const anneSon = (c) => { const { b, a } = ebeveyn(c); return a || (b ? tekEs(b) : null); };
+  const ben = ebeveyn(id), benAnne = anneSon(id);
+  const aday = new Set();
+  for (const [c, p] of baba) if (c !== id && (p === ben.b || p === ben.a || p === benAnne)) aday.add(c);
+  for (const [c, p] of anne) if (c !== id && (p === ben.a || p === ben.b || p === benAnne)) aday.add(c);
+  const out = [];
+  for (const c of aday) {
+    if (!by[c]) continue;
+    const o = ebeveyn(c), oAnne = anneSon(c);
+    const ayniBaba = !!(ben.b && o.b && ben.b === o.b);
+    const ayniAnne = !!(benAnne && oAnne && benAnne === oAnne);
+    const tur = ayniBaba && ayniAnne ? 'oz'
+      : ayniBaba ? (benAnne && oAnne ? 'baba-bir' : 'oz')
+      : ayniAnne ? (ben.b && o.b ? 'anne-bir' : 'oz') : null;
+    if (tur) out.push({ id: c, tur });
+  }
+  return out;
+}
+
+// Eksik ilişkileri tamamla (önizlemeli; kullanıcı onaylar). Yalnız ÇIKARILABİLENİ ekler, hiçbir şey silmez:
+//  1) Çocuğun babası ve annesi kayıtlı ama ikisi evli değil → evlilik bağı
+//  2) Annesi boş çocuk; babasının TEK eşi var ve o eş, babanın en az bir başka çocuğunun annesi → anne bağı
+//  3) Medeni durumu boş ama eşi olan → "Evli"/"Dul"; "Bekâr" yazılı ama eşi olan → "Evli"
+// Dönüş: { veri, sayi, ozet, islemler:[{tur, ids, mesaj}] }
+export function iliskileriTamamla(veri0) {
+  const veri = JSON.parse(JSON.stringify(veri0));
+  veri.marriages = veri.marriages || []; veri.motherEdges = veri.motherEdges || []; veri.edges = veri.edges || [];
+  const by = Object.fromEntries((veri.nodes || []).map((n) => [n.id, n]));
+  const ad = (i) => adiGoster(by[i] && by[i].name);
+  const islemler = [];
+  const evli = () => _esHaritasi(veri);
+  // 1) ebeveynler evli değil
+  const baba = new Map(veri.edges.map((e) => [e.to, e.from]));
+  const anneOf = new Map(veri.motherEdges.map((e) => [e.to, e.from]));
+  const eklenen = new Set();
+  for (const [c, a] of anneOf) {
+    const b = baba.get(c);
+    if (!b || !by[b] || !by[a] || a === b || by[b].sex === 'K') continue;
+    const k = [a, b].sort().join('|'); if (eklenen.has(k) || (evli().get(a) || new Set()).has(b)) continue;
+    eklenen.add(k);
+    veri.marriages.push({ from: b, to: a, type: 'marriage' });
+    islemler.push({ tur: 'evlilik', ids: [b, a], mesaj: `${ad(b)} ile ${ad(a)} evli olarak bağlandı (ortak çocukları var)` });
+  }
+  // 2) eksik anne
+  const es = evli();
+  for (const [c, b] of baba) {
+    if (!by[c] || !by[b] || by[b].sex === 'K' || anneOf.has(c)) continue;
+    const l = [...(es.get(b) || [])]; if (l.length !== 1) continue;
+    const w = l[0]; if (!by[w] || by[w].sex === 'E') continue;
+    const kardesAnnesi = [...baba].some(([x, bb]) => bb === b && x !== c && anneOf.get(x) === w);
+    if (!kardesAnnesi) continue;
+    veri.motherEdges.push({ from: w, to: c, type: 'mother' }); anneOf.set(c, w);
+    if (!by[c].mother) by[c].mother = w;
+    islemler.push({ tur: 'anne', ids: [c, w], mesaj: `${ad(c)} kişisinin annesi ${ad(w)} olarak bağlandı (kardeşleriyle aynı anne)` });
+  }
+  // 3) medeni durum
+  for (const n of veri.nodes || []) {
+    const oto = medeniOtomatik(veri, n.id); if (!oto) continue;
+    const info = (n.profile && n.profile.info) || {};
+    const simdi = info.marital || '';
+    if (simdi && !(simdi === 'Bekâr' && oto)) continue;
+    n.profile = n.profile || {}; n.profile.info = { ...info, marital: oto };
+    islemler.push({ tur: 'medeni', ids: [n.id], mesaj: `${ad(n.id)}: medeni durum ${simdi ? `“${simdi}” → ` : ''}“${oto}”` });
+  }
+  const say = (t) => islemler.filter((x) => x.tur === t).length;
+  return { veri, sayi: islemler.length, islemler,
+    ozet: `${say('evlilik')} evlilik bağı, ${say('anne')} anne bağı, ${say('medeni')} medeni durum tamamlandı` };
+}
+
+// ---- KENDİNİ TAMAMLAYAN AĞAÇ: eksik bilgiler bakan kişiye göre küçük görevler ----
+// "Deden Kadir'in doğum yılını biliyor musun?" En yakın akrabadan başlar; her görev tek dokunuşla
+// cevaplanır. Dönüş: [{tur, id, soru, yakinlik, uzaklik}] (öncelik sırasıyla)
+
+// Bakanın gözünden yakınlık sözü (2. tekil iyelik): baban, ninen, amcan, kayınbaban…
+export function yakinlikSozu(g, ben, x) {
+  if (ben === x) return 'sen';
+  const P = (i) => [...(g.PARENTS.get(i) || [])], C = (i) => [...(g.CHILDREN.get(i) || [])], S = (i) => [...(g.SPOUSE.get(i) || [])];
+  const K = (i) => g.byId[i] && g.byId[i].sex === 'K';
+  const kardes = (i) => new Set(P(i).flatMap(C).filter((c) => c !== i));
+  if (P(ben).includes(x)) return K(x) ? 'annen' : 'baban';
+  if (C(ben).includes(x)) return K(x) ? 'kızın' : 'oğlun';
+  if (S(ben).includes(x)) return 'eşin';
+  if (kardes(ben).has(x)) return 'kardeşin';
+  for (const p of P(ben)) {
+    if (P(p).includes(x)) return K(x) ? 'ninen' : 'deden';
+    if (kardes(p).has(x)) return K(p) ? (K(x) ? 'teyzen' : 'dayın') : (K(x) ? 'halan' : 'amcan');
+    for (const pp of P(p)) if (P(pp).includes(x)) return K(x) ? 'büyük ninen' : 'büyük deden';
+  }
+  for (const c of C(ben)) if (C(c).includes(x)) return 'torunun';
+  for (const k of kardes(ben)) if (C(k).includes(x)) return 'yeğenin';
+  for (const e of S(ben)) if (P(e).includes(x)) return K(x) ? 'kayınvaliden' : 'kayınbaban';
+  for (const p of P(ben)) for (const k of kardes(p)) if (C(k).includes(x)) return 'kuzenin';
+  return '';
+}
+const iyelikIlgi = (soz, ad) => soz ? `${soz.charAt(0).toLocaleUpperCase('tr')}${soz.slice(1)} ${ilgiEki(ad)}` : ilgiEki(ad);
+const iyelik = (soz, ad) => soz ? `${soz.charAt(0).toLocaleUpperCase('tr')}${soz.slice(1)} ${ad}` : ad;
+
+export const TAMAMLA = { uzaklikMax: 3, hayattaNesilFarki: 3, aniUzaklikMax: 2 };
+
+export function tamamlamaGorevleri(veri, ben, atla = new Set(), max = 30) {
+  const g = grafKur(veri); if (!g.byId[ben]) return [];
+  const d = nesilHaritasi(g), benN = d.get(ben);
+  const uz = new Map([[ben, 0]]), q = [ben];
+  while (q.length) { const c = q.shift(); if (uz.get(c) >= TAMAMLA.uzaklikMax) continue;
+    for (const n of g.ADJ.get(c) || []) if (!uz.has(n)) { uz.set(n, uz.get(c) + 1); q.push(n); } }
+  const anneVar = new Set((veri.motherEdges || []).map((e) => e.to));
+  const babaOf = new Map((veri.edges || []).map((e) => [e.to, e.from]));
+  const SIRA = { hayatta: 0, anne: 1, dogum: 2, foto: 3, ani: 4 };
+  const out = [];
+  for (const [id, u] of uz) {
+    const n = g.byId[id]; if (!n || /^yeni kişi$/i.test(adiGoster(n.name))) continue;
+    // "Nevin Arslan (Kaya)" → ek için parantezsiz ad: "Nevin Arslan'ın"
+    const ad = adiGoster(n.name).replace(/\s*\([^)]*\)\s*$/, ''), soz = yakinlikSozu(g, ben, id), p = n.profile || {};
+    const sen = id === ben;
+    const ekle = (tur, soru) => { if (!atla.has(`${tur}:${id}`)) out.push({ tur, id, soru, yakinlik: soz, uzaklik: u }); };
+    const nesilFarki = benN != null && d.has(id) ? benN - d.get(id) : 0;
+    if (n.alive !== false && nesilFarki >= TAMAMLA.hayattaNesilFarki && !dogumYili(n))
+      ekle('hayatta', `${iyelik(soz, ad)} hâlâ hayatta mı? Ağaçta yaşıyor görünüyor.`);
+    const b = babaOf.get(id);
+    if (b && g.byId[b] && g.byId[b].sex !== 'K' && !anneVar.has(id))
+      ekle('anne', `${sen ? 'Annenin' : `${iyelikIlgi(soz, ad)} annesinin`} adı ağaçta yok. Kim olduğunu biliyor musun?`);
+    if (!dogumYili(n)) ekle('dogum', sen ? 'Kendi doğum yılını ekler misin? Zaman tüneli de seninle düzelir.' : `${iyelikIlgi(soz, ad)} doğum yılını biliyor musun?`);
+    if (!p.photo) ekle('foto', sen ? 'Bir profil fotoğrafın yok — ekler misin?' : `${iyelikIlgi(soz, ad)} bir fotoğrafı sende var mı?`);
+    if (n.alive === false && u <= TAMAMLA.aniUzaklikMax && !(p.memories || []).length)
+      ekle('ani', `${iyelik(soz, ad)} hakkında aklında kalan bir an var mı? Bir cümle bile yeter.`);
+  }
+  out.sort((a, b) => a.uzaklik - b.uzaklik || SIRA[a.tur] - SIRA[b.tur]);
+  return out.slice(0, max);
+}
+
+// Ağacın doluluk oranı (0–100): doğum yılı, fotoğraf ve (babası olanlarda) anne bağı
+export function agacDolulugu(veri) {
+  const N = (veri.nodes || []).filter((n) => !/^yeni kişi$/i.test(adiGoster(n.name)));
+  if (!N.length) return 0;
+  const anneVar = new Set((veri.motherEdges || []).map((e) => e.to));
+  const babali = new Set((veri.edges || []).map((e) => e.to));
+  let dolu = 0, toplam = 0;
+  for (const n of N) {
+    toplam += 2; dolu += (dogumYili(n) ? 1 : 0) + (n.profile && n.profile.photo ? 1 : 0);
+    if (babali.has(n.id)) { toplam++; if (anneVar.has(n.id)) dolu++; }
+  }
+  return Math.round((dolu / toplam) * 100);
+}
+
+// ---- CANLI AKIŞ: iki ağaç sürümü arasındaki değişikliğin insanca özeti ----
+// "Fatih Kaya'ya fotoğraf eklendi", "Yeni kişi: Ayşe (Mustafa'nın çocuğu)". Kayıt anında sunucu yazar,
+// herkesin ekranında akış olarak görünür. Dönüş: [{tur, mesaj, ids}] (en çok `max`; fazlası tek satırda özetlenir)
+export function degisiklikOzeti(eski0, yeni0, max = 12) {
+  const eski = eski0 || {}, yeni = yeni0 || {};
+  const E = Object.fromEntries((eski.nodes || []).map((n) => [n.id, n]));
+  const Y = Object.fromEntries((yeni.nodes || []).map((n) => [n.id, n]));
+  const ad = (n) => adiGoster(n && n.name) || 'Bir kişi';
+  const out = [], ekle = (tur, mesaj, ids) => out.push({ tur, mesaj, ids: ids.filter(Boolean) });
+  const anahtar = (l, f) => new Set((l || []).map(f));
+  const yeniBag = (alan) => {
+    const once = anahtar(eski[alan], (e) => `${e.from}|${e.to}`);
+    return (yeni[alan] || []).filter((e) => !once.has(`${e.from}|${e.to}`) && Y[e.from] && Y[e.to]);
+  };
+  const babaY = new Map((yeni.edges || []).map((e) => [e.to, e.from]));
+  const anneY = new Map((yeni.motherEdges || []).map((e) => [e.to, e.from]));
+  // kişiler
+  for (const n of yeni.nodes || []) {
+    if (E[n.id]) continue;
+    const p = Y[babaY.get(n.id)] || Y[anneY.get(n.id)];
+    ekle('kisi', `Yeni kişi: ${ad(n)}${p ? ` (${ilgiEki(ad(p))} ${n.sex === 'K' ? 'kızı' : n.sex === 'E' ? 'oğlu' : 'çocuğu'})` : ''}`, [n.id]);
+  }
+  for (const n of eski.nodes || []) if (!Y[n.id]) ekle('silme', `${ad(n)} ağaçtan çıkarıldı`, []);
+  for (const n of yeni.nodes || []) {
+    const o = E[n.id]; if (!o) continue;
+    if (ad(o) !== ad(n)) ekle('ad', `${ad(o)} → ${ad(n)} (ad düzeltildi)`, [n.id]);
+    if (o.alive !== false && n.alive === false) ekle('vefat', `${ad(n)} vefat etmiş olarak işaretlendi`, [n.id]);
+    const po = o.profile || {}, pn = n.profile || {};
+    if (pn.photo && pn.photo !== po.photo) ekle('foto', `${yonelmeEki(ad(n))} profil fotoğrafı eklendi`, [n.id]);
+    const gal = (pn.gallery || []).length - (po.gallery || []).length;
+    if (gal > 0) ekle('galeri', `${ilgiEki(ad(n))} galerisine ${gal} fotoğraf/video eklendi`, [n.id]);
+    const ani = (pn.memories || []).length - (po.memories || []).length;
+    if (ani > 0) ekle('ani', `${ad(n)} için ${ani > 1 ? `${ani} yeni anı` : 'yeni bir anı'} yazıldı`, [n.id]);
+    const io = po.info || {}, inn = pn.info || {};
+    const ADI = { dogum: 'doğum yılı', job: 'meslek', education: 'eğitim', marital: 'medeni durum', work: 'iş durumu' };
+    const deg = Object.keys(ADI).filter((k) => (inn[k] || '') !== (io[k] || '') && inn[k]);
+    if (deg.length) ekle('bilgi', `${ilgiEki(ad(n))} ${deg.map((k) => ADI[k]).join(', ')} bilgisi güncellendi`, [n.id]);
+  }
+  // bağlar (yeni kişinin kendi ebeveyn bağı ayrıca yazılmaz)
+  for (const m of yeniBag('marriages')) ekle('evlilik', `${Y[m.from] ? ad(Y[m.from]) : ''} ile ${ad(Y[m.to])} evli olarak bağlandı`, [m.from, m.to]);
+  for (const [alan, rol] of [['edges', 'babası'], ['motherEdges', 'annesi']])
+    for (const e of yeniBag(alan)) if (E[e.to]) ekle('bag', `${ilgiEki(ad(Y[e.to]))} ${Y[e.from].sex === 'K' && rol === 'babası' ? 'annesi' : rol} ${ad(Y[e.from])} olarak bağlandı`, [e.to, e.from]);
+  if (out.length > max) { const kalan = out.length - (max - 1); return [...out.slice(0, max - 1), { tur: 'ozet', mesaj: `…ve ${kalan} değişiklik daha`, ids: [] }]; }
+  return out;
 }
 
 // Güvenli otomatik düzeltme — YALNIZ kesin yanlışlar: bir erkeğin aynı çocuğun hem babası hem

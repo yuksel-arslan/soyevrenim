@@ -109,6 +109,27 @@ sıra numarası eklenir (Ali → Ali2; ekranda yine "Ali"), `tam-ad` çiftinde b
 (`localStorage.kok_cift_farkli`). Farklı cinsiyetteki kayıtlar asla birleştirilmez (kız ve oğlan aynı adı taşısa da ayrı kişidir).
 Canlı veritabanı yalnız bu ekrandan (yönetici oturumuyla) temizlenir; işlemler `gunluk`'e yazılır, geri alınabilir.
 
+## İlişkilerden türetilen bilgiler (canlı ağaç)
+
+Kişi kartı, Çınar ve denetim aynı kuralları kullanır (`api/_lib/agac.js`, istemcide `AgacLib`):
+
+| İşlev | Ne yapar |
+|---|---|
+| `medeniOtomatik(veri, id)` | Eşi (evlilik bağı ya da eş yazısı) olan → **Evli**; kişi yaşıyor, bağlı eşlerin hepsi vefat etmiş → **Dul**; eşi yoksa boş ("Bekâr" denmez) |
+| `medeniDurum(veri, id)` | Elle girilen önce, boşsa `medeniOtomatik` · `{deger, otomatik}` |
+| `kardesler(veri, id)` | Baba **ve** anne bağlarından kardeşler: `oz` / `baba-bir` / `anne-bir`. Kadın ağaç-ebeveyni anne sayılır; annesi boş kardeş babanın **tek** eşinin çocuğu sayılır |
+| `iliskileriTamamla(veri)` | Önizlemeli onarım, **hiçbir şey silmez**: ortak çocuğu olan anne-babayı evli bağlar · annesi boş çocuğu, babasının tek eşi kardeşlerinin de annesiyse ona bağlar · boş ya da "Bekâr" medeni durumu eşlerden doldurur |
+
+- **Kişi kartı:** medeni durum boşsa eşlerden seçili gelir ("eşinden otomatik"); kart kaydedilince yazılır.
+  Kardeşler listesi `kardesler` ile kurulur ("baba bir" / "anne bir" notuyla). Eskiden yalnız ağaç-ebeveyninin
+  çocuklarına bakılıyordu: annenin altında çizilen ya da yalnız anne bağıyla duran kardeş kopuk görünüyordu.
+- **Eşler:** evlilik bağı olan ama eş yazısı olmayan eşler de çip olarak görünür. "＋ eş ekle" ağaçta aynı adlı
+  (eşi olmayan) biri varsa **gerçek evlilik bağı** kurmayı önerir (`evlilikBagla`); eş eklenince iki tarafın
+  medeni durumu da güncellenir (`medeniTazele`).
+- **Veri denetimi:** yeni bulgular `ebeveyn-evli-degil`, `anne-eksik`, `medeni-celiski` (orta) ve
+  **🔗 Eksik ilişkiler → Tamamla** düğmesi (ayrıntı listesiyle).
+- Test: `test/denetim.test.mjs`.
+
 ## Veri denetimi (yönetici)
 
 Hesap menüsü → **🩺 Veri denetimi (N önemli)** ya da Çınar'a "saçmalıkları bul" / "veri denetimi".

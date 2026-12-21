@@ -72,3 +72,65 @@ test('uçtan uca: Ali Nevin\'i ekler, Veli aynı kişiyi yeniden ekler → Veli\
   assert.equal((await cagir(agac, { query: { adim: 'uyarilar' }, body: { jeton: ali } })).govde.uyarilar.length, 0);
   await D.sql`update agac set veri=${JSON.stringify(D.agac)}::jsonb where id=1`;
 });
+
+// ---- İlişkilerden türetilen bilgiler: medeni durum, kardeşler, eksik ilişkiler ----
+import { medeniOtomatik, kardesler, iliskileriTamamla } from '../api/_lib/agac.js';
+{
+  const K = (id, sex, extra = {}) => ({ id, name: id, sex, alive: true, spouse: [], ...extra });
+  const v = {
+    nodes: [K('Baba', 'E'), K('Anne', 'K'), K('Ali', 'E'), K('Veli', 'E'), K('Ayse', 'K'), K('Dul', 'K'), K('Merhum', 'E', { alive: false }),
+      K('Bekar', 'E', { profile: { info: { marital: 'Bekâr' } } }), K('Esi', 'K')],
+    edges: [{ from: 'Baba', to: 'Ali' }, { from: 'Baba', to: 'Veli' }, { from: 'Anne', to: 'Ayse' }],
+    motherEdges: [{ from: 'Anne', to: 'Ali' }],
+    marriages: [{ from: 'Baba', to: 'Anne' }, { from: 'Dul', to: 'Merhum' }, { from: 'Bekar', to: 'Esi' }],
+  };
+  test('medeniOtomatik: eşi olan Evli, eşi vefat etmiş yaşayan Dul, eşsiz boş', () => {
+    assert.equal(medeniOtomatik(v, 'Baba'), 'Evli');
+    assert.equal(medeniOtomatik(v, 'Dul'), 'Dul');
+    assert.equal(medeniOtomatik(v, 'Ali'), '');
+  });
+  test('kardesler: annenin altında çizilen ve annesi boş kardeş de bulunur', () => {
+    const l = kardesler(v, 'Ali').map((k) => k.id).sort();
+    assert.deepEqual(l, ['Ayse', 'Veli']);
+  });
+  test('iliskileriTamamla: eksik anneyi bağlar, Bekâr→Evli yapar, hiçbir şey silmez', () => {
+    const r = iliskileriTamamla(v);
+    assert.ok(r.veri.motherEdges.some((e) => e.from === 'Anne' && e.to === 'Veli'));
+    assert.equal(r.veri.nodes.find((n) => n.id === 'Bekar').profile.info.marital, 'Evli');
+    assert.equal(r.veri.edges.length, v.edges.length);
+    assert.equal(r.veri.marriages.length, v.marriages.length);
+  });
+}
+
+// ---- Kendini tamamlayan ağaç ----
+import { tamamlamaGorevleri, yakinlikSozu, agacDolulugu, grafKur } from '../api/_lib/agac.js';
+import { readFileSync as _oku } from 'node:fs';
+{
+  const yedek = JSON.parse(_oku(new URL('../yedek-cinsiyet-oncesi.json', import.meta.url), 'utf8'));
+  test('tamamlamaGorevleri: en yakından başlar, bakanın gözünden sorar, atlananı vermez', () => {
+    const l = tamamlamaGorevleri(yedek, 'p12222123');
+    assert.ok(l.length > 0);
+    for (let i = 1; i < l.length; i++) assert.ok(l[i].uzaklik >= l[i - 1].uzaklik);
+    assert.ok(l.some((g) => /^Baban /.test(g.soru)), l.slice(0, 3).map((g) => g.soru).join(' | '));
+    const ilk = l[0];
+    const l2 = tamamlamaGorevleri(yedek, 'p12222123', new Set([`${ilk.tur}:${ilk.id}`]));
+    assert.ok(!l2.some((g) => g.tur === ilk.tur && g.id === ilk.id));
+    assert.deepEqual(tamamlamaGorevleri(yedek, 'yok'), []);
+  });
+  test('yakinlikSozu: baban, deden, kardeşin', () => {
+    const g = grafKur(yedek);
+    const baba = [...g.PARENTS.get('p12222123')][0];
+    assert.equal(yakinlikSozu(g, 'p12222123', baba), 'baban');
+    const dede = [...(g.PARENTS.get(baba) || [])].find((x) => g.byId[x].sex !== 'K');
+    if (dede) assert.equal(yakinlikSozu(g, 'p12222123', dede), 'deden');
+    const kardes = [...g.CHILDREN.get(baba)].find((c) => c !== 'p12222123');
+    if (kardes) assert.equal(yakinlikSozu(g, 'p12222123', kardes), 'kardeşin');
+  });
+  test('agacDolulugu: 0–100, bilgi eklenince artar', () => {
+    const once = agacDolulugu(yedek);
+    const v = structuredClone(yedek);
+    v.nodes.slice(0, 60).forEach((n) => { n.profile = { info: { dogum: '1900' }, photo: 'x' }; });
+    assert.ok(agacDolulugu(v) > once);
+    assert.ok(once >= 0 && once <= 100);
+  });
+}
