@@ -1,0 +1,129 @@
+{
+ "aciklama": "Her sahne: baslik, alt baslik, seslendirme metni, en kısa süre (sn). {kisi} {dogum} {foto} {meslek} canlı veriden doldurulur.",
+ "sifre_sahneleri": [
+  1,
+  3,
+  5,
+  7,
+  9,
+  11,
+  13,
+  15
+ ],
+ "sahneler": [
+  {
+   "baslik": "",
+   "alt": "Ailemizin canlı soy ağacı<br>1615’ten bugüne",
+   "metin": "Soyevrenim'e hoş geldiniz. Burası, bin altı yüz on beşten bugüne ailemizin canlı soy ağacı. Sonuna kadar izleyin: aralarda, aile şifresinin rakamlarını söyleyeceğiz.",
+   "en_az_sn": 13.5
+  },
+  {
+   "baslik": "Kim olduğunuzu seçin",
+   "alt": "ağaç sizi merkeze alır",
+   "metin": "Önce adınızı yazıp kendinizi seçin. Ağaç sizi ortaya alır. Köklerden size uzanan altın çizgi, sizin soy hattınızdır.",
+   "en_az_sn": 12
+  },
+  {
+   "baslik": "İlk adımlar",
+   "alt": "kısa bir tanıtım size eşlik eder",
+   "metin": "İlk girişte, kısa bir tanıtım size yol gösterir.",
+   "en_az_sn": 9
+  },
+  {
+   "baslik": "Ağaçta gezinmek",
+   "alt": "yakınlaştırın, uzaklaştırın, döndürün",
+   "metin": "Artı ve eksi düğmeleriyle yaklaşıp uzaklaşır, sürükleyerek ağacı gezersiniz.",
+   "en_az_sn": 10
+  },
+  {
+   "baslik": "Kişi kartı",
+   "alt": "fotoğraf, bilgiler, anılar",
+   "metin": "Bir kişiye dokununca kartı açılır. En başta, sizin neyiniz olduğu yazar: Kadir, senin deden. Fotoğrafı, eşi, çocukları ve anıları da buradadır.",
+   "en_az_sn": 13
+  },
+  {
+   "baslik": "Sesli hikâye",
+   "alt": "kendi sesinizle anlatın, yazıya dökülsün",
+   "metin": "Ses kaydı düğmesiyle büyüklerimiz, hikâyelerini kendi sesleriyle anlatır; ses yazıya da dökülür.",
+   "en_az_sn": 8
+  },
+  {
+   "baslik": "Yol bul",
+   "alt": "iki kişi arasındaki akrabalık",
+   "metin": "Yol bul ile, iki kişinin akrabalığını öğrenirsiniz. Ağaç aradaki yolu altın renkle çizer.",
+   "en_az_sn": 9
+  },
+  {
+   "baslik": "Odak modu",
+   "alt": "bir kişi ve yakınları",
+   "metin": "Odak modu, bir kişiyi ve yakınlarını öne çıkarır.",
+   "en_az_sn": 6
+  },
+  {
+   "baslik": "Canlı ağaç",
+   "alt": "kim burada, kim ne ekledi",
+   "metin": "Ağaç canlıdır. Yeşil noktada, şu an kimlerin sitede olduğunu ve son eklenenleri görürsünüz.",
+   "en_az_sn": 9
+  },
+  {
+   "baslik": "Zaman tüneli",
+   "alt": "nesil nesil, dönemin olaylarıyla",
+   "metin": "Zaman tünelinde, en eski dedemizden size kadar, her kuşağı kendi dönemiyle tanırsınız.",
+   "en_az_sn": 14
+  },
+  {
+   "baslik": "Ağacı birlikte tamamlayalım",
+   "alt": "size özel küçük sorular",
+   "metin": "Tamamla düğmesi, eksik bilgileri küçük sorularla sorar. Bildiğinizi yazın, bilmediğinizi geçin.",
+   "en_az_sn": 10
+  },
+  {
+   "baslik": "Kökenimiz",
+   "alt": "1956 notu, arşiv kayıtları, araştırma rehberi",
+   "metin": "Köken bölümünde, bin dokuz yüz elli altı tarihli el çizimi ağaç, arşiv kayıtları ve araştırma rehberi var.",
+   "en_az_sn": 9
+  },
+  {
+   "baslik": "Sayılarla ailemiz",
+   "alt": "nesiller, isimler, ömürler",
+   "metin": "İstatistiklerde, ailemizi sayılarla görürsünüz.",
+   "en_az_sn": 7
+  },
+  {
+   "baslik": "Aile Meydanı",
+   "alt": "kutlamalar, haftanın sorusu, büyüğe sor, etkinlikler",
+   "metin": "Aile Meydanı'nda doğum günlerini kutlar, büyüklerimize soru sorar, buluşmaları duyurursunuz.",
+   "en_az_sn": 13
+  },
+  {
+   "baslik": "Aile sohbeti",
+   "alt": "herkesle ya da tanışmak istediğinizle",
+   "metin": "Aile sohbetinde herkesle yazışır, tanımadığınız akrabanıza tanışma daveti gönderirsiniz.",
+   "en_az_sn": 8
+  },
+  {
+   "baslik": "Çınar’a sorun",
+   "alt": "soyumuzu bilen yardımcınız",
+   "metin": "Çınar'a soyumuzla ilgili her şeyi sorabilirsiniz. Cevap verir, ve kişiyi ağaçta gösterir.",
+   "en_az_sn": 10
+  },
+  {
+   "baslik": "Rahat okuma",
+   "alt": "iri yazı · gece ve gündüz modu",
+   "metin": "İri yazı düğmesi yazıları büyütür. Ay ve güneş düğmesi, gece ve gündüz görünümünü değiştirir.",
+   "en_az_sn": 9
+  },
+  {
+   "baslik": "⚠️ Veritabanımız güncel değil",
+   "alt": "lütfen bilgilerinizi bugün güncelleyin",
+   "metin": "Ve çok önemli bir ricamız var. Veritabanımız güncel değil. {kisi} kişiden sadece {dogum} doğum yılı, {foto} fotoğrafı ve {meslek} mesleği kayıtlı. Lütfen bugün siteye girin. Kendi kartınızdan başlayın, sonra anne, baba, eş ve çocuklarınızın kartlarını tamamlayın. Fotoğraf ekleyin, yanlışları düzeltin. Ne kadar erken başlarsak, ağacımız o kadar çabuk tamamlanır.",
+   "en_az_sn": 30
+  },
+  {
+   "baslik": "",
+   "alt": "Bilgilerinizi bugün güncelleyin<br>Köklerinizi keşfedin, hikâyenizi ekleyin",
+   "metin": "Soyevrenim nokta kom. Bilgilerinizi bugün güncelleyin.",
+   "en_az_sn": 7
+  }
+ ]
+}

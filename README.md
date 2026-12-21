@@ -23,6 +23,7 @@ kendini denetler, çelişkide ilgilileri uyarır.
 - **Zaman tüneli** — 1615’ten bugüne nesil nesil, dönemin olaylarıyla; kendi soy yolculuğunu anlatımlı izle · [docs/zaman-tuneli.md](docs/zaman-tuneli.md)
 - **Kendini tamamlayan ağaç** — eksik bilgiler sana göre küçük sorular (“Deden Kadir’in doğum yılını biliyor musun?”), ağaç doluluk yüzdesi · [docs/tamamla.md](docs/tamamla.md)
 - **Kolay ve sıcak kullanım** — iri yazı (AA), kişi kartında “Kadir, senin deden.” girişi, 3 adımlı ilk tanıtım · [docs/kolay.md](docs/kolay.md)
+- **Tanıtım videosu üreticisi** — siteyi otomatik gezdirip Türkçe seslendirmeli yatay/dikey video üretir; şifre rakamları sahne aralarında · [scripts/tanitim/README.md](scripts/tanitim/README.md)
 - **Ailemizin bu ayı** — kota, katkılar, hikâye şeridi · [docs/kullanim.md](docs/kullanim.md)
 
 ## Teknoloji
