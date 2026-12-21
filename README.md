@@ -12,7 +12,7 @@ kendini denetler, çelişkide ilgilileri uyarır.
 - **Onay yok, öz-denetim var** — aile şifresiyle giren doğrudan kaydeder; çelişkide kaydeden ve bilgiyi ilk giren uyarılır · [docs/agac.md](docs/agac.md)
 - **Foto & video** — Cloudflare R2'de (sesli hikâyelerle aynı depo) ortak saklanır, herkes görür
 - **Fotoğraflı avatarlar, iletişim, sosyal medya, anılar**
-- **Mobil uyumlu, dark/light/yadigâr**
+- **Mobil uyumlu, light/dark/yadigâr** — leanaios tasarım dili (Google Sans Flex + Code, kehribar vurgu); varsayılan cihazın tercihi
 - **Kullanma kılavuzu** — aile üyeleri için kısa rehber: `/kilavuz.html` (karşılama ekranındaki bağlantı, alt/sol çubuktaki “Kılavuz” düğmesi ve hesap menüsü; tema sitedekiyle aynı)
 - **Aile Meydanı** — doğum günü kutlama, haftanın sorusu, büyüğe sor, etkinlikler, fotoğrafta kim var · [docs/meydan.md](docs/meydan.md)
 - **Tanışma daveti** — birbirini tanımayan akrabalara şık kart; kabulde iki kişilik özel sohbet · [docs/sohbet.md](docs/sohbet.md)

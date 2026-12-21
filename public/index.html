@@ -12,35 +12,36 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Soy Evreni">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0f141b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&family=Google+Sans+Code:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b1220; --bg2:#0e1526; --panel:#131c30; --panel2:#182238;
-  --line:#26324a; --line2:#334259;
-  --text:#e6edf6; --text-soft:#8c9cb4; --muted:#5f6f88;
-  --male:#4aa3ff; --female:#ff6fae; --spine:#ffc94a; --you:#ffd642;
-  --dead:#8b97ab; --edge:#42597a; --edge-lit:#ffc94a; --marriage:#e08aef;
-  --accent:#3dd6ec; --danger:#ff6a5e; --ok:#4ade80;
-  --shadow:rgba(0,0,0,.45);
+  /* leanaios tasarım dili — GECE: grafit zemin, kehribar vurgu */
+  --bg:#0f141b; --bg2:#121821; --panel:#161c25; --panel2:#1d2430;
+  --line:#2a3340; --line2:#3a4555;
+  --text:#f1f4f8; --text-soft:#a9b3c1; --muted:#768194;
+  --male:#60a5fa; --female:#f472b6; --spine:#fbbf24; --you:#fcd34d;
+  --dead:#8a94a3; --edge:#3e4b5e; --edge-lit:#fbbf24; --marriage:#c4b5fd;
+  --accent:#fbbf24; --accent-text:#fcd34d; --danger:#fca5a5; --ok:#5eead4;
+  --shadow:rgba(0,0,0,.55);
   /* düğüm konturu / vefat iç halkası — temaya göre değişir */
-  --node-edge:rgba(255,255,255,.28); --node-inner:rgba(255,255,255,.35);
+  --node-edge:rgba(255,255,255,.26); --node-inner:rgba(255,255,255,.34);
   /* vurgu zemini uzerindeki yazi + tam ekran katman zemini */
-  --on-accent:#06121a; --overlay:rgba(8,12,20,.97); --welcome-1:#101a30; --welcome-2:#0b1220;
+  --on-accent:#0a0a0a; --overlay:rgba(15,20,27,.97); --welcome-1:#161c25; --welcome-2:#0f141b;
 }
-/* GÜNDÜZ (light) modu */
+/* GÜNDÜZ (light) modu — leanaios: buz beyazı zemin, mürekkep yazı, kehribar vurgu */
 :root[data-theme="light"]{
-  --bg:#f4f6fb; --bg2:#ffffff; --panel:#ffffff; --panel2:#eef2f8;
-  --line:#dde3ec; --line2:#c6d0dd;
-  --text:#1a2438; --text-soft:#556076; --muted:#8794a8;
-  --male:#2f6fb8; --female:#c04d7d; --spine:#b8891f; --you:#c99a1e;
-  --dead:#9aa4b4; --edge:#c4cddb; --edge-lit:#c99a1e; --marriage:#a765b0;
-  --accent:#2596a8; --danger:#c8483e; --ok:#3a9a5a;
-  --shadow:rgba(30,50,90,.15);
-  --node-edge:rgba(20,32,54,.42); --node-inner:rgba(20,32,54,.30);
-  --on-accent:#ffffff; --overlay:rgba(244,246,251,.97); --welcome-1:#ffffff; --welcome-2:#eef2f8;
+  --bg:#f7f9fc; --bg2:#ffffff; --panel:#ffffff; --panel2:#eef3fa;
+  --line:#e2e7ee; --line2:#c9d2dd;
+  --text:#0f1722; --text-soft:#475263; --muted:#6b7686;
+  --male:#2563eb; --female:#db2777; --spine:#d97706; --you:#b45309;
+  --dead:#94a0b0; --edge:#c9d2dd; --edge-lit:#d97706; --marriage:#7c3aed;
+  --accent:#fbbf24; --accent-text:#b45309; --danger:#a11616; --ok:#0f766e;
+  --shadow:rgba(15,23,34,.14);
+  --node-edge:rgba(15,23,34,.40); --node-inner:rgba(15,23,34,.28);
+  --on-accent:#0a0a0a; --overlay:rgba(247,249,252,.97); --welcome-1:#ffffff; --welcome-2:#eef3fa;
 }
 /* ============ YADİGÂR — 1956 çizimine uygun tema ============
    Fahri Arslan'ın el çiziminin dilini ekrana taşır: yaşlanmış kağıt, elle
@@ -57,7 +58,7 @@
   --male:#7f96a8; --female:#b98a92; --spine:#a8863a; --you:#9c5a33;
   --dead:#9a9080; --edge:#8a7c62; --edge-lit:#9a7526; --marriage:#7f6f92;
   /* başlıktaki slate mavi-grisi mürekkep */
-  --accent:#4d5766; --danger:#9c4a3c; --ok:#5f7d48;
+  --accent:#4d5766; --accent-text:#4d5766; --danger:#9c4a3c; --ok:#5f7d48;
   --shadow:rgba(80,62,36,.28);
   /* Çizimdeki yapraklar gibi: açık dolgu + KOYU mürekkep kontur.
      Kağıt üzerinde düğümü okunur kılan asıl unsur bu. */
@@ -86,14 +87,15 @@
 /* Marka başlığı: elle yazılmış başlığın ağırlığını serif ile karşıla */
 :root[data-theme="yadigar"] .brand{font-family:Georgia,"Times New Roman",serif;
   letter-spacing:.3px}
-:root[data-theme="yadigar"] .brand .sub{font-family:"IBM Plex Mono",monospace}
+:root[data-theme="yadigar"] .brand .sub{font-family:"Google Sans Code",monospace}
 :root[data-theme="yadigar"] .dock,
 :root[data-theme="yadigar"] .topbar .tbtn,
 :root[data-theme="yadigar"] .inspector{backdrop-filter:none}
 html,body{background:var(--bg);transition:background .3s}
 *{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
-  font-family:"Inter",system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+  font-family:"Google Sans Flex",system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
   /* iOS lastik-bant (rubber-band) kaydırması dokunma olaylarını canvas'tan
      çalabiliyor; sayfa zaten kaydırılmıyor, davranışı tamamen kapatıyoruz. */
   overscroll-behavior:none;-webkit-overflow-scrolling:auto}
@@ -118,24 +120,24 @@ canvas{display:block;position:fixed;inset:0;
 .whoR small{color:var(--muted);text-align:right}
 /* soyevrenim işareti (çınar): renk tema token'ından */
 .logoIsaret{width:22px;height:22px;color:var(--spine);vertical-align:-4px;margin-right:7px;flex:none}
-.brand .sub{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--text-soft);
+.brand .sub{font-family:"Google Sans Code",monospace;font-size:10px;color:var(--text-soft);
   font-weight:400;letter-spacing:2px;text-transform:uppercase;margin-top:1px}
 .spacer{flex:1}
 .search{pointer-events:auto;position:relative}
-.search input{font-family:"Inter";font-size:13px;color:var(--text);background:var(--panel);
+.search input{font-family:"Google Sans Flex";font-size:13px;color:var(--text);background:var(--panel);
   border:1px solid var(--line);border-radius:7px;padding:9px 12px;width:200px;outline:none}
-.search input:focus{border-color:var(--accent)}
+.search input:focus{border-color:var(--accent-text)}
 .results{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--panel);
   border:1px solid var(--line);border-radius:7px;max-height:50vh;overflow:auto;display:none;box-shadow:0 12px 40px var(--shadow)}
 .results.show{display:block}
 .results .r{padding:8px 12px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--line)}
 .results .r:hover{background:var(--panel2)}
 .results .r small{color:var(--text-soft);margin-left:6px}
-.tbtn{pointer-events:auto;font-family:"Inter";font-size:13px;font-weight:500;color:var(--text);
+.tbtn{pointer-events:auto;font-family:"Google Sans Flex";font-size:13px;font-weight:500;color:var(--text);
   background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px 13px;cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;transition:.15s}
 .tbtn:hover{border-color:var(--line2);background:var(--panel2)}
-.tbtn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.tbtn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent-text);font-weight:600}
 .tbtn.primary:hover{filter:brightness(1.08)}
 
 /* sol araç kolonu */
@@ -146,7 +148,7 @@ canvas{display:block;position:fixed;inset:0;
 .dock button{width:40px;height:40px;border-radius:8px;background:var(--panel);border:1px solid var(--line);
   color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.15s}
 .dock button:hover{background:var(--panel2);border-color:var(--line2)}
-.dock button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.dock button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)}
 .dock button svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;
   stroke-linecap:round;stroke-linejoin:round;display:block}
 .dock .sep{height:1px;background:var(--line);margin:3px 4px}
@@ -161,15 +163,15 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .inspector .head{padding:18px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
 .inspector .dot{width:34px;height:34px;border-radius:50%;flex:none;margin-top:2px}
 .inspector h2{margin:0;font-size:19px;font-weight:600;line-height:1.2}
-.inspector .meta{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--text-soft);margin-top:3px}
+.inspector .meta{font-family:"Google Sans Code",monospace;font-size:11px;color:var(--text-soft);margin-top:3px}
 .inspector .close{margin-left:auto;background:none;border:none;color:var(--text-soft);font-size:20px;cursor:pointer}
 .inspector .body{padding:16px 18px;overflow:auto;flex:1}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;
   color:var(--text-soft);margin-bottom:5px}
-.field input,.field select{width:100%;font-family:"Inter";font-size:14px;color:var(--text);
+.field input,.field select{width:100%;font-family:"Google Sans Flex";font-size:14px;color:var(--text);
   background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:9px 11px;outline:none}
-.field input:focus,.field select:focus{border-color:var(--accent)}
+.field input:focus,.field select:focus{border-color:var(--accent-text)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .chip{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:20px;
@@ -192,7 +194,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .tbtn.danger:hover{background:rgba(224,100,90,.12);border-color:var(--danger)}
 
 /* alt durum çubuğu */
-.statusbar{position:fixed;left:72px;bottom:14px;z-index:9;   /* menünün (dock) sağında: simgeleri örtmesin */font-family:"IBM Plex Mono",monospace;
+.statusbar{position:fixed;left:72px;bottom:14px;z-index:9;   /* menünün (dock) sağında: simgeleri örtmesin */font-family:"Google Sans Code",monospace;
   font-size:11px;color:var(--muted);background:var(--panel);padding:6px 12px;border-radius:6px;
   border:1px solid var(--line);backdrop-filter:blur(6px);opacity:.92}
 .statusbar b{color:var(--text-soft)}
@@ -352,7 +354,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .aaUst{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);flex:none}
 .aaGovde{flex:1;overflow-y:auto;overflow-x:hidden;padding:24px}
 .aaIc{max-width:1000px;margin:0 auto}
-.aaAy{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.aaAy{font-family:"Google Sans Code",monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
 .aaCumle{font-size:clamp(19px,2.6vw,26px);font-weight:600;line-height:1.35;margin:8px 0 22px;color:var(--text);max-width:760px;text-wrap:balance}
 .aaIzgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
 .aaKart{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
@@ -375,7 +377,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .okuma{position:fixed;left:72px;bottom:50px;z-index:9;background:var(--panel);border:1px solid var(--line);
   border-radius:12px;box-shadow:0 8px 30px var(--shadow);max-width:230px;font-size:12px;color:var(--text-soft);overflow:hidden}
 .okumaBaslik{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:none;
-  color:var(--text);font:600 12px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+  color:var(--text);font:600 12px Google Sans Flex,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
 .okuma.kapali .okumaIcerik{display:none}
 .okuma.kapali #okumaOk{transform:rotate(180deg)}
 .okumaIcerik{padding:0 12px 10px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
@@ -396,7 +398,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   overflow-y:auto;overflow-x:hidden;z-index:2}
 .kokHikaye.acik{transform:none}
 .khIc{padding:22px 22px 40px;color:var(--text);font-size:13.5px;line-height:1.6}
-.khUst{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--spine);margin-bottom:12px}
+.khUst{font-family:"Google Sans Code",monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--spine);margin-bottom:12px}
 .khNot{margin:0 0 12px;padding:16px 18px;background:var(--bg2);border-left:3px solid var(--spine);border-radius:10px}
 .khNot p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.65;color:var(--text)}
 .khNot footer{margin-top:10px;font-size:12px;color:var(--text-soft)}
@@ -406,12 +408,12 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .khZaman{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line2)}
 .khZaman li{position:relative;margin:0 0 12px;padding-left:12px}
 .khZaman li::before{content:"";position:absolute;left:-21px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--spine);border:2px solid var(--panel)}
-.khYil{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--spine);font-weight:600;margin-bottom:4px}
+.khYil{display:block;font-family:"Google Sans Code",monospace;font-size:11.5px;color:var(--spine);font-weight:600;margin-bottom:4px}
 .khKart{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .khKart p{margin:4px 0 0;color:var(--text)}
 .khKartUst{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .khKaynak{margin-top:6px;font-size:11.5px;color:var(--muted)}
-.khKaynak a{color:var(--accent);text-decoration:none}
+.khKaynak a{color:var(--accent-text);text-decoration:none}
 .khKaynak a:hover{text-decoration:underline}
 .khEtiket{flex:none;font-size:10px;font-weight:600;letter-spacing:.3px;border-radius:9px;padding:1px 7px;border:1px solid var(--line2);color:var(--text-soft)}
 .kh-aile{border-color:var(--spine);color:var(--spine)}
@@ -421,7 +423,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .khOneri li{margin-bottom:6px}
 .khBul{margin-top:8px !important;padding-top:8px;border-top:1px dashed var(--line2);color:var(--text-soft) !important;font-size:12.5px}
 .khBos{padding:30px;color:var(--muted)}
-.khKoseGit{font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.khKoseGit{font-size:12px;color:var(--accent-text);text-decoration:none;white-space:nowrap}
 .khKose{margin-top:24px;padding:16px;border:1px solid var(--spine);border-radius:14px;background:var(--bg2)}
 .khAdim{margin:0;padding-left:20px}
 .khAdim li{margin-bottom:8px}
@@ -433,7 +435,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .khGrup{margin:14px 0 6px;font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--spine);text-transform:uppercase}
 .khKaynakca{margin:0;padding-left:18px;font-size:12.5px}
 .khKaynakca li{margin-bottom:8px;overflow-wrap:anywhere}
-.khKaynakca a{color:var(--accent);text-decoration:none;font-weight:500}
+.khKaynakca a{color:var(--accent-text);text-decoration:none;font-weight:500}
 .khKaynakca a:hover{text-decoration:underline}
 .khKaynakca span{display:block;color:var(--text-soft);margin-top:2px}
 @media (max-width:640px){ .khSozluk{grid-template-columns:1fr} .khSozluk dd{margin-bottom:6px} }
@@ -450,13 +452,13 @@ body:has(.inspector.show) #activeCard{display:none !important}
 #kayitForm label{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 4px;font-weight:600;letter-spacing:.2px}
 #kayitForm input,#kayitForm select{width:100%;box-sizing:border-box;font-size:15px;color:var(--text);background:var(--bg2);
   border:1px solid var(--line);border-radius:8px;padding:10px 12px;outline:none;font-family:inherit}
-#kayitForm input:focus,#kayitForm select:focus{border-color:var(--accent)}
+#kayitForm input:focus,#kayitForm select:focus{border-color:var(--accent-text)}
 #kayitForm .kSatir{display:flex;gap:8px}
 #kayitForm .kSatir>*{flex:1;min-width:0}
 #kayitForm .kCins{display:flex;gap:6px}
 #kayitForm .kCins button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);
   color:var(--text-soft);cursor:pointer;font-size:14px}
-#kayitForm .kCins button.sec{border-color:var(--accent);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
+#kayitForm .kCins button.sec{border-color:var(--accent-text);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent)}
 #kBagSonuc{margin-top:4px;border:1px solid var(--line);border-radius:8px;max-height:180px;overflow:auto;display:none;background:var(--bg2)}
 #kBagSonuc div{padding:8px 11px;cursor:pointer;font-size:13.5px;border-bottom:1px solid var(--line)}
 #kBagSonuc div:hover{background:var(--panel2)}
@@ -471,7 +473,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 #kVazgec{background:none;border:1px solid var(--line2);color:var(--text-soft)}
 #kHata{font-size:12.5px;color:var(--danger);margin-top:8px;min-height:16px;line-height:1.45}
 #kHata button{margin-top:6px;background:none;border:1px solid var(--accent);color:var(--text);border-radius:7px;padding:6px 10px;cursor:pointer}
-.whoKayit{padding:11px 14px;font-size:13px;color:var(--accent);cursor:pointer;border-top:1px solid var(--line);font-weight:600}
+.whoKayit{padding:11px 14px;font-size:13px;color:var(--accent-text);cursor:pointer;border-top:1px solid var(--line);font-weight:600}
 .whoKayit:hover{background:var(--panel2)}
 .whoBos{padding:10px 14px;color:var(--muted);font-size:13px;line-height:1.45}
 /* iPhone: "Ana Ekrana Ekle" yönergesi (alt sayfa) */
@@ -512,9 +514,9 @@ body:has(.inspector.show) #activeCard{display:none !important}
 /* ===== TANIŞMA DAVETİ KARTI (yalnız tema token'ları) ===== */
 .davetKart{position:relative;overflow:hidden;width:100%;max-width:380px;margin:0 auto;border-radius:22px;padding:26px 22px 20px;
   background:radial-gradient(130% 90% at 50% 0%,var(--panel2),var(--bg2) 70%);border:1px solid var(--spine);
-  box-shadow:0 24px 60px var(--shadow);color:var(--text);text-align:center;font-family:Inter,system-ui,sans-serif}
+  box-shadow:0 24px 60px var(--shadow);color:var(--text);text-align:center;font-family:Google Sans Flex,system-ui,sans-serif}
 .davetKart .dkIz{position:absolute;right:-30px;bottom:-34px;width:170px;height:170px;color:var(--spine);opacity:.08;pointer-events:none}
-.davetKart .dkUst{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:3px;color:var(--spine);text-transform:uppercase}
+.davetKart .dkUst{font:600 10.5px 'Google Sans Code',monospace;letter-spacing:3px;color:var(--spine);text-transform:uppercase}
 .davetKart .dkKisiler{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 10px}
 .davetKart .dkAv{width:78px;height:78px;border-radius:50%;flex:none;border:2px solid var(--spine);background:var(--bg2) center/cover no-repeat;
   display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--on-accent);box-shadow:0 8px 20px var(--shadow)}
@@ -527,16 +529,16 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .davetKart .dkNot{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
   font-size:14.5px;line-height:1.55;font-style:italic;color:var(--text);text-align:left;white-space:pre-wrap}
 .davetKart .dkNot b{display:block;font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:6px;text-align:right}
-.davetKart .dkAlt{margin-top:16px;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:1.5px;color:var(--muted)}
+.davetKart .dkAlt{margin-top:16px;font:500 10.5px 'Google Sans Code',monospace;letter-spacing:1.5px;color:var(--muted)}
 .davetPen{position:fixed;inset:0;z-index:62;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .davetPen .dpKutu{width:min(440px,100%);max-height:92vh;overflow:auto;padding:4px}
-.davetPen textarea{width:100%;box-sizing:border-box;margin-top:12px;min-height:84px;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--text);
+.davetPen textarea{width:100%;box-sizing:border-box;margin-top:12px;min-height:84px;font:15px/1.5 Google Sans Flex,system-ui,sans-serif;color:var(--text);
   background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;outline:none}
-.davetPen textarea:focus{border-color:var(--accent)}
+.davetPen textarea:focus{border-color:var(--accent-text)}
 .davetPen .dpDugmeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .davetPen .dpDugmeler button{flex:1;min-width:120px;padding:11px;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line2);background:var(--panel);color:var(--text)}
 .davetPen .dpDugmeler .birincil{background:var(--spine);border-color:var(--spine);color:var(--on-accent)}
-.tanisListe .tlBolum{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:1.5px;color:var(--muted);margin:16px 0 6px;text-transform:uppercase}
+.tanisListe .tlBolum{font:600 11px 'Google Sans Code',monospace;letter-spacing:1.5px;color:var(--muted);margin:16px 0 6px;text-transform:uppercase}
 .tanisListe .tlSatir{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin-top:6px;background:var(--panel)}
 .tanisListe .tlAv{width:40px;height:40px;border-radius:50%;flex:none;background:var(--bg2) center/cover no-repeat;border:1.5px solid var(--line2);
   display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--on-accent)}
@@ -563,7 +565,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 .meydan .mMetin small{display:block;color:var(--muted);font-size:11.5px}
 .meydan .mBtn{flex:none;font-size:12.5px;padding:6px 10px;border-radius:9px;border:1px solid var(--spine);background:none;color:var(--text);cursor:pointer;font-weight:600}
 .meydan .mBtn.dolu{background:var(--spine);color:var(--on-accent)}
-.meydan input,.meydan textarea,.meydan select{width:100%;box-sizing:border-box;font:15px Inter,system-ui,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;margin-top:6px}
+.meydan input,.meydan textarea,.meydan select{width:100%;box-sizing:border-box;font:15px Google Sans Flex,system-ui,sans-serif;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;outline:none;margin-top:6px}
 .meydan textarea{min-height:64px;resize:vertical}
 .meydan .mSoru{font-size:17px;font-weight:700;line-height:1.35;margin:4px 0 2px}
 .meydan .mBos{font-size:13px;color:var(--muted);padding:10px 2px;line-height:1.5}
@@ -591,17 +593,17 @@ body:has(.inspector.show) #activeCard{display:none !important}
   justify-content:center;background:radial-gradient(120% 90% at 50% 40%,var(--welcome-1),var(--welcome-2))">
   <div style="text-align:center;max-width:420px;padding:0 24px">
     <svg class="logoIsaret" viewBox="0 0 64 64" aria-hidden="true" style="width:64px;height:64px;margin:0 0 10px"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"> <path d="M10.1 29.9 A23 23 0 0 1 53.9 29.9" stroke-width="1.8" opacity=".45"/> <path d="M32 44 C28.715 41.9 11.852 35.9 10.1 29.9"/><path d="M32 44 C29.975 30.4 19.58 24.4 18.5 18.4"/><path d="M32 44 C32.0 26.0 32.0 20.0 32.0 14.0"/><path d="M32 44 C34.025 30.4 44.42 24.4 45.5 18.4"/><path d="M32 44 C35.285 41.9 52.147999999999996 35.9 53.9 29.9"/> <path d="M32 44 V56"/> <path d="M32 56 C29 58 25 59 21 59 M32 56 C35 58 39 59 43 59"/> </g> <g fill="currentColor"><circle cx="10.1" cy="29.9" r="4.3"/><circle cx="18.5" cy="18.4" r="4.3"/><circle cx="32.0" cy="14.0" r="4.3"/><circle cx="45.5" cy="18.4" r="4.3"/><circle cx="53.9" cy="29.9" r="4.3"/><circle cx="32" cy="56.5" r="3.6"/></g></svg>
-    <div id="welcomeLabel" style="font-family:'Inter';font-size:22px;font-weight:700;letter-spacing:-.4px;
+    <div id="welcomeLabel" style="font-family:'Google Sans Flex';font-size:22px;font-weight:700;letter-spacing:-.4px;
       color:var(--text);margin-bottom:4px">soyevrenim<span style="color:var(--muted);font-weight:500">.com</span></div>
-    <div id="welcomeSlogan" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
+    <div id="welcomeSlogan" style="font-family:'Google Sans Code',monospace;font-size:10px;letter-spacing:2px;
       color:var(--muted);margin-bottom:18px">Abdurrahman Oğulları · 1615'ten beri</div>
-    <h1 style="font-family:'Inter';font-weight:700;font-size:28px;margin:0 0 8px;color:var(--text)">Bu evrene kim bakıyor?</h1>
+    <h1 style="font-family:'Google Sans Flex';font-weight:700;font-size:28px;margin:0 0 8px;color:var(--text)">Bu evrene kim bakıyor?</h1>
     <p style="font-size:14px;color:var(--text-soft);line-height:1.5;margin:0 0 22px">
       Adını seç — evren seni merkezine alsın, soyunu köke kadar aydınlatsın.
       Herkes kendi bakışında evrenin merkezidir.</p>
     <div style="position:relative">
       <input id="whoInput" placeholder="adını yaz…" autocomplete="off"
-        style="width:100%;font-family:'Inter';font-size:16px;color:var(--text);background:var(--panel);
+        style="width:100%;font-family:'Google Sans Flex';font-size:16px;color:var(--text);background:var(--panel);
         border:1px solid var(--line);border-radius:9px;padding:13px 15px;outline:none;text-align:center">
       <div id="whoResults" style="position:absolute;top:calc(100% + 6px);left:0;right:0;
         background:var(--panel);border:1px solid var(--line);border-radius:9px;max-height:40vh;overflow:auto;
@@ -656,7 +658,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
     </form>
 
     <div id="welcomeStats" style="margin-top:28px;display:flex;gap:22px;justify-content:center;
-      font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:11px"></div>
+      font-family:'Google Sans Code',monospace;color:var(--muted);font-size:11px"></div>
   </div>
 </div>
 
@@ -709,7 +711,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
       <button id="chatBildirim" title="Telefon kilitliyken de yeni mesaj bildirimi al" style="display:none;background:none;border:1px solid var(--line2);border-radius:8px;
         color:var(--text-soft);font-size:12.5px;font-weight:600;padding:5px 9px;cursor:pointer">🔔 Bildirim al</button>
       <button id="chatDavet" title="Aileyi sohbete davet et" style="background:none;border:1px solid var(--line2);border-radius:8px;
-        color:var(--accent);font-size:12.5px;font-weight:600;padding:5px 9px;cursor:pointer">＋ Davet et</button>
+        color:var(--accent-text);font-size:12.5px;font-weight:600;padding:5px 9px;cursor:pointer">＋ Davet et</button>
       <button id="chatClose" style="background:none;border:none;color:var(--text-soft);font-size:18px;cursor:pointer">×</button>
     </div>
   </div>
@@ -749,7 +751,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
     </div>
   </div>
   <div id="acInfo" style="font-size:12px;color:var(--text-soft);margin-top:11px;line-height:1.6;display:none"></div>
-  <div id="acFoot" style="font-size:10px;color:var(--muted);margin-top:11px;font-family:'IBM Plex Mono',monospace">ayrıntı için uzun bas</div>
+  <div id="acFoot" style="font-size:10px;color:var(--muted);margin-top:11px;font-family:'Google Sans Code',monospace">ayrıntı için uzun bas</div>
   <!-- mobilde kart kompakt duruyor; bu ok detayları açar/kapatır -->
   <div id="acToggle" style="display:none;position:absolute;right:8px;bottom:4px;
     font-size:11px;color:var(--muted);cursor:pointer;padding:2px 6px;line-height:1">⌄</div>
@@ -760,7 +762,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   display:none;flex-direction:column;backdrop-filter:blur(4px)">
   <div class="kokenBas" style="display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;flex:none;gap:12px">
     <div class="kokenMetin" style="max-width:70%">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;
+      <div style="font-family:'Google Sans Code',monospace;font-size:11px;letter-spacing:3px;
         text-transform:uppercase;color:var(--spine);margin-bottom:6px">Kökenimiz</div>
       <div style="font-weight:700;font-size:20px;color:var(--text)">Abdurrahman Oğullarının Soy Ağacı</div>
       <div class="kokenAciklama" title="Tamamını okumak için dokun" style="font-size:13px;color:var(--text-soft);margin-top:6px;line-height:1.6;max-width:640px">
@@ -795,11 +797,11 @@ body:has(.inspector.show) #activeCard{display:none !important}
       <button id="kokenTam"  title="Tam ekran (çizime çift dokunarak da)" style="width:38px;height:38px;font-size:16px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;cursor:pointer">⛶</button>
       <button id="kokenFit"  title="Ekrana sığdır" style="width:38px;height:38px;font-size:15px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;cursor:pointer">⟲</button>
     </div>
-    <div id="kokenZoomLbl" style="position:absolute;left:26px;bottom:34px;font-family:'IBM Plex Mono',monospace;
+    <div id="kokenZoomLbl" style="position:absolute;left:26px;bottom:34px;font-family:'Google Sans Code',monospace;
       font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);
       border-radius:6px;padding:4px 8px">%100</div>
   </div>
-  <div class="kokenAltYazi" style="flex:none;text-align:center;padding:0 0 18px;font-family:'IBM Plex Mono',monospace;
+  <div class="kokenAltYazi" style="flex:none;text-align:center;padding:0 0 18px;font-family:'Google Sans Code',monospace;
     font-size:11px;color:var(--muted);letter-spacing:1px">1956 — Fahri Arslan · Fındıklı, Derbent köyü · Uzunaloğulları soyundan</div>
 </div>
 
@@ -810,7 +812,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   width:min(360px,92vw);background:var(--panel);border:1px solid var(--line2);
   border-radius:14px;box-shadow:0 16px 50px var(--shadow);overflow:hidden">
   <div style="display:flex;align-items:center;gap:8px;padding:12px 14px 8px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;
+    <div style="font-family:'Google Sans Code',monospace;font-size:10px;letter-spacing:2px;
       text-transform:uppercase;color:var(--spine);flex:1"><span id="rehberAd">Çınar · Asistan</span></div>
     <button id="rehberKapat" title="Kapat" style="background:none;border:none;color:var(--muted);
       font-size:16px;line-height:1;cursor:pointer;padding:2px 6px">✕</button>
@@ -820,7 +822,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
     background:none;border:none;padding:0;cursor:pointer;text-align:left">
     <div style="height:4px;border-radius:2px;background:var(--line);overflow:hidden">
       <div id="rehberKotaDolu" style="height:100%;width:0;background:var(--spine);transition:width .4s"></div></div>
-    <div id="rehberKotaYazi" style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);margin-top:4px"></div>
+    <div id="rehberKotaYazi" style="font-family:'Google Sans Code',monospace;font-size:10px;color:var(--muted);margin-top:4px"></div>
   </button>
   <div id="rehberMesaj" style="padding:0 14px;font-size:13.5px;line-height:1.55;color:var(--text);
     max-height:min(46vh,380px);overflow-y:auto;white-space:pre-line"></div>
@@ -879,7 +881,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
     padding:18px 24px;border-bottom:1px solid var(--line);flex:none">
     <div>
       <div style="font-weight:700;font-size:20px" id="analysisTitle">Soy Analizi</div>
-      <div style="font-size:12px;color:var(--text-soft);font-family:'IBM Plex Mono',monospace" id="analysisSub"></div>
+      <div style="font-size:12px;color:var(--text-soft);font-family:'Google Sans Code',monospace" id="analysisSub"></div>
     </div>
     <button id="analysisClose" style="background:var(--panel);border:1px solid var(--line);
       color:var(--text);font-size:14px;cursor:pointer;padding:9px 16px;border-radius:9px">← Ağaca dön</button>
@@ -913,7 +915,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   border-radius:12px;padding:14px 16px;box-shadow:0 12px 40px var(--shadow)">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
     <div style="font-size:11px;letter-spacing:2px;color:var(--muted);
-      font-family:'IBM Plex Mono',monospace">AKRABALIK YOLU</div>
+      font-family:'Google Sans Code',monospace">AKRABALIK YOLU</div>
     <button id="pathClose" style="background:none;border:none;color:var(--muted);
       font-size:16px;cursor:pointer;padding:0 4px">✕</button>
   </div>
@@ -926,7 +928,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   border-radius:12px;padding:12px 16px;box-shadow:0 8px 30px var(--shadow);width:min(340px,92vw)">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
     <span id="genLabel" style="font-size:12px;color:var(--muted);
-      font-family:'IBM Plex Mono',monospace">Nesil</span>
+      font-family:'Google Sans Code',monospace">Nesil</span>
     <span style="display:flex;gap:6px;align-items:center">
       <button id="genReset" style="background:var(--panel2);border:1px solid var(--line);
         color:var(--text);font-size:11px;border-radius:14px;padding:4px 10px;cursor:pointer">sıfırla</button>
@@ -2410,7 +2412,7 @@ function draw(){
       }
       ctx.strokeStyle=getVar("--line2"); ctx.globalAlpha=telAlpha; ctx.lineWidth=1+zoomOut*0.6; ctx.stroke();
       ctx.globalAlpha=1;
-      ctx.font=`600 10.5px 'IBM Plex Mono', monospace`;
+      ctx.font=`600 10.5px 'Google Sans Code', monospace`;
       const yazi=`${d}. nesil`, etW=ctx.measureText(yazi).width+12;
       // Halkanın solunda yer yoksa (dar ekran) etiket düğümlerin üstüne binmesin: atla
       if(scale>0.18 && sol && sol.x-etW-6>=4 && !etiketY.some(y=>Math.abs(y-sol.y)<NESIL_ETIKET_ARA)){
@@ -2490,7 +2492,7 @@ function draw(){
     ctx.setLineDash([]); ctx.globalAlpha=1;
     // orta noktada evlilik simgesi (yeterince uzaksa)
     if(scale>0.5 && dist>24){ const mx=(pa.x+pb.x)/2,my=(pa.y+pb.y)/2;
-      ctx.font="11px Inter"; ctx.fillStyle=getVar("--marriage");
+      ctx.font="11px Google Sans Flex"; ctx.fillStyle=getVar("--marriage");
       ctx.globalAlpha=lit?1:0.7; ctx.textAlign="center"; ctx.textBaseline="middle";
       ctx.fillText("⚭",mx,my); ctx.globalAlpha=1; }
   });
@@ -2531,7 +2533,7 @@ function draw(){
       ctx.setLineDash([]);
       const kolSayi=(CHILDREN.get(n.id)||new Set()).size;
       if(scale>0.45){
-        ctx.font=`700 ${Math.max(8,r*0.9)}px Inter`; ctx.fillStyle=getVar("--accent");
+        ctx.font=`700 ${Math.max(8,r*0.9)}px Google Sans Flex`; ctx.fillStyle=getVar("--accent");
         ctx.textAlign="center"; ctx.textBaseline="middle";
         ctx.fillText("+"+kolSayi, p.x, p.y-r-9);
       }
@@ -2648,7 +2650,7 @@ function draw(){
     // ismi küçük, düğümün hemen üstünde (koniyi kapatmaz)
     if(g>0.4){
       ctx.globalAlpha=g;
-      ctx.font="700 13px Inter, system-ui, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font="700 13px Google Sans Flex, system-ui, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
       const nm=dispName(n.name); const nmw=ctx.measureText(nm).width;
       const nmy=p.y-r-14;
       ctx.fillStyle=getVar("--bg"); ctx.globalAlpha=g*0.75;
@@ -2722,7 +2724,7 @@ function isimleriYerlestir(adaylar){
   if(activeNode && (activeNode._grow||0)>0.3 && nodeVisible(activeNode)){
     const ap=project(activeNode.x,activeNode.y,nodeHeight(activeNode));
     const ar=radius(activeNode)*zoomK()*ap.k;
-    ctx.font="700 13px Inter, system-ui, sans-serif";
+    ctx.font="700 13px Google Sans Flex, system-ui, sans-serif";
     const aw=ctx.measureText(dispName(activeNode.name)).width+14;
     yerlesen.push({x:ap.x-ar-6, y:ap.y-ar-6, w:2*ar+12, h:2*ar+12, dugum:true});
     yerlesen.push({x:ap.x-aw/2, y:ap.y-ar-24, w:aw, h:20, dugum:true});
@@ -2735,7 +2737,7 @@ function isimleriYerlestir(adaylar){
     const temelFs = isViewer?14.5 : isFounder?14 : onSpine?13 : oncelik===2?12.5 : 11.5;
     const fs = Math.max(10, Math.min(19, Math.round(temelFs*Math.max(0.85,depthK))));
     const kalin = isViewer||onSpine||isFounder||sel||hov ? 700 : 500;
-    ctx.font=`${kalin} ${fs}px Inter, system-ui, sans-serif`;
+    ctx.font=`${kalin} ${fs}px Google Sans Flex, system-ui, sans-serif`;
     const tw=ctx.measureText(t).width, padX=fs*0.5, h=fs*1.45, w=tw+padX*2, ara=r+5;
     const konumlar=[
       {x:p.x+ara,       y:p.y-h/2},          // sağ
@@ -3635,14 +3637,14 @@ function renderProfileSections(n){
     const card=document.createElement("div");
     card.style.cssText="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px";
     card.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline">
-        <span style="font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace">${escapeHtml(m.date||"")}</span>
+        <span style="font-size:11px;color:var(--muted);font-family:'Google Sans Code',monospace">${escapeHtml(m.date||"")}</span>
       </div>
       ${m.photo?`<div style="margin:6px 0;border-radius:6px;aspect-ratio:16/10;background:center/cover url(${m.photo})"></div>`:""}
       ${m.kaynak==="ses"?`<div style="font-size:12px;color:var(--muted);margin-top:4px">🎙 ${m.baslik?`<b style="color:var(--text)">${escapeHtml(m.baslik)}</b> · `:""}Anlatan: ${escapeHtml(m.anlatan||"")}${m.sure_sn?` · ${dkYaz(m.sure_sn)}`:""}</div>
         ${sesOynaticiHtml(m.ses_parcalar&&m.ses_parcalar.length?m.ses_parcalar:[m.ses_anahtar])}`:""}
       <div class="aniMetin" style="font-size:13px;line-height:1.5;margin-top:4px;white-space:pre-line">${escapeHtml(
         m.kaynak==="ses" && (m.text||"").length>MEMORY_MAX_CHARS ? (m.text||"").slice(0,MEMORY_MAX_CHARS)+"…" : (m.text||""))}</div>
-      ${m.kaynak==="ses" && (m.text||"").length>MEMORY_MAX_CHARS?`<button class="aniDevam" style="background:none;border:none;color:var(--accent);font-size:12px;padding:4px 0;cursor:pointer">Devamını oku</button>`:""}`;
+      ${m.kaynak==="ses" && (m.text||"").length>MEMORY_MAX_CHARS?`<button class="aniDevam" style="background:none;border:none;color:var(--accent-text);font-size:12px;padding:4px 0;cursor:pointer">Devamını oku</button>`:""}`;
     const devam=card.querySelector(".aniDevam");
     if(devam) devam.onclick=()=>{ card.querySelector(".aniMetin").textContent=m.text||""; devam.remove(); };
     const row=document.createElement("div"); row.style.cssText="display:flex;gap:8px;margin-top:8px";
@@ -3830,7 +3832,7 @@ function addMemory(n){
     <h3 style="margin:0 0 4px;font-size:17px">Anı ekle</h3>
     <div style="font-size:11px;color:var(--muted);margin-bottom:14px">${count+1}. / ${MEMORY_MAX_COUNT} anı</div>
     <div class="field"><label>Tarih</label><input id="mDate" placeholder="örn. 1985 yazı, ya da 12.06.1985"></div>
-    <div class="field"><label>Anı</label><textarea id="mText" rows="4" maxlength="${MEMORY_MAX_CHARS}" style="width:100%;font-family:'Inter';
+    <div class="field"><label>Anı</label><textarea id="mText" rows="4" maxlength="${MEMORY_MAX_CHARS}" style="width:100%;font-family:'Google Sans Flex';
       font-size:14px;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:6px;
       padding:9px 11px;outline:none;resize:vertical" placeholder="Bu anıyı anlat…"></textarea>
       <div id="mCount" style="font-size:11px;color:var(--muted);text-align:right;margin-top:3px">0 / ${MEMORY_MAX_CHARS}</div></div>
@@ -4260,7 +4262,7 @@ function updateStatus(){
   const rol = isAdmin ? `<button class="rolBtn" data-hesap style="color:var(--spine);font-weight:600" title="Hesap · çıkış">🔓 Yönetici</button> · `
     : sessionToken ? `<button class="rolBtn" data-hesap style="color:var(--text-soft)" title="Hesap · çıkış">👤 Aile üyesi</button> · ` : "";
   el.innerHTML = `${rol}${kisi} · <b>${bag}</b> bağ`
-    + (filtreli?` · <span style="color:var(--accent)">filtreli</span>`:"")
+    + (filtreli?` · <span style="color:var(--accent-text)">filtreli</span>`:"")
     + (dirty?` · <span style="color:var(--ok)">düzenlendi</span>`:"");
   if(document.getElementById("statsPanel")?.style.display==="block") renderStats();
 }
@@ -5371,7 +5373,7 @@ function rehberKisiBul(ad){ return rehberKisiAra(ad)[0] || null; }
     const b=document.createElement("button");
     b.textContent="🔑 Aile şifresiyle giriş yap";
     b.style.cssText="display:block;margin-top:6px;background:none;border:1px solid var(--line2);border-radius:8px;"
-      +"color:var(--accent);font-size:12.5px;font-weight:600;padding:6px 10px;cursor:pointer";
+      +"color:var(--accent-text);font-size:12.5px;font-weight:600;padding:6px 10px;cursor:pointer";
     b.onclick=()=>{ sifreBekle=true; giris.type="password"; giris.value=""; giris.placeholder="Aile şifresi";
       el("rehberGonder").textContent="Giriş"; giris.focus(); };
     n.appendChild(b);
@@ -5615,7 +5617,7 @@ function sesOynaticiHtml(anahtarlar){
     return `<div style="margin-top:6px">
       <audio controls preload="none" src="${u}" style="display:block;width:100%;height:36px"></audio>
       <div style="text-align:right;margin-top:3px"><a href="${u}&indir=1" download
-        style="font-size:12px;color:var(--accent);text-decoration:none">⇩ İndir${l.length>1?` (${i+1}. parça)`:""}</a></div></div>`;
+        style="font-size:12px;color:var(--accent-text);text-decoration:none">⇩ İndir${l.length>1?` (${i+1}. parça)`:""}</a></div></div>`;
   }).join("");
 }
 
@@ -5626,7 +5628,7 @@ async function aileAyiAc(){
     ekran=document.createElement("div"); ekran.id="aileAyi";
     ekran.style.cssText="position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;overflow:hidden";
     ekran.innerHTML=`<div class="aaUst">
-        <div style="min-width:0"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;
+        <div style="min-width:0"><div style="font-family:'Google Sans Code',monospace;font-size:10px;letter-spacing:3px;
           text-transform:uppercase;color:var(--spine)">Kullanım</div>
           <div style="font-weight:700;font-size:20px">Ailemizin bu ayı</div></div>
         <button id="aaKapat" class="tbtn">← Ağaca dön</button></div>
@@ -5668,8 +5670,8 @@ function aileAyiCiz(v){
     <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/>
     <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--spine)" stroke-width="10" stroke-linecap="round"
       stroke-dasharray="${(C*oran).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 66 66)"/>
-    <text x="66" y="64" text-anchor="middle" font-size="24" font-weight="700" fill="var(--text)" font-family="Inter, system-ui, sans-serif">%${trSayi(oran*100)}</text>
-    <text x="66" y="84" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">kullanıldı</text></svg>`;
+    <text x="66" y="64" text-anchor="middle" font-size="24" font-weight="700" fill="var(--text)" font-family="Google Sans Flex, system-ui, sans-serif">%${trSayi(oran*100)}</text>
+    <text x="66" y="84" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Google Sans Flex, system-ui, sans-serif">kullanıldı</text></svg>`;
   // katkılar
   const katki=(v.katki||[]).filter(x=>byId[x.kisi_id]);
   const puan=x=>x.hikaye_sn/60 + x.eklenen;
@@ -5750,7 +5752,7 @@ function seritCiz(v, ay){
   const bugun=new Date(); const buAyMi=bugun.getUTCFullYear()===ay.getUTCFullYear()&&bugun.getUTCMonth()===ay.getUTCMonth();
   let etiket="";
   for(let gn=1; gn<=gunSayi; gn++){
-    if(gn===1||gn%5===0||gn===gunSayi) etiket+=`<text x="${x(gn).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${gn}</text>`;
+    if(gn===1||gn%5===0||gn===gunSayi) etiket+=`<text x="${x(gn).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Google Sans Code, monospace">${gn}</text>`;
     etiket+=`<line x1="${x(gn).toFixed(1)}" x2="${x(gn).toFixed(1)}" y1="${taban}" y2="${taban+4}" stroke="var(--line2)"/>`;
   }
   const bugunCizgi = buAyMi ? `<line x1="${x(bugun.getUTCDate()).toFixed(1)}" x2="${x(bugun.getUTCDate()).toFixed(1)}" y1="6" y2="${taban}" stroke="var(--line2)" stroke-dasharray="3 3"/>` : "";
@@ -5792,10 +5794,10 @@ async function hikayeAnlat(n){
   const ov=document.createElement("div");
   ov.style.cssText="position:fixed;inset:0;z-index:60;background:var(--overlay);display:flex;align-items:center;justify-content:center;padding:16px";
   ov.innerHTML=`<div class="hkKart">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--spine)">Sesli hikâye</div>
+    <div style="font-family:'Google Sans Code',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--spine)">Sesli hikâye</div>
     <h3 style="margin:4px 0 6px;font-size:18px">${escapeHtml(dispName(n.name))} hakkında anlat</h3>
     <div id="hkAcik" style="font-size:13px;color:var(--text-soft);line-height:1.5">Acele etme; aklına geldiği gibi anlat. Kayıt uzun olabilir, kendi sesin saklanır ve yazıya çevrilir.</div>
-    <div id="hkSure" style="font-family:'IBM Plex Mono',monospace;font-size:38px;text-align:center;margin:18px 0 6px;color:var(--text)">00:00</div>
+    <div id="hkSure" style="font-family:'Google Sans Code',monospace;font-size:38px;text-align:center;margin:18px 0 6px;color:var(--text)">00:00</div>
     <div id="hkDurum" style="text-align:center;font-size:12px;color:var(--muted);min-height:18px"></div>
     <div id="hkOn" style="margin-top:8px"></div>
     <div id="hkDugmeler" style="display:flex;gap:8px;margin-top:14px">
@@ -6216,18 +6218,21 @@ applyEvren();
   const MOON='<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
   // Yadigâr: 1956 el çizimine uygun kağıt/mürekkep teması — yaprak simgesi
   const YAPRAK='<svg viewBox="0 0 24 24"><path d="M12 21c0-7 3-12 8-15-1 8-4 12-8 15z"/><path d="M12 21C8 18 5 14 4 6c5 3 8 8 8 15z"/></svg>';
-  // Yadigâr VARSAYILAN: uygulamanın görsel dili baba yadigârı 1956 çizimine
-  // uygun olmalı — tema gizli bir seçenek değil, kimliğin kendisi.
-  // Gece ve gündüz modları düğmeyle erişilebilir kalıyor.
-  const SIRA=["yadigar","dark","light"];   // düğme üçünü sırayla geçer
-  const VARSAYILAN="yadigar";
+  // Varsayılan: leanaios tasarım dili (gündüz/gece), cihazın tercihine göre.
+  // Yadigâr (1956 çizimi) düğmeyle seçilebilen üçüncü tema olarak kalıyor.
+  const SIRA=["light","dark","yadigar"];   // düğme üçünü sırayla geçer
+  let VARSAYILAN="light";
+  try{ if(matchMedia("(prefers-color-scheme: dark)").matches) VARSAYILAN="dark"; }catch(e){}
   function apply(mode){
     if(mode==="light"){ document.documentElement.setAttribute("data-theme","light");
-      if(btn){ btn.innerHTML=SUN; btn.title="Gündüz modu — yadigâr temaya geç"; } }
+      if(btn){ btn.innerHTML=SUN; btn.title="Gündüz modu — gece moduna geç"; } }
     else if(mode==="yadigar"){ document.documentElement.setAttribute("data-theme","yadigar");
-      if(btn){ btn.innerHTML=YAPRAK; btn.title="Yadigâr (1956 çizimi) — gece moduna geç"; } }
+      if(btn){ btn.innerHTML=YAPRAK; btn.title="Yadigâr (1956 çizimi) — gündüz moduna geç"; } }
     else { document.documentElement.removeAttribute("data-theme");
-      if(btn){ btn.innerHTML=MOON; btn.title="Gece modu — gündüz moduna geç"; } }
+      if(btn){ btn.innerHTML=MOON; btn.title="Gece modu — yadigâr temaya geç"; } }
+    // tarayıcı çubuğu rengi temayla uyumlu
+    const tc=document.querySelector('meta[name="theme-color"]');
+    if(tc) tc.content={light:"#f7f9fc",yadigar:"#e6dcc4"}[mode]||"#0f141b";
   }
   let saved=VARSAYILAN;
   try{ saved=localStorage.getItem(KEY)||VARSAYILAN; }catch(e){}
@@ -6591,7 +6596,7 @@ function girisPenceresi(neden){
         style="width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:var(--text)"></form>
       <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
         <button data-iptal class="tbtn">Vazgeç</button>
-        <button data-gir class="tbtn" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Giriş</button>
+        <button data-gir class="tbtn" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Giriş</button>
       </div></div>`;
     document.body.appendChild(ort);
     const inp=ort.querySelector("input[type=password]"), gir=ort.querySelector("[data-gir]");
@@ -6630,7 +6635,7 @@ function kisileriBirlestir(a, b, sonra){
       fotoğraf ve bilgiler birleşir. <b>Hangi ad kalsın?</b></div>
     ${satir(a,0)}${satir(b,1)}
     <div style="display:flex;gap:8px;margin-top:14px;justify-content:flex-end">
-      <button class="tbtn" data-iptal>Vazgeç</button><button class="tbtn" data-tamam style="background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Birleştir</button></div></div>`;
+      <button class="tbtn" data-iptal>Vazgeç</button><button class="tbtn" data-tamam style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Birleştir</button></div></div>`;
   document.body.appendChild(ort);
   ort.querySelector("[data-iptal]").onclick=()=>{ ort.remove(); if(typeof sonra==="function") sonra(); };
   ort.querySelector("[data-tamam]").onclick=()=>{
@@ -6908,35 +6913,35 @@ async function davetKartiPNG(gonderen, alici, mesaj){
   const g=x.createRadialGradient(W/2,0,60,W/2,H*0.35,H); g.addColorStop(0,V("--panel2")); g.addColorStop(1,V("--bg2"));
   x.fillStyle=V("--bg"); x.fillRect(0,0,W,H);
   const r=56; x.beginPath(); x.roundRect(40,40,W-80,H-80,r); x.fillStyle=g; x.fill(); x.lineWidth=4; x.strokeStyle=V("--spine"); x.stroke();
-  x.textAlign="center"; x.fillStyle=V("--spine"); x.font="600 30px 'IBM Plex Mono', monospace";
+  x.textAlign="center"; x.fillStyle=V("--spine"); x.font="600 30px 'Google Sans Code', monospace";
   x.fillText("T A N I Ş M A   D A V E T İ", W/2, 150);
   const resim=src=>new Promise(res=>{ if(!src) return res(null); const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; });
   const av=async(n,cx)=>{ const cy=330, R=118; x.save(); x.beginPath(); x.arc(cx,cy,R,0,6.283); x.closePath();
     const im=await resim((PROFILES[n.id]||{}).photo);
     if(im){ x.clip(); const k=Math.max(2*R/im.width,2*R/im.height); x.drawImage(im,cx-im.width*k/2,cy-im.height*k/2,im.width*k,im.height*k); }
-    else { x.fillStyle=nodeColor(n); x.fill(); x.fillStyle=V("--on-accent"); x.font="700 96px Inter, sans-serif"; x.textBaseline="middle"; x.fillText(basHarf(n),cx,cy+4); x.textBaseline="alphabetic"; }
+    else { x.fillStyle=nodeColor(n); x.fill(); x.fillStyle=V("--on-accent"); x.font="700 96px Google Sans Flex, sans-serif"; x.textBaseline="middle"; x.fillText(basHarf(n),cx,cy+4); x.textBaseline="alphabetic"; }
     x.restore(); x.beginPath(); x.arc(cx,cy,R,0,6.283); x.lineWidth=6; x.strokeStyle=V("--spine"); x.stroke(); };
   await av(gonderen, W/2-190); await av(alici, W/2+190);
   x.font="64px sans-serif"; x.fillText("🤝", W/2, 352);
-  x.fillStyle=V("--text"); x.font="700 64px Inter, sans-serif";
+  x.fillStyle=V("--text"); x.font="700 64px Google Sans Flex, sans-serif";
   x.fillText(`${dispName(gonderen.name)} & ${dispName(alici.name)}`, W/2, 560, W-160);
   const ak=akrabalik(gonderen, alici);
-  x.fillStyle=V("--spine"); x.font="700 38px Inter, sans-serif"; x.fillText(ak.baslik||"", W/2, 640, W-160);
+  x.fillStyle=V("--spine"); x.font="700 38px Google Sans Flex, sans-serif"; x.fillText(ak.baslik||"", W/2, 640, W-160);
   const sar=(metin, y, font, renk, satirH, maxSatir)=>{ x.font=font; x.fillStyle=renk; const kel=String(metin).split(/\s+/); let satir="", n=0;
     for(const k of kel){ const t=satir?satir+" "+k:k; if(x.measureText(t).width>W-220 && satir){ x.fillText(satir,W/2,y); y+=satirH; satir=k; if(++n>=maxSatir-1){ break; } } else satir=t; }
     if(satir){ x.fillText(satir,W/2,y); y+=satirH; } return y; };
-  let y=sar(ak.ozet||"", 710, "400 34px Inter, sans-serif", V("--text-soft"), 48, 4);
+  let y=sar(ak.ozet||"", 710, "400 34px Google Sans Flex, sans-serif", V("--text-soft"), 48, 4);
   if(mesaj){
     // önce satırlara böl (kutu içi genişlik), sonra kutuyu metne göre boyutla
-    x.font="italic 400 36px Inter, sans-serif";
+    x.font="italic 400 36px Google Sans Flex, sans-serif";
     const satirlar=[]; let sat="";
     for(const k of ("“"+mesaj+"”").split(/\s+/)){ const t=sat?sat+" "+k:k; if(x.measureText(t).width>W-320 && sat){ satirlar.push(sat); sat=k; } else sat=t; }
     if(sat) satirlar.push(sat);
     const L=satirlar.slice(0,7), kutuH=56+L.length*50+60;
     y+=30; x.beginPath(); x.roundRect(110,y,W-220,kutuH,28); x.fillStyle=V("--panel"); x.fill(); x.lineWidth=2; x.strokeStyle=V("--line"); x.stroke();
     x.fillStyle=V("--text"); L.forEach((l,i)=>x.fillText(l, W/2, y+66+i*50));
-    x.fillStyle=V("--muted"); x.font="600 28px Inter, sans-serif"; x.fillText("— "+dispName(gonderen.name), W/2, y+kutuH-30); }
-  x.fillStyle=V("--muted"); x.font="500 26px 'IBM Plex Mono', monospace"; x.fillText("soyevrenim.com · Abdurrahman Oğulları · 1615'ten beri", W/2, H-96);
+    x.fillStyle=V("--muted"); x.font="600 28px Google Sans Flex, sans-serif"; x.fillText("— "+dispName(gonderen.name), W/2, y+kutuH-30); }
+  x.fillStyle=V("--muted"); x.font="500 26px 'Google Sans Code', monospace"; x.fillText("soyevrenim.com · Abdurrahman Oğulları · 1615'ten beri", W/2, H-96);
   return await new Promise(res=>c.toBlob(res,"image/png"));
 }
 function davetPenceresi(icerik){
@@ -7096,7 +7101,7 @@ function uyariGoster(liste, baslik, okunduIds){
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${(u.ids||[]).filter(i=>byId[i]).slice(0,6).map(i=>`<button class="tbtn" data-kart="${i}" style="font-size:12px;padding:4px 9px">${escapeHtml(dispName(byId[i].name))}</button>`).join("")}</div></div>`).join("")}
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
       <button class="tbtn" data-sohbet>💬 Aile Sohbeti</button>
-      <button class="tbtn" data-tamam style="background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Tamam, gördüm</button></div></div>`;
+      <button class="tbtn" data-tamam style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Tamam, gördüm</button></div></div>`;
   document.body.appendChild(ort);
   const kapat=()=>{ ort.remove();
     if(okunduIds) fetch("/api/agac?adim=uyari-okundu",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jeton:sessionToken||"", ids:okunduIds})}).catch(()=>{}); };
@@ -7134,14 +7139,14 @@ function veriDenetimiAc(filtre){
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-weight:700;font-size:16px">🩺 Veri denetimi${filtre==="cinsiyet-suphe"?" · cinsiyet":""}</div>
       <button class="tbtn" data-kapat>Kapat</button></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-      <button class="tbtn" data-filtre="" style="font-size:12px;${!filtre?"border-color:var(--accent)":""}">Tümü (${tum.length})</button>
-      <button class="tbtn" data-filtre="cinsiyet-suphe" style="font-size:12px;${filtre==="cinsiyet-suphe"?"border-color:var(--accent)":""}">⚥ Yalnız cinsiyet (${cinsSay})</button></div>
+      <button class="tbtn" data-filtre="" style="font-size:12px;${!filtre?"border-color:var(--accent-text)":""}">Tümü (${tum.length})</button>
+      <button class="tbtn" data-filtre="cinsiyet-suphe" style="font-size:12px;${filtre==="cinsiyet-suphe"?"border-color:var(--accent-text)":""}">⚥ Yalnız cinsiyet (${cinsSay})</button></div>
     <div style="font-size:13px;color:var(--text-soft);line-height:1.5;margin:6px 0 10px">${l.length
       ? `<b>${l.length}</b> bulgu · <span style="color:var(--danger)">${say("yuksek")} önemli</span> · ${say("orta")} kontrol · ${say("dusuk")} küçük. Kişinin adına dokun: kartı açılır, oradan düzelt.`
       : "Tutarsızlık bulunmadı — ağaç temiz ✓"}</div>
     ${gd.sayi?`<div style="border:1px dashed var(--accent);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between">
       <span>Kesin yanlışlar: babanın aynı zamanda “anne” yazıldığı <b>${gd.sayi}</b> kayıt. Güvenle temizlenebilir (gerçek anneyi sonra bağlarsın).</span>
-      <button class="tbtn" data-guvenli style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent)">Düzelt</button></div>`:""}
+      <button class="tbtn" data-guvenli style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Düzelt</button></div>`:""}
     ${l.some(x=>x.tur==="cift-kayit")?`<button class="tbtn" data-cift style="width:100%;justify-content:center;margin-bottom:8px">🧹 Çift kayıtları aç</button>`:""}
     ${l.map(x=>`<div style="border:1px solid var(--line);border-left:3px solid ${ONEM[x.onem][1]};border-radius:8px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.5">
       <div style="font-size:10.5px;color:${ONEM[x.onem][1]};font-weight:700;letter-spacing:.3px;margin-bottom:2px">${ONEM[x.onem][0].toLocaleUpperCase("tr")}</div>
@@ -7193,7 +7198,7 @@ function ciftKayitlariAc(){
         <div>${kisi(a)}</div><div style="color:var(--muted)">↔</div><div>${kisi(b)}</div></div>
       <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
         <button class="tbtn" data-farkli="${i}">Farklı kişiler${c.neden==="kural"?" (sıra no ekle)":""}</button>
-        <button class="tbtn" data-birlestir="${i}" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent)">⇄ Birleştir</button></div></div>`; }).join("")}
+        <button class="tbtn" data-birlestir="${i}" style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">⇄ Birleştir</button></div></div>`; }).join("")}
   </div>`;
   document.body.appendChild(ort);
   ort.querySelector("[data-kapat]").onclick=()=>ort.remove();

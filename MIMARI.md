@@ -541,10 +541,26 @@ adlarını `SPIRAL_NAME`'den okuduğu için başka hiçbir yeri değiştirmek ge
 
 ## 11. Temalar
 
-Üç tema, `data-theme` ile: `yadigar` (**varsayılan**), `dark`, `light`.
-Düğme üçünü sırayla geçer. Anahtar `kok_theme_v2` — **sürümlü**, çünkü yadigâr
-varsayılan olduğunda daha önce tema seçmiş kullanıcılar eski tercihte kilitli
-kalıyordu ve sitede hiçbir değişiklik görmüyorlardı.
+Üç tema, `data-theme` ile: `light`, `dark` (**varsayılan: cihazın
+`prefers-color-scheme` tercihi**), `yadigar`. Düğme sırası gündüz → gece → yadigâr.
+Anahtar `kok_theme_v2` — yalnızca kullanıcı düğmeye bastığında yazılır; seçim
+yapmamış herkes yeni varsayılanı görür.
+
+**Gündüz / gece** leanaios.com tasarım dilini izler:
+
+| Token | Gündüz | Gece |
+|---|---|---|
+| `--bg` / `--panel` | `#f7f9fc` / `#fff` | `#0f141b` / `#161c25` |
+| `--text` / `--text-soft` | `#0f1722` / `#475263` | `#f1f4f8` / `#a9b3c1` |
+| `--accent` (kehribar zemin) | `#fbbf24` | `#fbbf24` |
+| `--accent-text` (vurgu yazı) | `#b45309` | `#fcd34d` |
+| `--on-accent` | `#0a0a0a` | `#0a0a0a` |
+
+Kehribar açık zeminde yazı olarak okunmaz; bu yüzden vurgu **yazısı** için
+`color:var(--accent-text)` kullanılır, `--accent` yalnız zemin/kenar/çizimde.
+
+**Fontlar:** Google Sans Flex (gövde, değişken `opsz`/`wght`) ve Google Sans Code
+(etiket/sayı). Canvas `ctx.font` da aynı adları kullanır. Yadigâr marka başlığı serif kalır.
 
 **Yadigâr**, 1956 çiziminin dilini taşır: sıcak kağıt, mürekkep kontur,
 yaprakların yıkanmış tonları, CSS gradyanıyla kağıt dokusu (dosya eklemeden),
