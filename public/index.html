@@ -2232,6 +2232,10 @@ function esCocukCumlesi(n){
   const esler=(n.spouse||[])
     .map(s=>dispName(String(s).replace(" (aileden)","")))
     .filter(Boolean);
+  // evlilik bağı olup yazısı olmayan eşler de (kayıt/öneri ile bağlananlar)
+  const ilk=x=>String(x).toLocaleLowerCase("tr").split(" ")[0];
+  (marriages||[]).forEach(m=>{ const o=m.from===n.id?byId[m.to]:m.to===n.id?byId[m.from]:null;
+    if(o && !esler.some(e=>ilk(e)===ilk(dispName(o.name)))) esler.push(dispName(o.name)); });
   if(esler.length) parcalar.push(`${esler.join(" ve ")} ile evli`);
   // çocuk sayısı: baba hattı + yalnızca anne hattından gelenler (çift sayma yok)
   const cocuk=(n._kids?n._kids.length:0)
@@ -2252,6 +2256,7 @@ function relativesOf(id){
   // kardeşler (aynı ebeveynin çocukları)
   if(me._parent) (me._parent._kids||[]).forEach(k=>set.add(k.id));
   if(me.mother) (motherEdges||[]).forEach(m=>{ if(m.from===me.mother) set.add(m.to); });
+  if(window.AgacLib && AgacLib.kardesler) AgacLib.kardesler(currentGraphJSON(), id).forEach(k=>set.add(k.id));
   // çocuklar (baba hattı + anne olunanlar)
   (me._kids||[]).forEach(k=>set.add(k.id));
   (motherEdges||[]).forEach(m=>{ if(m.from===id) set.add(m.to); });
@@ -3374,16 +3379,18 @@ function openInspector(n){
   kc.appendChild(kl); iBody.appendChild(kc);
 
   // ——— KARDEŞLER (aynı ebeveynin diğer çocukları) ———
-  const sibs=[];
-  if(n._parent){ (n._parent._kids||[]).forEach(k=>{ if(k!==n) sibs.push(k); }); }
-  // anne üzerinden kardeşler (aynı anneye bağlı, henüz eklenmemiş)
-  if(n.mother){ motherEdges.forEach(m=>{ if(m.from===n.mother && m.to!==n.id){ const s=byId[m.to];
-    if(s && !sibs.includes(s)) sibs.push(s); } }); }
+  // Baba (edges) VE anne (motherEdges) üzerinden; kadın ağaç-ebeveyni anne sayılır; annesi boş
+  // kardeş, babanın tek eşinin çocuğu sayılır (AgacLib.kardesler). Eskiden yalnız ağaç-ebeveyninin
+  // çocuklarına bakılıyordu: annenin altında çizilen ya da yalnız anne bağıyla duran kardeş kopuk görünüyordu.
+  const KTUR={ "baba-bir":"baba bir", "anne-bir":"anne bir" };
+  const sibs = window.AgacLib && AgacLib.kardesler
+    ? AgacLib.kardesler(currentGraphJSON(), n.id).map(k=>({n:byId[k.id], tur:k.tur})).filter(k=>k.n)
+    : (n._parent?(n._parent._kids||[]).filter(k=>k!==n):[]).map(k=>({n:k, tur:"oz"}));
   const sc=document.createElement("div");
   sc.innerHTML=`<div class="section-title">Kardeşler (${sibs.length})</div>`;
   const sl=document.createElement("div"); sl.className="kidlist";
-  sibs.forEach(s=>{ const row=document.createElement("div"); row.className="k"; row.dataset.id=s.id;
-    row.innerHTML=`<span class="kd" style="background:${nodeColor(s)}"></span>${dispName(s.name)}`;
+  sibs.forEach(({n:s,tur})=>{ const row=document.createElement("div"); row.className="k"; row.dataset.id=s.id;
+    row.innerHTML=`<span class="kd" style="background:${nodeColor(s)}"></span>${dispName(s.name)}${KTUR[tur]?` <small style="color:var(--muted);margin-left:auto">${KTUR[tur]}</small>`:""}`;
     sl.appendChild(row); });
   // kardeş ekle — ebeveyni olan varsa aynı ebeveyne, yoksa uyar
   const addSib=document.createElement("div"); addSib.className="k"; addSib.style.color="var(--accent)";
@@ -3550,6 +3557,7 @@ function renderProfileSections(n){
   // — Kişisel bilgiler —
   const info = prof.info || {};
   const medeniOpts = ["", "Bekâr", "Evli", "Nişanlı", "Boşanmış", "Dul"];
+  const medeni = medeniGoster(n.id);   // boşsa eşlerden: Evli / Dul
   const isOpts = ["", "Çalışıyor", "Emekli", "Öğrenci", "Ev hanımı", "Çalışmıyor"];
   const infoSec = document.createElement("div");
   infoSec.innerHTML = `<div class="section-title">Kişisel bilgiler</div>
@@ -3557,8 +3565,8 @@ function renderProfileSections(n){
     <div class="field"><label>Meslek</label><input id="piJob" value="${escapeHtml(info.job||"")}" placeholder="örn. öğretmen, mühendis…"></div>
     <div class="field"><label>Eğitim</label><input id="piEdu" value="${escapeHtml(info.education||"")}" placeholder="örn. Lise, İstanbul Üniv. İşletme"></div>
     <div class="row2">
-      <div class="field"><label>Medeni durum</label>
-        <select id="piMarital">${medeniOpts.map(o=>`<option value="${o}"${(info.marital||"")===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
+      <div class="field"><label>Medeni durum${medeni.otomatik&&medeni.deger?` <small style="color:var(--muted)">· eşinden otomatik</small>`:""}</label>
+        <select id="piMarital">${medeniOpts.map(o=>`<option value="${o}"${medeni.deger===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
       <div class="field"><label>İş durumu</label>
         <select id="piWork">${isOpts.map(o=>`<option value="${o}"${(info.work||"")===o?" selected":""}>${o||"—"}</option>`).join("")}</select></div>
     </div>`;
@@ -3895,9 +3903,56 @@ function renderSpouseChips(n){
     c.querySelector(".sp-name").onclick=(e)=>{ e.stopPropagation(); openSpouse(n, cleanName, isKin); };
     c.querySelector(".x").onclick=(e)=>{ e.stopPropagation(); n.spouse.splice(i,1); renderSpouseChips(n); touch(); };
     box.appendChild(c); });
+  // evlilik bağı olan ama kayıtta eş yazısı olmayan eşler (kayıt/öneri/Çınar ile bağlananlar)
+  const yazili=new Set(n.spouse.map(s=>adKatla(s.replace(" (aileden)","")).split(" ")[0]));
+  esBaglari(n.id).forEach(e=>{ if(yazili.has(adKatla(dispName(e.name)).split(" ")[0])) return;
+    const c=document.createElement("span"); c.className="chip"; c.style.cursor="pointer";
+    c.innerHTML=`<span class="sp-name">${escapeHtml(dispName(e.name))}</span> <small style="color:var(--muted)">aileden</small>`;
+    c.onclick=()=>{ openPanel(e); focus(e); };
+    box.appendChild(c); });
   const add=document.createElement("span"); add.className="chip add"; add.textContent="＋ eş ekle";
-  add.onclick=()=>{ const v=prompt("Eş adı (evlilikle katılan):"); if(v&&v.trim()){ n.spouse.push(v.trim()); renderSpouseChips(n); touch(); } };
+  add.onclick=()=>{ const v=prompt("Eş adı:"); if(!v||!v.trim()) return;
+    const ad=v.trim(), k=adKatla(ad);
+    // ağaçta bu adda biri varsa (eşi olmayan) evlilik bağıyla bağla — yazı değil gerçek bağ
+    const aday=nodes.filter(x=>x!==n && adKatla(dispName(x.name))===k && (!n.sex||!x.sex||x.sex!==n.sex)
+      && !esBaglari(x.id).length);
+    if(aday.length && confirm(`Ağaçtaki “${dispName(aday[0].name)}”${aday[0]._parent?` (${dispName(aday[0]._parent.name)} çocuğu)`:""} ile evlilik bağı kurulsun mu?\n\nİptal: yalnız ad olarak (dışarıdan eş) yazılır.`)){
+      evlilikBagla(n, aday[0]); renderSpouseChips(n); return;
+    }
+    n.spouse.push(ad); medeniTazele([n.id]); renderSpouseChips(n); touch(); };
   box.appendChild(add);
+}
+// Kişinin evlilik bağıyla bağlı eşleri (düğüm)
+function esBaglari(id){
+  return (marriages||[]).map(m=>m.from===id?m.to:m.to===id?m.from:null).filter(Boolean).map(i=>byId[i]).filter(Boolean);
+}
+// İki kişiyi evli olarak bağla (yazılar ve medeni durum da güncellenir)
+function evlilikBagla(a,b){
+  if(esBaglari(a.id).includes(b)) return;
+  marriages.push({from:a.id, to:b.id, type:"marriage"});
+  for(const [x,y] of [[a,b],[b,a]]){ x.spouse=x.spouse||[];
+    const k=adKatla(dispName(y.name)).split(" ")[0];
+    const i=x.spouse.findIndex(s=>adKatla(s.replace(" (aileden)","")).split(" ")[0]===k);
+    if(i>=0) x.spouse[i]=dispName(y.name)+" (aileden)"; else x.spouse.push(dispName(y.name)+" (aileden)");
+    if(!x.kin) x.kin=y.id; }
+  medeniTazele([a.id,b.id]);
+  reindex(); layoutRadial(); alpha=1; touch();
+  toast(`${dispName(a.name)} ile ${dispName(b.name)} evli olarak bağlandı ✓`);
+}
+// Medeni durum boşsa (ya da "Bekâr" yazılıysa) eşlerden otomatik doldur
+function medeniTazele(ids){
+  if(!window.AgacLib || !AgacLib.medeniOtomatik) return;
+  const veri=currentGraphJSON();
+  ids.forEach(id=>{ const oto=AgacLib.medeniOtomatik(veri,id); if(!oto) return;
+    const p=getProfile(id), m=(p.info||{}).marital||"";
+    if(m && m!=="Bekâr") return;
+    p.info={...(p.info||{}), marital:oto}; saveProfile(id,p); });
+}
+// Gösterilecek medeni durum: elle girilen, yoksa ilişkilerden
+function medeniGoster(id){
+  const m=(getProfile(id).info||{}).marital;
+  if(m) return {deger:m, otomatik:false};
+  return {deger: window.AgacLib&&AgacLib.medeniOtomatik ? AgacLib.medeniOtomatik(currentGraphJSON(),id) : "", otomatik:true};
 }
 // eş çipine tıklanınca: aileden→o düğümü aç; dışarıdan→düğüm ekle & bağla
 function openSpouse(n, spouseName, isKin){
@@ -3917,6 +3972,7 @@ function openSpouse(n, spouseName, isKin){
     nodes.push(nn);
     // eş bağı (marriage) ekle
     marriages.push({from:n.id, to:id, type:"marriage"});
+    medeniTazele([n.id, id]);
     // n'in kin'ini de işaretle
     n.kin=id;
     // n'in spouse listesinde "aileden" olarak güncelle (artık düğüm)
@@ -4993,7 +5049,7 @@ function kisiSecenekleri(k){
       if(info.dogum) c.push(`Doğum: ${info.dogum}`);
       if(info.job) c.push(`Meslek: ${info.job}`);
       if(info.education) c.push(`Eğitim: ${info.education}`);
-      if(info.marital) c.push(`Medeni durum: ${info.marital}`);
+      const md=medeniGoster(k.id); if(md.deger) c.push(`Medeni durum: ${md.deger}`);
       if(info.work) c.push(`Çalışma: ${info.work}`);
       return c.length ? `${ad}:\n${c.join("\n")}`
         : `${ad} için henüz kişisel bilgi girilmemiş. Biliyorsan ayrıntı kartından ekleyebilirsin (uzun bas).`;
@@ -7128,6 +7184,7 @@ function veriDenetimiAc(filtre){
   if(!window.AgacLib || !AgacLib.veriDenetimi) return;
   const veri=currentGraphJSON();
   const tum=AgacLib.veriDenetimi(veri), gd=AgacLib.guvenliDuzelt(veri);
+  const it=AgacLib.iliskileriTamamla ? AgacLib.iliskileriTamamla(veri) : {sayi:0};
   const l=filtre ? tum.filter(x=>x.tur===filtre) : tum;
   const cinsSay=tum.filter(x=>x.tur==="cinsiyet-suphe").length;
   document.getElementById("denetimPen")?.remove();
@@ -7147,6 +7204,12 @@ function veriDenetimiAc(filtre){
     ${gd.sayi?`<div style="border:1px dashed var(--accent);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px;display:flex;gap:10px;align-items:center;justify-content:space-between">
       <span>Kesin yanlışlar: babanın aynı zamanda “anne” yazıldığı <b>${gd.sayi}</b> kayıt. Güvenle temizlenebilir (gerçek anneyi sonra bağlarsın).</span>
       <button class="tbtn" data-guvenli style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Düzelt</button></div>`:""}
+    ${it.sayi?`<div style="border:1px dashed var(--accent);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px">
+      <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+        <span>🔗 Eksik ilişkiler: ${escapeHtml(it.ozet.replace("tamamlandı","tamamlanabilir"))}. Hiçbir şey silinmez.</span>
+        <button class="tbtn" data-iliski style="flex:none;background:var(--accent);color:var(--on-accent);border-color:var(--accent-text)">Tamamla</button></div>
+      <details style="margin-top:6px"><summary style="cursor:pointer;color:var(--text-soft)">Ayrıntı (${it.sayi})</summary>
+        <div style="margin-top:4px;color:var(--text-soft);line-height:1.6">${it.islemler.slice(0,80).map(x=>"• "+escapeHtml(x.mesaj)).join("<br>")}${it.sayi>80?"<br>…":""}</div></details></div>`:""}
     ${l.some(x=>x.tur==="cift-kayit")?`<button class="tbtn" data-cift style="width:100%;justify-content:center;margin-bottom:8px">🧹 Çift kayıtları aç</button>`:""}
     ${l.map(x=>`<div style="border:1px solid var(--line);border-left:3px solid ${ONEM[x.onem][1]};border-radius:8px;padding:9px 11px;margin-top:7px;font-size:13px;line-height:1.5">
       <div style="font-size:10.5px;color:${ONEM[x.onem][1]};font-weight:700;letter-spacing:.3px;margin-bottom:2px">${ONEM[x.onem][0].toLocaleUpperCase("tr")}</div>
@@ -7163,6 +7226,12 @@ function veriDenetimiAc(filtre){
     n.sex = n.sex==="K" ? "E" : "K"; reindex(); touch(); if(typeof cloudSave==="function") cloudSave(true);
     toast(`${dispName(n.name)} artık ${n.sex==="K"?"kadın":"erkek"} ✓`); veriDenetimiAc(filtre); });
   const c=ort.querySelector("[data-cift]"); if(c) c.onclick=()=>{ ort.remove(); ciftKayitlariAc(); };
+  const ib=ort.querySelector("[data-iliski]");
+  if(ib) ib.onclick=()=>{
+    if(!confirm(it.ozet.replace("tamamlandı","tamamlanacak")+". Onaylıyor musun?")) return;
+    sunucuSurumunuUygula(it.veri); touch();
+    toast("✓ "+it.ozet); veriDenetimiAc(filtre);
+  };
   const g=ort.querySelector("[data-guvenli]");
   if(g) g.onclick=()=>{
     if(!confirm(gd.ozet.replace("temizlendi","temizlenecek")+". Onaylıyor musun?")) return;

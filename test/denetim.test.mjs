@@ -72,3 +72,32 @@ test('uçtan uca: Ali Nevin\'i ekler, Veli aynı kişiyi yeniden ekler → Veli\
   assert.equal((await cagir(agac, { query: { adim: 'uyarilar' }, body: { jeton: ali } })).govde.uyarilar.length, 0);
   await D.sql`update agac set veri=${JSON.stringify(D.agac)}::jsonb where id=1`;
 });
+
+// ---- İlişkilerden türetilen bilgiler: medeni durum, kardeşler, eksik ilişkiler ----
+import { medeniOtomatik, kardesler, iliskileriTamamla } from '../api/_lib/agac.js';
+{
+  const K = (id, sex, extra = {}) => ({ id, name: id, sex, alive: true, spouse: [], ...extra });
+  const v = {
+    nodes: [K('Baba', 'E'), K('Anne', 'K'), K('Ali', 'E'), K('Veli', 'E'), K('Ayse', 'K'), K('Dul', 'K'), K('Merhum', 'E', { alive: false }),
+      K('Bekar', 'E', { profile: { info: { marital: 'Bekâr' } } }), K('Esi', 'K')],
+    edges: [{ from: 'Baba', to: 'Ali' }, { from: 'Baba', to: 'Veli' }, { from: 'Anne', to: 'Ayse' }],
+    motherEdges: [{ from: 'Anne', to: 'Ali' }],
+    marriages: [{ from: 'Baba', to: 'Anne' }, { from: 'Dul', to: 'Merhum' }, { from: 'Bekar', to: 'Esi' }],
+  };
+  test('medeniOtomatik: eşi olan Evli, eşi vefat etmiş yaşayan Dul, eşsiz boş', () => {
+    assert.equal(medeniOtomatik(v, 'Baba'), 'Evli');
+    assert.equal(medeniOtomatik(v, 'Dul'), 'Dul');
+    assert.equal(medeniOtomatik(v, 'Ali'), '');
+  });
+  test('kardesler: annenin altında çizilen ve annesi boş kardeş de bulunur', () => {
+    const l = kardesler(v, 'Ali').map((k) => k.id).sort();
+    assert.deepEqual(l, ['Ayse', 'Veli']);
+  });
+  test('iliskileriTamamla: eksik anneyi bağlar, Bekâr→Evli yapar, hiçbir şey silmez', () => {
+    const r = iliskileriTamamla(v);
+    assert.ok(r.veri.motherEdges.some((e) => e.from === 'Anne' && e.to === 'Veli'));
+    assert.equal(r.veri.nodes.find((n) => n.id === 'Bekar').profile.info.marital, 'Evli');
+    assert.equal(r.veri.edges.length, v.edges.length);
+    assert.equal(r.veri.marriages.length, v.marriages.length);
+  });
+}
