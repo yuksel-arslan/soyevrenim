@@ -8,6 +8,7 @@
 //   'belirsiz' → çelişkili ya da bulunamadı; ailenin teyidi gerekiyor
 // Ayrıntı: docs/asistan.md → "Soy tarihi"
 
+import { grafKur, nesilHaritasi, dogumYili, adiGoster, ilgiEki } from './agac.js';
 export const FAHRI_NOTU = {
   metin: 'Arhavi ilçesine bağlı Aşağı Potocur (Üçırmak) köyünden UZUNALOĞULLARI soyundan, tahminen 1615 yıllarında DERBENT köyüne gelip yerleşen Molla Memiş, Abdurrahman oğullarının atası ve ahfadıdır.',
   imza: '1956 — Fahri Arslan',
@@ -188,7 +189,7 @@ export const ARASTIRMA_REHBERI = [
 ];
 
 export const GUVEN_ETIKETI = {
-  aile: 'Aile kaydı', kaynak: 'Kaynakta geçiyor', yorum: 'Yorum', belirsiz: 'Teyit gerekli',
+  aile: 'Aile kaydı', kaynak: 'Kaynakta geçiyor', yorum: 'Yorum', belirsiz: 'Teyit gerekli', genel: 'Genel tarih',
 };
 
 // Asistan aracı için kısa, kaynaklı özet (istem bütçesi küçük)
@@ -202,4 +203,88 @@ export function soyTarihiOzet() {
     osmanli_arsivi: ARSIV.map((a) => ({ yil: a.yil, defter: a.ad, bulunabilir: a.bulunabilir, guven: GUVEN_ETIKETI[a.guven] })),
     not: 'Güveni "Teyit gerekli" ya da "Yorum" olan bilgileri kesinmiş gibi sunma; aile kaydı ile kaynakta geçeni ayır.',
   };
+}
+
+
+// ============================ ZAMAN TÜNELİ ============================
+// Ağaçta doğum yılı çok az (244 kişiden birkaçı) → tek tek tarih yerine NESİL takvimi:
+// kök (Molla Memiş, ~1615'te yerleşen yetişkin) ile bilinen doğum yılları arasından nesil aralığı
+// tahmin edilir; her nesle dönemin olayları eşlenir. Hepsi "tahmini" diye gösterilir.
+
+export const ZAMAN_TUNELI = { kokDogum: 1585, varsayilanAralik: 30, enAzAralik: 20, enCokAralik: 55 };
+
+// Genel tarih (güven: 'genel') + ailemizin kendi olayları (ZAMAN). Bölgeye dokunanlar öne çıkar.
+export const DONEMLER = [
+  { yil: 1603, bitis: 1617, baslik: 'Sultan I. Ahmed dönemi', metin: 'Molla Memiş’in Derbent’e yerleştiği yıllar. Sultanahmet Camii bu dönemde yapılır (1609–1617).', guven: 'genel' },
+  { yil: 1683, baslik: 'II. Viyana Kuşatması', metin: 'Osmanlı’nın Avrupa’daki ilerleyişi durur; uzun savaş yılları başlar.', guven: 'genel' },
+  { yil: 1774, baslik: 'Küçük Kaynarca Antlaşması', metin: 'Osmanlı–Rus savaşı (1768–1774) sona erer; Karadeniz artık yalnız Osmanlı’nın değildir.', guven: 'genel' },
+  { yil: 1839, baslik: 'Tanzimat Fermanı', metin: 'Can, mal ve namus güvencesi; düzenli nüfus sayımları ve askerlik yeniden düzenlenir. Potocur 1835 nüfus defterinde geçer.', guven: 'genel' },
+  { yil: 1853, bitis: 1856, baslik: 'Kırım Savaşı', metin: 'Karadeniz kıyısındaki köylerden pek çok genç cepheye gider.', guven: 'genel' },
+  { yil: 1877, bitis: 1878, baslik: '93 Harbi', metin: 'Osmanlı–Rus Savaşı. Berlin Antlaşması’yla Batum ve Artvin Rus idaresine geçer; Hopa–Arhavi hattı sınır bölgesi olur, göçler yaşanır.', guven: 'genel' },
+  { yil: 1916, bitis: 1918, baslik: 'Rus işgali ve Birinci Dünya Savaşı', metin: 'Rus ordusu 1916’da Doğu Karadeniz kıyısını işgal eder; bölge halkının bir kısmı batıya göç eder. 1918’de bölge geri alınır.', guven: 'genel' },
+  { yil: 1923, baslik: 'Cumhuriyet ilan edilir', metin: 'Yeni devletle birlikte okullar, nüfus kütükleri ve yeni idari düzen gelir.', guven: 'genel' },
+  { yil: 1934, baslik: 'Soyadı Kanunu', metin: 'Her aile bir soyadı alır. Abdurrahman oğulları da bu yıllarda bugünkü soyadlarını (Arslan ve diğerleri) seçer.', guven: 'genel' },
+  { yil: 1956, baslik: 'Fahri Arslan ağacı çizer', metin: 'Abdurrahman oğullarının soy ağacı elle çizilir; köken sağ alt köşeye not edilir. Bu site o çizimin yaşayan devamıdır.', guven: 'aile' },
+  { yil: 1959, baslik: 'Potocur’un adı değişir', metin: 'Aşağı Potocur Dülgerli, Yukarı Potocur Soğucak olur.', guven: 'kaynak' },
+  { yil: 1960, bitis: 1980, baslik: 'Büyük şehirlere göç', metin: 'Karadeniz köylerinden İstanbul’a ve yurt dışına göç hızlanır; aile ilk kez bu kadar uzak şehirlere dağılır.', guven: 'yorum' },
+  { yil: 2026, baslik: 'Soy evreni', metin: 'Dağılan aile aynı ağacın altında yeniden buluşur: herkes kendi dalını, fotoğrafını ve hikâyesini ekler.', guven: 'aile' },
+];
+
+// Nesil → tahmini doğum yılı. Bilinen doğum yıllarından (kök sabit) ortanca aralık; yoksa 30 yıl.
+export function nesilTakvimi(veri) {
+  const g = grafKur(veri), d = nesilHaritasi(g), Z = ZAMAN_TUNELI;
+  const oranlar = [];
+  for (const n of veri.nodes || []) {
+    const y = dogumYili(n), k = d.get(n.id);
+    if (y && k > 0) oranlar.push((y - Z.kokDogum) / k);
+  }
+  oranlar.sort((a, b) => a - b);
+  const ortanca = oranlar.length ? oranlar[Math.floor(oranlar.length / 2)] : Z.varsayilanAralik;
+  const aralik = Math.round(Math.min(Z.enCokAralik, Math.max(Z.enAzAralik, ortanca)));
+  const enDerin = Math.max(0, ...d.values());
+  const say = new Map(); for (const k of d.values()) say.set(k, (say.get(k) || 0) + 1);
+  const nesiller = [];
+  for (let k = 0; k <= enDerin; k++) {
+    const yil = Z.kokDogum + k * aralik;
+    // bu neslin hayatına (doğum → ~60 yaş) denk gelen dönemler
+    const donem = DONEMLER.filter((o) => (o.bitis || o.yil) >= yil + 10 && o.yil <= yil + 60);
+    nesiller.push({ nesil: k, yil, kisiSay: say.get(k) || 0, donem });
+  }
+  return { aralik, kokDogum: Z.kokDogum, bilinen: oranlar.length, nesiller, harita: d };
+}
+
+// Kişinin kökten kendisine uzanan yolculuğu: her adımda ata, tahmini yıl, kardeş/çocuk sayısı,
+// dönemin olayı ve sıcak bir anlatım cümlesi. Baba hattı esas; yoksa anne hattı.
+export function soyYolculugu(veri, id) {
+  const g = grafKur(veri), T = nesilTakvimi(veri), d = T.harita;
+  const by = g.byId; if (!by[id]) return null;
+  const baba = new Map((veri.edges || []).map((e) => [e.to, e.from]));
+  const anne = new Map((veri.motherEdges || []).map((e) => [e.to, e.from]));
+  const zincir = []; const gor = new Set(); let x = id;
+  while (x && by[x] && !gor.has(x)) { gor.add(x); zincir.unshift(x); x = baba.get(x) || anne.get(x); }
+  const kullanildi = new Set();
+  return zincir.map((pid, i) => {
+    const n = by[pid], k = d.has(pid) ? d.get(pid) : i, ad = adiGoster(n.name);
+    const yil = dogumYili(n) || (T.kokDogum + k * T.aralik), tahmini = !dogumYili(n);
+    const cocuk = [...(g.CHILDREN.get(pid) || [])].length;
+    const ebeveyn = i > 0 ? by[zincir[i - 1]] : null;
+    const kardes = ebeveyn ? Math.max(0, [...(g.CHILDREN.get(ebeveyn.id) || [])].length - 1) : 0;
+    const es = [...(g.SPOUSE.get(pid) || [])].map((e) => adiGoster(by[e].name));
+    const ilk = (s) => String(s).toLocaleLowerCase('tr').split(' ')[0];
+    const esYazi = (n.spouse || []).map((s) => adiGoster(String(s).replace(' (aileden)', ''))).filter((s) => s && !es.some((e) => ilk(e) === ilk(s)));
+    const esler = [...es, ...esYazi];
+    const donem = (T.nesiller[k] ? T.nesiller[k].donem : []).find((o) => !kullanildi.has(o.baslik)) || null;
+    if (donem) kullanildi.add(donem.baslik);
+    const info = (n.profile && n.profile.info) || {};
+    const c = [];
+    if (i === 0) c.push(`Her şey ${ad} ile başlar.`);
+    else c.push(`${ilgiEki(adiGoster(ebeveyn.name))} ${n.sex === 'K' ? 'kızı' : 'oğlu'} ${ad}${kardes ? `, ${kardes + 1} kardeşten biri` : ''}.`);
+    if (esler.length) c.push(`${esler.join(' ve ')} ile evlenir.`);
+    if (info.job) c.push(`Mesleği: ${info.job}.`);
+    if (cocuk && i < zincir.length - 1) c.push(`${cocuk} çocuğu olur.`);
+    if (n.alive === false && i === zincir.length - 1) c.push('Rahmetli.');
+    if (i === zincir.length - 1 && n.alive !== false) c.push('Ve bugün bu ağaca bakan kişi.');
+    return { id: pid, ad, nesil: k, yil, tahmini, cumle: c.join(' '), donem,
+      anilar: ((n.profile && n.profile.memories) || []).length, foto: (n.profile && n.profile.photo) || '' };
+  });
 }

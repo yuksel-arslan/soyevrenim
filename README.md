@@ -20,6 +20,7 @@ kendini denetler, çelişkide ilgilileri uyarır.
 - **Sesli hikâye** — kendi sesinle anlat; saklanır, yazıya çevrilir, anı olarak doğrudan karta eklenir · [docs/hikaye.md](docs/hikaye.md)
 - **Kökenimiz ve araştırma köşesi** — Fahri Arslan'ın 1956 notu, Osmanlı arşiv kayıtları, gençler için adım adım rehber, sözlük ve kaynakça · [docs/kaynakca.md](docs/kaynakca.md)
 - **Canlı ağaç** — değişiklik birkaç saniyede herkeste; “● N burada” ve ağaçta son olanlar akışı · [docs/canli.md](docs/canli.md)
+- **Zaman tüneli** — 1615’ten bugüne nesil nesil, dönemin olaylarıyla; kendi soy yolculuğunu anlatımlı izle · [docs/zaman-tuneli.md](docs/zaman-tuneli.md)
 - **Ailemizin bu ayı** — kota, katkılar, hikâye şeridi · [docs/kullanim.md](docs/kullanim.md)
 
 ## Teknoloji

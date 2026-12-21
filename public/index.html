@@ -114,6 +114,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
 .canliOlay small{color:var(--muted);display:block;font-size:11.5px}
 .canliOlay .ik{flex:none;width:26px;text-align:center;font-size:16px}
 @media (max-width:640px){ .canliPil .lbl{display:none} }
+/* ZAMAN TÜNELİ: nesil şeridi + anlatımlı yolculuk */
+#tunelEkran{position:fixed;inset:0;z-index:60;background:var(--overlay);display:flex;flex-direction:column;padding:22px 0 18px;overflow:hidden}
+#tunelEkran .tUst{padding:0 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#tunelEkran h2{margin:0;font-size:24px;letter-spacing:-.4px}
+#tunelEkran .tAlt{color:var(--text-soft);font-size:13.5px;margin-top:4px;max-width:640px;line-height:1.5}
+.tSerit{flex:1;display:flex;gap:14px;overflow-x:auto;padding:22px 22px 10px;scroll-snap-type:x mandatory;align-items:stretch}
+.tKart{flex:0 0 min(270px,78vw);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:auto}
+.tKart.benim{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tKart .tYil{font:600 30px "Google Sans Code",monospace;letter-spacing:-1px;color:var(--text)}
+.tKart .tYil small{font-size:13px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.tKart .tNesil{font:600 10.5px "Google Sans Code",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.tKart .tAta{font-weight:700;font-size:15px;color:var(--accent-text);cursor:pointer}
+.tKart .tOlay{border-top:1px dashed var(--line);padding-top:8px;font-size:13px;line-height:1.5;color:var(--text-soft)}
+.tKart .tOlay b{color:var(--text);display:block;font-size:13.5px}
+.tGuven{display:inline-block;font:600 9.5px "Google Sans Code",monospace;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--panel2);color:var(--muted);margin-top:3px}
+.tAlt2{padding:0 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#tunelTur{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:min(560px,94vw);background:var(--panel);
+  border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 60px var(--shadow);padding:16px 18px 12px;animation:turGir .4s ease}
+@keyframes turGir{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+#tunelTur .tYil{font:600 28px "Google Sans Code",monospace;letter-spacing:-1px}
+#tunelTur .tYil small{font-size:12px;color:var(--muted);letter-spacing:0;margin-left:6px}
+#tunelTur .tCumle{font-size:15.5px;line-height:1.55;margin:4px 0 8px}
+#tunelTur .tDonem{font-size:13px;line-height:1.5;color:var(--text-soft);background:var(--panel2);border-radius:10px;padding:8px 10px}
+#tunelTur .tKontrol{display:flex;align-items:center;gap:8px;margin-top:10px}
+#tunelTur .tNokta{flex:1;display:flex;gap:4px}
+#tunelTur .tNokta i{flex:1;height:3px;border-radius:2px;background:var(--line2)}
+#tunelTur .tNokta i.on{background:var(--accent)}
 /* Sesli komut: dinlerken mikrofon düğmesi nabız atar (görsel geri bildirim) */
 @keyframes micNabiz{0%{box-shadow:0 0 0 0 rgba(220,80,70,.55)}70%{box-shadow:0 0 0 9px rgba(220,80,70,0)}100%{box-shadow:0 0 0 0 rgba(220,80,70,0)}}
 #rehberMic.dinliyor{border-color:var(--danger);animation:micNabiz 1.3s infinite}
@@ -703,6 +730,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
   <div class="sep"></div>
   <button id="statsBtn" title="İstatistikler"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
   <button id="kokenBtn" title="Köken — 1956, Fahri Arslan'ın eseri"><svg viewBox="0 0 24 24"><path d="M6 4h9l3 3v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v4h4M8.5 13h7M8.5 16.5h7M8.5 9.5h2"/></svg></button>
+  <button id="tunelBtn" title="Zaman tüneli — 1615'ten bugüne nesil nesil, senin yolculuğun"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10"/><path d="M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/></svg></button>
   <button id="lensBtn" title="Katman / renklendirme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button>
   <button id="meydanBtn" title="Aile Meydanı — kutlamalar, haftanın sorusu, büyüğe sor, etkinlikler" onclick="meydanAc()"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></button>
   <button id="kilavuzBtn" title="Kullanma kılavuzu" onclick="window.open('/kilavuz.html','_blank','noopener')"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></svg></button>
@@ -4501,6 +4529,79 @@ function renderAnalysis(){
   renderStats(); // welcome özeti
 })();
 
+// ============================ ZAMAN TÜNELİ (docs/zaman-tuneli.md) ============================
+// Nesil şeridi (1615 → bugün, tahmini yıllar + dönemin olayları) ve anlatımlı yolculuk: kökten
+// kişiye adım adım; kamera atadan ataya gider, altın yol büyür, her adımda bir cümle + dönem.
+const tunelKimin=()=>byId[benId]||byId[viewerId]||activeNode||selNode||null;
+function zamanTuneliAc(){
+  if(!window.SoyTarihi || !SoyTarihi.nesilTakvimi){ toast("Zaman tüneli yükleniyor…"); return; }
+  const veri=currentGraphJSON(), T=SoyTarihi.nesilTakvimi(veri), kisi=tunelKimin();
+  const yol=kisi ? SoyTarihi.soyYolculugu(veri, kisi.id) : null;
+  const ataNeslinde=new Map((yol||[]).map(a=>[a.nesil,a]));
+  const G=SoyTarihi.GUVEN_ETIKETI||{};
+  document.getElementById("tunelEkran")?.remove();
+  const e=document.createElement("div"); e.id="tunelEkran";
+  const kartlar=T.nesiller.map(n=>{ const a=ataNeslinde.get(n.nesil);
+    return `<div class="tKart${a?" benim":""}" data-nesil="${n.nesil}">
+      <div class="tNesil">${n.nesil===0?"Kök":n.nesil+". nesil"} · ${n.kisiSay} kişi</div>
+      <div class="tYil">~${n.yil}<small>doğumlu</small></div>
+      ${a?`<div class="tAta" data-id="${a.id}">${escapeHtml(a.ad)}${kisi&&a.id===kisi.id?" (sen)":""}</div>`:""}
+      ${n.donem.map(o=>`<div class="tOlay"><b>${o.bitis&&o.bitis!==o.yil?o.yil+"–"+o.bitis:o.yil} · ${escapeHtml(o.baslik)}</b>${escapeHtml(o.metin)}<br><span class="tGuven">${escapeHtml(G[o.guven]||o.guven)}</span></div>`).join("")
+        || `<div class="tOlay" style="font-style:italic">Bu neslin hikâyesi henüz yazılmadı. Bir anı ekleyen ilk sen ol.</div>`}
+    </div>`; }).join("");
+  e.innerHTML=`<div class="tUst"><div><h2>⏳ Zaman tüneli</h2>
+      <div class="tAlt">Molla Memiş’ten bugüne ${T.nesiller.length} nesil. Yıllar <b>tahminidir</b>: kökün ~1615 yerleşimi ve ağaçtaki ${T.bilinen} doğum yılından nesil arası ~${T.aralik} yıl hesaplandı. Doğum yılı eklendikçe tünel kendini düzeltir.</div></div>
+      <button class="tbtn" data-kapat>Kapat</button></div>
+    <div class="tSerit">${kartlar}</div>
+    <div class="tAlt2">${yol?`<button class="tbtn primary" data-tur style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text);font-weight:600">▶ ${escapeHtml(dispName(kisi.name))} için yolculuğu başlat</button>`
+      :`<span style="color:var(--text-soft);font-size:13px">Kendi yolculuğunu görmek için önce ağaçta kendini seç (“Bu evrene kim bakıyor?”).</span>`}
+      <span style="color:var(--muted);font-size:12px">Kartı kaydır · atanın adına dokun</span></div>`;
+  document.body.appendChild(e);
+  e.querySelector("[data-kapat]").onclick=()=>e.remove();
+  e.querySelectorAll(".tAta").forEach(a=>a.onclick=()=>{ const n=byId[a.dataset.id]; if(n){ e.remove(); focusCenter(n); CANLI_PARILTI.set(n.id,performance.now()+5000); } });
+  const t=e.querySelector("[data-tur]"); if(t) t.onclick=()=>{ e.remove(); soyTuru(yol); };
+  const sonBenim=[...e.querySelectorAll(".tKart.benim")].pop(); if(sonBenim) setTimeout(()=>sonBenim.scrollIntoView({inline:"center",behavior:"smooth"}),120);
+}
+let _tur=null;
+function soyTuru(yol){
+  turBitir();
+  if(!yol || !yol.length) return;
+  _tur={yol, i:0, oynuyor:true, z:null};
+  const k=document.createElement("div"); k.id="tunelTur"; document.body.appendChild(k);
+  const adim=()=>{
+    clearTimeout(_tur.z);
+    const a=_tur.yol[_tur.i], n=byId[a.id];
+    // altın yol kökten bu adıma kadar büyür
+    BLOOM.pathIds=new Set(_tur.yol.slice(0,_tur.i+1).map(x=>x.id));
+    BLOOM.pathEdges=new Set(); for(let j=0;j<_tur.i;j++) BLOOM.pathEdges.add(edgeKey(_tur.yol[j].id,_tur.yol[j+1].id));
+    if(n){ focusCenter(n); CANLI_PARILTI.set(n.id, performance.now()+5500); }
+    const son=_tur.i===_tur.yol.length-1;
+    k.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <div class="tYil">${a.tahmini?"~":""}${a.yil}<small>${a.nesil===0?"kök":a.nesil+". nesil"}${a.tahmini?" · tahmini":""}</small></div>
+        <span style="font:600 11px 'Google Sans Code',monospace;color:var(--muted)">${_tur.i+1} / ${_tur.yol.length}</span></div>
+      <div class="tCumle">${escapeHtml(a.cumle)}${a.anilar?` <a href="#" data-ani style="color:var(--accent-text)">📝 ${a.anilar} anı</a>`:""}</div>
+      ${a.donem?`<div class="tDonem"><b>${a.donem.bitis&&a.donem.bitis!==a.donem.yil?a.donem.yil+"–"+a.donem.bitis:a.donem.yil} · ${escapeHtml(a.donem.baslik)}</b> — ${escapeHtml(a.donem.metin)}</div>`:""}
+      ${son?`<div class="tDonem" style="margin-top:6px;background:transparent;border:1px dashed var(--accent)">🌱 ${_tur.yol.length} nesil, ${_tur.yol[_tur.yol.length-1].yil-_tur.yol[0].yil}+ yıl. Bu yolculuğa bir hikâye eklemek ister misin? Atanın kartından “anı” ya da “🎙 Hikâye anlat”.</div>`:""}
+      <div class="tKontrol">
+        <button class="tbtn" data-geri ${_tur.i?"":"disabled"} aria-label="Önceki">◀</button>
+        <button class="tbtn" data-oynat aria-label="${_tur.oynuyor?"Duraklat":"Oynat"}">${_tur.oynuyor?"❚❚":"▶"}</button>
+        <button class="tbtn" data-ileri ${son?"disabled":""} aria-label="Sonraki">▶▶</button>
+        <div class="tNokta">${_tur.yol.map((_,j)=>`<i class="${j<=_tur.i?"on":""}"></i>`).join("")}</div>
+        <button class="tbtn" data-kapat aria-label="Kapat">✕</button></div>`;
+    k.querySelector("[data-geri]").onclick=()=>{ _tur.i=Math.max(0,_tur.i-1); adim(); };
+    k.querySelector("[data-ileri]").onclick=()=>{ _tur.i=Math.min(_tur.yol.length-1,_tur.i+1); adim(); };
+    k.querySelector("[data-oynat]").onclick=()=>{ _tur.oynuyor=!_tur.oynuyor; if(_tur.oynuyor&&son) _tur.i=0; adim(); };
+    k.querySelector("[data-kapat]").onclick=turBitir;
+    const an=k.querySelector("[data-ani]"); if(an) an.onclick=(ev)=>{ ev.preventDefault(); _tur.oynuyor=false; if(n) openPanel(n); };
+    if(_tur.oynuyor && !son) _tur.z=setTimeout(()=>{ _tur.i++; adim(); }, 6500);
+    if(son) _tur.oynuyor=false;
+  };
+  adim();
+}
+function turBitir(){ if(_tur){ clearTimeout(_tur.z); _tur=null; yolTemizle(); } document.getElementById("tunelTur")?.remove(); }
+document.getElementById("tunelBtn").onclick=zamanTuneliAc;
+addEventListener("keydown",ev=>{ if(ev.key!=="Escape") return; document.getElementById("tunelEkran")?.remove(); turBitir(); });
+
 // ============================ KÖKEN / MİRAS (babanın 1956 çizimi) ============================
 (function bindKoken(){
   const btn=document.getElementById("kokenBtn");
@@ -6278,7 +6379,7 @@ applyEvren();
 (function dockEtiketleri(){
   const E={ fitBtn:"Sığdır", zinBtn:"Yakın", zoutBtn:"Uzak", physBtn:"Fizik", reparentBtn:"Bağ",
     rehberBtn:"Çınar", duzBtn:"Görünüm", kafesBtn:"Örgü", pathBtn:"Yol bul", focusBtn:"Odak",
-    genBtn:"Nesil", statsBtn:"Sayılar", kokenBtn:"Köken", lensBtn:"Katman", meydanBtn:"Meydan", kilavuzBtn:"Kılavuz", themeBtn:"Tema",
+    genBtn:"Nesil", statsBtn:"Sayılar", kokenBtn:"Köken", tunelBtn:"Tünel", lensBtn:"Katman", meydanBtn:"Meydan", kilavuzBtn:"Kılavuz", themeBtn:"Tema",
     chatBtn:"Sohbet", adminBtn:"Yönetici", approvalBtn:"Öneriler" };
   document.querySelectorAll(".dock button").forEach(b=>{
     const e=E[b.id] || (b.title||"").split(/[—(/]/)[0].trim().split(" ")[0];
@@ -6617,7 +6718,8 @@ function canliPilGuncelle(){
   if(!CLOUD.on){ b.style.display="none"; return; }
   const say=CANLI_DURUM.kisiler.length+CANLI_DURUM.misafir;
   b.style.display=""; b.classList.toggle("sessiz", !say);
-  document.getElementById("canliSay").textContent=say;
+  document.getElementById("canliSay").textContent=say||"Canlı";
+  b.querySelector(".lbl").style.display=say?"":"none";
   b.title=say?`Şu an ${say} kişi daha burada — son olaylar için dokun`:"Son olaylar";
 }
 function canliPanelCiz(){
