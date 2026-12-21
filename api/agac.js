@@ -11,6 +11,7 @@ import { kayitEkle, medyaEkle } from './_lib/kayit.js';
 import { yeniKardesIhlali, kardesIhlaliMetni } from './_lib/agac.js';
 import { damgala, celiskiBul, uyarilariYaz } from './_lib/denetim.js';
 import { DENETIM_UYARI } from './_lib/ayar.js';
+import { akisYaz, nabiz } from './_lib/canli.js';
 
 // Ağaca KÜÇÜK ve SINIRLI bir değişiklik işler (tam ağaç yazımı yalnız yöneticide).
 // Güncel sürüm okunur, `degistir(veri)` uygulanır, koşullu yazılır; arada başka kayıt
@@ -32,6 +33,7 @@ async function agacYamala(sql, kim, degistir, kimKisi = null) {
       await sql`insert into gunluk (veri, guncelleyen) values (${JSON.stringify(sonuc.veri)}::jsonb, ${kim})`;
       const celiskiler = celiskiBul(row.veri, sonuc.veri, kimO);
       try { await uyarilariYaz(sql, celiskiler, kimO); } catch (e) { /* hatırlatma yazılamasa da kayıt geçerli */ }
+      try { await akisYaz(sql, row.veri, sonuc.veri, kimO); } catch (e) { /* akış yazılamasa da kayıt geçerli */ }
       return { ...sonuc, guncelleme: kayit.guncelleme, uyarilar: celiskiler.map((c) => ({ mesaj: c.mesaj, ids: c.ids })) };
     }
   }
@@ -48,6 +50,13 @@ export default async function handler(req, res) {
 
   const sql = db();
   try {
+    // NABIZ: sürüm + şu an sitede olanlar + yeni olaylar (tam ağaç değil — her 6 sn çağrılır)
+    if (req.method === 'GET' && String((req.query && req.query.adim) || '') === 'nabiz') {
+      res.setHeader('Cache-Control', 'no-store');
+      const q = req.query || {};
+      const kisiVarMi = (id) => /^[a-z]\w{0,39}$/i.test(id);   // ağaç kimliği biçimi (p12…, n4)
+      return res.status(200).json({ ok: true, ...(await nabiz(sql, { cihaz: q.cihaz, kisi: q.kisi, son: q.son }, kisiVarMi)) });
+    }
     if (req.method === 'GET') {
       // ağacı oku
       const rows = await sql`select veri, guncelleme, guncelleyen from agac where id = 1`;
@@ -121,9 +130,10 @@ export default async function handler(req, res) {
       if (!['aile', 'admin'].includes(oturum.rol)) return res.status(403).json({ ok: false, hata: 'Kayıt yetkisi yok' });
       // KURAL: anne-babası aynı iki kişi aynı adı taşıyamaz (yalnız bu kayıtla YENİ oluşan ihlal engellenir)
       const kimO = { kisi: oturum.kisi || null, ad: kim || (oturum.rol === 'admin' ? 'Yönetici' : 'Aile üyesi') };
-      let celiskiler = [];
+      let celiskiler = [], oncekiVeri = null;
       {
         const [simdiki] = await sql`select veri from agac where id = 1`;
+        oncekiVeri = simdiki ? simdiki.veri : null;
         // ÖZ-DENETİM: kim ekledi / değiştirdi damgası + bu kaydın getirdiği çelişkiler
         veri = damgala(simdiki ? simdiki.veri : null, veri, kimO);
         celiskiler = celiskiBul(simdiki ? simdiki.veri : null, veri, kimO);
@@ -162,6 +172,7 @@ export default async function handler(req, res) {
       `;
       // Öz-denetim: ilgili öteki kişilere hatırlatma (+ push); kaydedene yanıtta uyarı
       try { await uyarilariYaz(sql, celiskiler, kimO); } catch (e) { /* hatırlatma yazılamasa da kayıt geçerli */ }
+      try { await akisYaz(sql, oncekiVeri, veri, kimO); } catch (e) { /* akış yazılamasa da kayıt geçerli */ }
       // güncelleme zamanı: kaydeden cihaz kendi kaydını "başkasından gelen yeni sürüm" sanmasın
       return res.status(200).json({ ok: true, guncelleme: kayit ? kayit.guncelleme : null, uyarilar: celiskiler.map((c) => ({ mesaj: c.mesaj, ids: c.ids })) });
     }

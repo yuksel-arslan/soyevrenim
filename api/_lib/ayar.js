@@ -180,5 +180,15 @@ export function kamuAyar() {
     TANISMA,
     KAYIT: { adMin: KAYIT.adMin, adMax: KAYIT.adMax, iliskiler: KAYIT.iliskiler, dogumMin: KAYIT.dogumMin },
     ASISTAN: { ad: ASISTAN.ad, mesajMaxKarakter: ASISTAN.mesajMaxKarakter, gecmisTur: ASISTAN.gecmisTur },
+    CANLI,
   };
 }
+
+// — Canlı ağaç (nabız, çevrimiçi, olay akışı) — docs/canli.md
+export const CANLI = {
+  nabizMs: 6000,          // istemci: sekme açıkken sürüm/olay kontrolü aralığı
+  nabizYavasMs: 20000,    // 2 dk değişiklik yoksa yavaşla
+  cevrimiciSn: 45,        // son nabzı bundan yeni olan "şu an burada" sayılır
+  akisMax: 20,            // tek yanıtta en çok olay
+  kayitBasinaOlay: 12,    // tek kayıttan akışa yazılan en çok olay (fazlası özetlenir)
+};

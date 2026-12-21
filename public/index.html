@@ -99,6 +99,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
   /* iOS lastik-bant (rubber-band) kaydırması dokunma olaylarını canvas'tan
      çalabiliyor; sayfa zaten kaydırılmıyor, davranışı tamamen kapatıyoruz. */
   overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+/* CANLI: "şu an burada" hapı + olay akışı paneli */
+@keyframes canliNabiz{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.canliPil{gap:6px;pointer-events:auto}
+.canliNokta{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:canliNabiz 2s infinite;flex:none}
+.canliPil.sessiz .canliNokta{background:var(--muted);animation:none}
+#canliPen{position:fixed;top:62px;right:16px;z-index:18;width:min(360px,92vw);max-height:70vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--line2);border-radius:14px;box-shadow:0 16px 50px var(--shadow);padding:14px}
+#canliPen h4{margin:4px 0 8px;font:600 11px "Google Sans Code",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.canliKisi{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px}
+.canliKisi i{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;flex:none}
+.canliOlay{display:flex;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;cursor:pointer}
+.canliOlay:first-of-type{border-top:0}
+.canliOlay small{color:var(--muted);display:block;font-size:11.5px}
+.canliOlay .ik{flex:none;width:26px;text-align:center;font-size:16px}
+@media (max-width:640px){ .canliPil .lbl{display:none} }
 /* Sesli komut: dinlerken mikrofon düğmesi nabız atar (görsel geri bildirim) */
 @keyframes micNabiz{0%{box-shadow:0 0 0 0 rgba(220,80,70,.55)}70%{box-shadow:0 0 0 9px rgba(220,80,70,0)}100%{box-shadow:0 0 0 0 rgba(220,80,70,0)}}
 #rehberMic.dinliyor{border-color:var(--danger);animation:micNabiz 1.3s infinite}
@@ -665,6 +680,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 <div class="topbar">
   <div class="brand"><svg class="logoIsaret" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"> <path d="M10.1 29.9 A23 23 0 0 1 53.9 29.9" stroke-width="1.8" opacity=".45"/> <path d="M32 44 C28.715 41.9 11.852 35.9 10.1 29.9"/><path d="M32 44 C29.975 30.4 19.58 24.4 18.5 18.4"/><path d="M32 44 C32.0 26.0 32.0 20.0 32.0 14.0"/><path d="M32 44 C34.025 30.4 44.42 24.4 45.5 18.4"/><path d="M32 44 C35.285 41.9 52.147999999999996 35.9 53.9 29.9"/> <path d="M32 44 V56"/> <path d="M32 56 C29 58 25 59 21 59 M32 56 C35 58 39 59 43 59"/> </g> <g fill="currentColor"><circle cx="10.1" cy="29.9" r="4.3"/><circle cx="18.5" cy="18.4" r="4.3"/><circle cx="32.0" cy="14.0" r="4.3"/><circle cx="45.5" cy="18.4" r="4.3"/><circle cx="53.9" cy="29.9" r="4.3"/><circle cx="32" cy="56.5" r="3.6"/></g></svg><span id="brandName">soyevrenim<span style="color:var(--muted);font-weight:500">.com</span></span><div class="sub" id="brandSub">Abdurrahman Oğulları · 1615'ten beri</div></div>
   <div class="spacer"></div>
+  <button class="tbtn canliPil" id="canliBtn" title="Canlı — şu an burada olanlar ve son olaylar" style="display:none"><span class="canliNokta"></span><span id="canliSay">0</span><span class="lbl"> burada</span></button>
   <div class="search"><input id="q" placeholder="kişi ara…" autocomplete="off"><div class="results" id="res"></div></div>
   <button class="tbtn" id="addBtn">＋<span class="lbl"> Kişi</span></button>
   <button class="tbtn primary" id="exportBtn">↧<span class="lbl"> Dışa aktar</span></button>
@@ -2154,6 +2170,7 @@ function radius(n){
 let hoverNode=null, selNode=null, highlightSet=new Set();
 // DİNAMİK MERKEZ: ağaca bakan kişi (kalıcı değil, oturuma özel)
 let viewerId=null;              // o an merkez olan kişinin id'si
+const CANLI_PARILTI=new Map();  // kişi id -> parıltının biteceği an (performance.now)
 let viewerSpine=new Set();      // viewer'dan köke inen soy hattı (id'ler)
 function setViewer(id){
   viewerId=id; viewerSpine.clear();
@@ -2525,6 +2542,13 @@ function draw(){
     // halo
     if(sel||hov||isViewer){ ctx.beginPath(); ctx.arc(p.x,p.y,r+6,0,6.283);
       ctx.fillStyle=isViewer?"rgba(245,209,90,.18)":"rgba(92,200,216,.16)"; ctx.fill(); }
+    // CANLI: az önce değişen kişi birkaç saniye parıldar (dalga halkası)
+    const parilti=CANLI_PARILTI.get(n.id);
+    if(parilti){ const kalan=parilti-performance.now();
+      if(kalan<=0) CANLI_PARILTI.delete(n.id);
+      else { const t=(performance.now()/900)%1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,r+4+t*16,0,6.283);
+        ctx.strokeStyle=getVar("--ok"); ctx.lineWidth=2.2; ctx.globalAlpha=(1-t)*Math.min(1,kalan/1500); ctx.stroke(); ctx.globalAlpha=1; } }
     // BLOOM: yol üzerindeki kişiye altın halka
     if(BLOOM.pathIds && BLOOM.pathIds.has(n.id)){
       ctx.beginPath(); ctx.arc(p.x,p.y,r+5,0,6.283);
@@ -6538,9 +6562,85 @@ async function bulutYokla(){
     }
   }catch(e){}
 }
-setInterval(bulutYokla, 30000);
+// ============================ CANLI AĞAÇ (nabız) ============================
+// Her birkaç saniyede bir HAFİF istek: sürüm + şu an burada olanlar + yeni olaylar (docs/canli.md).
+// Sürüm değiştiyse tam ağaç çekilir (bulutYokla). Eskiden yalnız 30 sn'de bir tam ağaç çekiliyordu.
+const CANLI_CIHAZ=(()=>{ try{ let c=localStorage.getItem("kok_cihaz");
+  if(!c){ c=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)).slice(0,36); localStorage.setItem("kok_cihaz",c); }
+  return c; }catch(e){ return "c"+Math.random().toString(36).slice(2,12); } })();
+const CANLI_DURUM={ son:0, ilk:true, kisiler:[], misafir:0, olaylar:[], sonDegisim:Date.now(), zamanlayici:null, hata:0 };
+const canliAyar=()=>(AYAR&&AYAR.CANLI)||{ nabizMs:6000, nabizYavasMs:20000 };
+const OLAY_IKON={ kisi:"🌱", foto:"📷", galeri:"🖼️", ani:"📝", bilgi:"✏️", evlilik:"⚭", bag:"🔗", ad:"✏️", vefat:"🕊️", silme:"✂️", ozet:"…" };
+function canliZaman(t){ const sn=Math.max(0,(Date.now()-new Date(t).getTime())/1000);
+  if(sn<60) return "az önce"; if(sn<3600) return Math.floor(sn/60)+" dk önce";
+  if(sn<86400) return Math.floor(sn/3600)+" sa önce"; return new Date(t).toLocaleDateString("tr-TR",{day:"numeric",month:"long"}); }
+async function canliNabiz(){
+  clearTimeout(CANLI_DURUM.zamanlayici);
+  const sonraki=()=>{ const a=canliAyar();
+    const yavas=Date.now()-CANLI_DURUM.sonDegisim>120000 || CANLI_DURUM.hata>2;
+    CANLI_DURUM.zamanlayici=setTimeout(canliNabiz, yavas?a.nabizYavasMs:a.nabizMs); };
+  if(!CLOUD.on || document.hidden){ sonraki(); return; }
+  try{
+    const q=new URLSearchParams({adim:"nabiz", cihaz:CANLI_CIHAZ, son:String(CANLI_DURUM.son)});
+    const ben=benId||viewerId; if(ben) q.set("kisi",ben);
+    const r=await fetch(CLOUD.url+(CLOUD.url.includes("?")?"&":"?")+q, {cache:"no-store"});
+    const j=await r.json(); if(!j.ok) throw new Error(j.hata||"nabız");
+    CANLI_DURUM.hata=0;
+    // 1) ağaç değiştiyse tam sürümü çek
+    if(j.guncelleme && CLOUD.lastServer && j.guncelleme!==CLOUD.lastServer){ CANLI_DURUM.sonDegisim=Date.now(); await bulutYokla(); }
+    // 2) çevrimiçi
+    CANLI_DURUM.kisiler=(j.cevrimici&&j.cevrimici.kisiler||[]).filter(i=>byId[i]);
+    CANLI_DURUM.misafir=(j.cevrimici&&j.cevrimici.misafir)||0;
+    // 3) yeni olaylar: ilk açılışta yalnız listeye, sonra başkasınınki ipucu + parıltı
+    const yeni=(j.akis||[]).filter(o=>o.id>CANLI_DURUM.son);
+    if(yeni.length){
+      CANLI_DURUM.son=yeni[yeni.length-1].id;
+      CANLI_DURUM.olaylar=[...yeni.slice().reverse(), ...CANLI_DURUM.olaylar].slice(0,40);
+      if(!CANLI_DURUM.ilk){
+        CANLI_DURUM.sonDegisim=Date.now();
+        const baskasi=yeni.filter(o=>!o.kim_kisi || o.kim_kisi!==benId);
+        baskasi.forEach(o=>(o.ids||[]).forEach(i=>CANLI_PARILTI.set(i, performance.now()+9000)));
+        const o=baskasi[baskasi.length-1];
+        if(o){ const hedef=(o.ids||[]).map(i=>byId[i]).find(Boolean);
+          showHint(`${OLAY_IKON[o.tur]||"🌿"} ${o.kim?o.kim+": ":""}${o.mesaj}${baskasi.length>1?` (+${baskasi.length-1})`:""}`,
+            hedef?()=>{ if(typeof focusCenter==="function") focusCenter(hedef); }:null); }
+      }
+    }
+    CANLI_DURUM.ilk=false;
+    canliPilGuncelle();
+    if(document.getElementById("canliPen")) canliPanelCiz();
+  }catch(e){ CANLI_DURUM.hata++; }
+  sonraki();
+}
+function canliPilGuncelle(){
+  const b=document.getElementById("canliBtn"); if(!b) return;
+  if(!CLOUD.on){ b.style.display="none"; return; }
+  const say=CANLI_DURUM.kisiler.length+CANLI_DURUM.misafir;
+  b.style.display=""; b.classList.toggle("sessiz", !say);
+  document.getElementById("canliSay").textContent=say;
+  b.title=say?`Şu an ${say} kişi daha burada — son olaylar için dokun`:"Son olaylar";
+}
+function canliPanelCiz(){
+  let pen=document.getElementById("canliPen");
+  if(!pen){ pen=document.createElement("div"); pen.id="canliPen"; document.body.appendChild(pen);
+    setTimeout(()=>addEventListener("pointerdown", function kapa(e){ if(!pen.contains(e.target) && e.target.id!=="canliBtn" && !e.target.closest("#canliBtn")){ pen.remove(); removeEventListener("pointerdown",kapa); } }),0); }
+  const kisiHtml=CANLI_DURUM.kisiler.map(i=>{ const n=byId[i], f=(PROFILES[i]||{}).photo;
+    return `<span class="canliKisi" data-id="${i}"><i style="background:${f?`center/cover url(${escapeHtml(f)})`:nodeColor(n)}"></i>${escapeHtml(dispName(n.name))}</span>`; }).join("")
+    + (CANLI_DURUM.misafir?`<span class="canliKisi" style="cursor:default"><i style="background:var(--line2)"></i>${CANLI_DURUM.misafir} misafir</span>`:"");
+  const olayHtml=CANLI_DURUM.olaylar.map(o=>`<div class="canliOlay" data-ids="${escapeHtml((o.ids||[]).join(","))}">
+      <span class="ik">${OLAY_IKON[o.tur]||"🌿"}</span><div>${escapeHtml(o.mesaj)}<small>${o.kim?escapeHtml(o.kim)+" · ":""}${canliZaman(o.olusma)}</small></div></div>`).join("");
+  pen.innerHTML=`<h4>Şu an burada</h4>${kisiHtml||`<div style="color:var(--text-soft);font-size:13px;margin-bottom:6px">Şu an senden başka kimse yok — ilk izi sen bırak 🌱</div>`}
+    <h4 style="margin-top:12px">Ağaçta son olanlar</h4>${olayHtml||`<div style="color:var(--text-soft);font-size:13px">Henüz olay yok. Bir fotoğraf ya da anı ekleyince burada herkes görür.</div>`}`;
+  pen.querySelectorAll(".canliKisi[data-id]").forEach(el=>el.onclick=()=>{ const n=byId[el.dataset.id]; if(n){ pen.remove(); focusCenter(n); } });
+  pen.querySelectorAll(".canliOlay").forEach(el=>el.onclick=()=>{ const n=el.dataset.ids.split(",").map(i=>byId[i]).find(Boolean);
+    if(n){ pen.remove(); CANLI_PARILTI.set(n.id, performance.now()+6000); focusCenter(n); } });
+}
+document.getElementById("canliBtn").onclick=()=>{ const p=document.getElementById("canliPen"); if(p) p.remove(); else canliPanelCiz(); };
+// Tam ağaç yoklaması yedek olarak kalır (nabız düşerse); asıl tetik nabız.
+setInterval(bulutYokla, 60000);
 // sekmeye geri dönülünce beklemeden bir kez tazele
-document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) bulutYokla(); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden){ bulutYokla(); canliNabiz(); } });
+setTimeout(canliNabiz, 1500);
 
 // açılışta bulutu dene (welcome ekranı kapanınca değil, hemen — sessiz)
 cloudLoad();
