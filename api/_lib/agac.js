@@ -753,6 +753,81 @@ export function iliskileriTamamla(veri0) {
     ozet: `${say('evlilik')} evlilik bağı, ${say('anne')} anne bağı, ${say('medeni')} medeni durum tamamlandı` };
 }
 
+// ---- KENDİNİ TAMAMLAYAN AĞAÇ: eksik bilgiler bakan kişiye göre küçük görevler ----
+// "Deden Kadir'in doğum yılını biliyor musun?" En yakın akrabadan başlar; her görev tek dokunuşla
+// cevaplanır. Dönüş: [{tur, id, soru, yakinlik, uzaklik}] (öncelik sırasıyla)
+
+// Bakanın gözünden yakınlık sözü (2. tekil iyelik): baban, ninen, amcan, kayınbaban…
+export function yakinlikSozu(g, ben, x) {
+  if (ben === x) return 'sen';
+  const P = (i) => [...(g.PARENTS.get(i) || [])], C = (i) => [...(g.CHILDREN.get(i) || [])], S = (i) => [...(g.SPOUSE.get(i) || [])];
+  const K = (i) => g.byId[i] && g.byId[i].sex === 'K';
+  const kardes = (i) => new Set(P(i).flatMap(C).filter((c) => c !== i));
+  if (P(ben).includes(x)) return K(x) ? 'annen' : 'baban';
+  if (C(ben).includes(x)) return K(x) ? 'kızın' : 'oğlun';
+  if (S(ben).includes(x)) return 'eşin';
+  if (kardes(ben).has(x)) return 'kardeşin';
+  for (const p of P(ben)) {
+    if (P(p).includes(x)) return K(x) ? 'ninen' : 'deden';
+    if (kardes(p).has(x)) return K(p) ? (K(x) ? 'teyzen' : 'dayın') : (K(x) ? 'halan' : 'amcan');
+    for (const pp of P(p)) if (P(pp).includes(x)) return K(x) ? 'büyük ninen' : 'büyük deden';
+  }
+  for (const c of C(ben)) if (C(c).includes(x)) return 'torunun';
+  for (const k of kardes(ben)) if (C(k).includes(x)) return 'yeğenin';
+  for (const e of S(ben)) if (P(e).includes(x)) return K(x) ? 'kayınvaliden' : 'kayınbaban';
+  for (const p of P(ben)) for (const k of kardes(p)) if (C(k).includes(x)) return 'kuzenin';
+  return '';
+}
+const iyelikIlgi = (soz, ad) => soz ? `${soz.charAt(0).toLocaleUpperCase('tr')}${soz.slice(1)} ${ilgiEki(ad)}` : ilgiEki(ad);
+const iyelik = (soz, ad) => soz ? `${soz.charAt(0).toLocaleUpperCase('tr')}${soz.slice(1)} ${ad}` : ad;
+
+export const TAMAMLA = { uzaklikMax: 3, hayattaNesilFarki: 3, aniUzaklikMax: 2 };
+
+export function tamamlamaGorevleri(veri, ben, atla = new Set(), max = 30) {
+  const g = grafKur(veri); if (!g.byId[ben]) return [];
+  const d = nesilHaritasi(g), benN = d.get(ben);
+  const uz = new Map([[ben, 0]]), q = [ben];
+  while (q.length) { const c = q.shift(); if (uz.get(c) >= TAMAMLA.uzaklikMax) continue;
+    for (const n of g.ADJ.get(c) || []) if (!uz.has(n)) { uz.set(n, uz.get(c) + 1); q.push(n); } }
+  const anneVar = new Set((veri.motherEdges || []).map((e) => e.to));
+  const babaOf = new Map((veri.edges || []).map((e) => [e.to, e.from]));
+  const SIRA = { hayatta: 0, anne: 1, dogum: 2, foto: 3, ani: 4 };
+  const out = [];
+  for (const [id, u] of uz) {
+    const n = g.byId[id]; if (!n || /^yeni kişi$/i.test(adiGoster(n.name))) continue;
+    // "Nevin Arslan (Kaya)" → ek için parantezsiz ad: "Nevin Arslan'ın"
+    const ad = adiGoster(n.name).replace(/\s*\([^)]*\)\s*$/, ''), soz = yakinlikSozu(g, ben, id), p = n.profile || {};
+    const sen = id === ben;
+    const ekle = (tur, soru) => { if (!atla.has(`${tur}:${id}`)) out.push({ tur, id, soru, yakinlik: soz, uzaklik: u }); };
+    const nesilFarki = benN != null && d.has(id) ? benN - d.get(id) : 0;
+    if (n.alive !== false && nesilFarki >= TAMAMLA.hayattaNesilFarki && !dogumYili(n))
+      ekle('hayatta', `${iyelik(soz, ad)} hâlâ hayatta mı? Ağaçta yaşıyor görünüyor.`);
+    const b = babaOf.get(id);
+    if (b && g.byId[b] && g.byId[b].sex !== 'K' && !anneVar.has(id))
+      ekle('anne', `${sen ? 'Annenin' : `${iyelikIlgi(soz, ad)} annesinin`} adı ağaçta yok. Kim olduğunu biliyor musun?`);
+    if (!dogumYili(n)) ekle('dogum', sen ? 'Kendi doğum yılını ekler misin? Zaman tüneli de seninle düzelir.' : `${iyelikIlgi(soz, ad)} doğum yılını biliyor musun?`);
+    if (!p.photo) ekle('foto', sen ? 'Bir profil fotoğrafın yok — ekler misin?' : `${iyelikIlgi(soz, ad)} bir fotoğrafı sende var mı?`);
+    if (n.alive === false && u <= TAMAMLA.aniUzaklikMax && !(p.memories || []).length)
+      ekle('ani', `${iyelik(soz, ad)} hakkında aklında kalan bir an var mı? Bir cümle bile yeter.`);
+  }
+  out.sort((a, b) => a.uzaklik - b.uzaklik || SIRA[a.tur] - SIRA[b.tur]);
+  return out.slice(0, max);
+}
+
+// Ağacın doluluk oranı (0–100): doğum yılı, fotoğraf ve (babası olanlarda) anne bağı
+export function agacDolulugu(veri) {
+  const N = (veri.nodes || []).filter((n) => !/^yeni kişi$/i.test(adiGoster(n.name)));
+  if (!N.length) return 0;
+  const anneVar = new Set((veri.motherEdges || []).map((e) => e.to));
+  const babali = new Set((veri.edges || []).map((e) => e.to));
+  let dolu = 0, toplam = 0;
+  for (const n of N) {
+    toplam += 2; dolu += (dogumYili(n) ? 1 : 0) + (n.profile && n.profile.photo ? 1 : 0);
+    if (babali.has(n.id)) { toplam++; if (anneVar.has(n.id)) dolu++; }
+  }
+  return Math.round((dolu / toplam) * 100);
+}
+
 // ---- CANLI AKIŞ: iki ağaç sürümü arasındaki değişikliğin insanca özeti ----
 // "Fatih Kaya'ya fotoğraf eklendi", "Yeni kişi: Ayşe (Mustafa'nın çocuğu)". Kayıt anında sunucu yazar,
 // herkesin ekranında akış olarak görünür. Dönüş: [{tur, mesaj, ids}] (en çok `max`; fazlası tek satırda özetlenir)

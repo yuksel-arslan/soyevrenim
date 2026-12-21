@@ -101,3 +101,36 @@ import { medeniOtomatik, kardesler, iliskileriTamamla } from '../api/_lib/agac.j
     assert.equal(r.veri.marriages.length, v.marriages.length);
   });
 }
+
+// ---- Kendini tamamlayan ağaç ----
+import { tamamlamaGorevleri, yakinlikSozu, agacDolulugu, grafKur } from '../api/_lib/agac.js';
+import { readFileSync as _oku } from 'node:fs';
+{
+  const yedek = JSON.parse(_oku(new URL('../yedek-cinsiyet-oncesi.json', import.meta.url), 'utf8'));
+  test('tamamlamaGorevleri: en yakından başlar, bakanın gözünden sorar, atlananı vermez', () => {
+    const l = tamamlamaGorevleri(yedek, 'p12222123');
+    assert.ok(l.length > 0);
+    for (let i = 1; i < l.length; i++) assert.ok(l[i].uzaklik >= l[i - 1].uzaklik);
+    assert.ok(l.some((g) => /^Baban /.test(g.soru)), l.slice(0, 3).map((g) => g.soru).join(' | '));
+    const ilk = l[0];
+    const l2 = tamamlamaGorevleri(yedek, 'p12222123', new Set([`${ilk.tur}:${ilk.id}`]));
+    assert.ok(!l2.some((g) => g.tur === ilk.tur && g.id === ilk.id));
+    assert.deepEqual(tamamlamaGorevleri(yedek, 'yok'), []);
+  });
+  test('yakinlikSozu: baban, deden, kardeşin', () => {
+    const g = grafKur(yedek);
+    const baba = [...g.PARENTS.get('p12222123')][0];
+    assert.equal(yakinlikSozu(g, 'p12222123', baba), 'baban');
+    const dede = [...(g.PARENTS.get(baba) || [])].find((x) => g.byId[x].sex !== 'K');
+    if (dede) assert.equal(yakinlikSozu(g, 'p12222123', dede), 'deden');
+    const kardes = [...g.CHILDREN.get(baba)].find((c) => c !== 'p12222123');
+    if (kardes) assert.equal(yakinlikSozu(g, 'p12222123', kardes), 'kardeşin');
+  });
+  test('agacDolulugu: 0–100, bilgi eklenince artar', () => {
+    const once = agacDolulugu(yedek);
+    const v = structuredClone(yedek);
+    v.nodes.slice(0, 60).forEach((n) => { n.profile = { info: { dogum: '1900' }, photo: 'x' }; });
+    assert.ok(agacDolulugu(v) > once);
+    assert.ok(once >= 0 && once <= 100);
+  });
+}
