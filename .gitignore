@@ -18,3 +18,7 @@ Thumbs.db
 
 # test ekran görüntüleri depoya girmesin
 gorsel/
+
+# Python önbelleği
+__pycache__/
+*.pyc
