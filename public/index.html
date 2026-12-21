@@ -99,6 +99,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
   /* iOS lastik-bant (rubber-band) kaydırması dokunma olaylarını canvas'tan
      çalabiliyor; sayfa zaten kaydırılmıyor, davranışı tamamen kapatıyoruz. */
   overscroll-behavior:none;-webkit-overflow-scrolling:auto}
+/* Kişi kartı sıcak girişi */
+.kisiGiris{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.kisiGiris .kgBag{font-size:14.5px;line-height:1.5;font-weight:500}
+.kisiGiris .kgOzet{font-size:13px;color:var(--text-soft);margin-top:4px}
+.kisiGiris .kgEylem{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.kisiGiris .kgEylem .tbtn{font-size:12.5px;padding:6px 10px}
+/* İRİ YAZI: büyüklerimiz için (ağaçtaki adlar YAZI_K ile ayrıca büyür) */
+:root[data-iri] .inspector,:root[data-iri] #gorevKart,:root[data-iri] #tunelTur,:root[data-iri] #canliPen,
+:root[data-iri] #tunelEkran,:root[data-iri] .rehber,:root[data-iri] #chatPanel,:root[data-iri] .tbtn,
+:root[data-iri] #hint,:root[data-iri] #toast,:root[data-iri] #activeCard{font-size:118%}
+:root[data-iri] .inspector .field input,:root[data-iri] .inspector .field select,:root[data-iri] .kidlist .k{font-size:17px !important}
+:root[data-iri] .inspector h2{font-size:23px}
+#yaziBtn.on{border-color:var(--accent-text);color:var(--accent-text)}
+@media (max-width:640px){ #yaziBtn{display:none} }
 /* CANLI: "şu an burada" hapı + olay akışı paneli */
 @keyframes canliNabiz{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .canliPil{gap:6px;pointer-events:auto}
@@ -113,7 +127,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
 .canliOlay:first-of-type{border-top:0}
 .canliOlay small{color:var(--muted);display:block;font-size:11.5px}
 .canliOlay .ik{flex:none;width:26px;text-align:center;font-size:16px}
-@media (max-width:640px){ .canliPil .lbl{display:none} }
+@media (max-width:640px){ .canliPil .lbl{display:none}
+  /* alt kartlar dock çubuğunun ÜSTÜNDE dursun */
+  :root #tunelTur,:root #gorevKart,:root #ilkAdim{bottom:calc(env(safe-area-inset-bottom,0px) + 84px);max-height:62vh;overflow:auto} }
 /* ZAMAN TÜNELİ: nesil şeridi + anlatımlı yolculuk */
 #tunelEkran{position:fixed;inset:0;z-index:60;background:var(--overlay);display:flex;flex-direction:column;padding:22px 0 18px;overflow:hidden}
 #tunelEkran .tUst{padding:0 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -137,7 +153,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);
 #gorevKart .gCevap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #gorevKart input{font-size:16px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--text);width:120px}
 #gorevKart .gYuz{width:44px;height:44px;border-radius:50%;flex:none;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font-size:18px}
-#tunelTur,#gorevKart{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:min(560px,94vw);background:var(--panel);
+@keyframes parla{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.parla{animation:parla 1.4s infinite;border-color:var(--accent) !important;position:relative;z-index:31}
+#ilkAdim .iaNo{font:600 11px "Google Sans Code",monospace;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+#ilkAdim h3{margin:6px 0 4px;font-size:19px;letter-spacing:-.3px}
+#ilkAdim p{margin:0;font-size:14.5px;line-height:1.55;color:var(--text-soft)}
+#tunelTur,#gorevKart,#ilkAdim{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;width:min(560px,94vw);background:var(--panel);
   border:1px solid var(--line2);border-radius:18px;box-shadow:0 18px 60px var(--shadow);padding:16px 18px 12px;animation:turGir .4s ease}
 @keyframes turGir{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
 #tunelTur .tYil{font:600 28px "Google Sans Code",monospace;letter-spacing:-1px}
@@ -714,6 +735,7 @@ body:has(.inspector.show) #activeCard{display:none !important}
 <div class="topbar">
   <div class="brand"><svg class="logoIsaret" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"> <path d="M10.1 29.9 A23 23 0 0 1 53.9 29.9" stroke-width="1.8" opacity=".45"/> <path d="M32 44 C28.715 41.9 11.852 35.9 10.1 29.9"/><path d="M32 44 C29.975 30.4 19.58 24.4 18.5 18.4"/><path d="M32 44 C32.0 26.0 32.0 20.0 32.0 14.0"/><path d="M32 44 C34.025 30.4 44.42 24.4 45.5 18.4"/><path d="M32 44 C35.285 41.9 52.147999999999996 35.9 53.9 29.9"/> <path d="M32 44 V56"/> <path d="M32 56 C29 58 25 59 21 59 M32 56 C35 58 39 59 43 59"/> </g> <g fill="currentColor"><circle cx="10.1" cy="29.9" r="4.3"/><circle cx="18.5" cy="18.4" r="4.3"/><circle cx="32.0" cy="14.0" r="4.3"/><circle cx="45.5" cy="18.4" r="4.3"/><circle cx="53.9" cy="29.9" r="4.3"/><circle cx="32" cy="56.5" r="3.6"/></g></svg><span id="brandName">soyevrenim<span style="color:var(--muted);font-weight:500">.com</span></span><div class="sub" id="brandSub">Abdurrahman Oğulları · 1615'ten beri</div></div>
   <div class="spacer"></div>
+  <button class="tbtn" id="yaziBtn" title="İri yazı — büyüklerimiz için daha okunaklı" aria-pressed="false" style="pointer-events:auto;font-weight:700;letter-spacing:-.5px">A<span style="font-size:.78em">A</span></button>
   <button class="tbtn canliPil" id="canliBtn" title="Canlı — şu an burada olanlar ve son olaylar" style="display:none"><span class="canliNokta"></span><span id="canliSay">0</span><span class="lbl"> burada</span></button>
   <div class="search"><input id="q" placeholder="kişi ara…" autocomplete="off"><div class="results" id="res"></div></div>
   <button class="tbtn" id="addBtn">＋<span class="lbl"> Kişi</span></button>
@@ -2206,7 +2228,12 @@ function radius(n){
 let hoverNode=null, selNode=null, highlightSet=new Set();
 // DİNAMİK MERKEZ: ağaca bakan kişi (kalıcı değil, oturuma özel)
 let viewerId=null;              // o an merkez olan kişinin id'si
-const CANLI_PARILTI=new Map();  // kişi id -> parıltının biteceği an (performance.now)
+const CANLI_PARILTI=new Map();
+// İRİ YAZI (büyükler için): arayüz yazıları büyür, ağaçtaki adlar da (canvas çarpanı)
+let YAZI_K=1;
+function yaziUygula(iri){ YAZI_K=iri?1.25:1; document.documentElement.toggleAttribute("data-iri", !!iri);
+  try{ localStorage.setItem("kok_iri_yazi", iri?"1":"0"); }catch(e){}
+  const b=document.getElementById("yaziBtn"); if(b){ b.classList.toggle("on", !!iri); b.setAttribute("aria-pressed", iri?"true":"false"); } }  // kişi id -> parıltının biteceği an (performance.now)
 let viewerSpine=new Set();      // viewer'dan köke inen soy hattı (id'ler)
 function setViewer(id){
   viewerId=id; viewerSpine.clear();
@@ -2470,7 +2497,7 @@ function draw(){
       }
       ctx.strokeStyle=getVar("--line2"); ctx.globalAlpha=telAlpha; ctx.lineWidth=1+zoomOut*0.6; ctx.stroke();
       ctx.globalAlpha=1;
-      ctx.font=`600 10.5px 'Google Sans Code', monospace`;
+      ctx.font=`600 ${(10.5*YAZI_K).toFixed(1)}px 'Google Sans Code', monospace`;
       const yazi=`${d}. nesil`, etW=ctx.measureText(yazi).width+12;
       // Halkanın solunda yer yoksa (dar ekran) etiket düğümlerin üstüne binmesin: atla
       if(scale>0.18 && sol && sol.x-etW-6>=4 && !etiketY.some(y=>Math.abs(y-sol.y)<NESIL_ETIKET_ARA)){
@@ -2715,7 +2742,7 @@ function draw(){
     // ismi küçük, düğümün hemen üstünde (koniyi kapatmaz)
     if(g>0.4){
       ctx.globalAlpha=g;
-      ctx.font="700 13px Google Sans Flex, system-ui, sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font=`700 ${Math.round(13*YAZI_K)}px Google Sans Flex, system-ui, sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle";
       const nm=dispName(n.name); const nmw=ctx.measureText(nm).width;
       const nmy=p.y-r-14;
       ctx.fillStyle=getVar("--bg"); ctx.globalAlpha=g*0.75;
@@ -2789,7 +2816,7 @@ function isimleriYerlestir(adaylar){
   if(activeNode && (activeNode._grow||0)>0.3 && nodeVisible(activeNode)){
     const ap=project(activeNode.x,activeNode.y,nodeHeight(activeNode));
     const ar=radius(activeNode)*zoomK()*ap.k;
-    ctx.font="700 13px Google Sans Flex, system-ui, sans-serif";
+    ctx.font=`700 ${Math.round(13*YAZI_K)}px Google Sans Flex, system-ui, sans-serif`;
     const aw=ctx.measureText(dispName(activeNode.name)).width+14;
     yerlesen.push({x:ap.x-ar-6, y:ap.y-ar-6, w:2*ar+12, h:2*ar+12, dugum:true});
     yerlesen.push({x:ap.x-aw/2, y:ap.y-ar-24, w:aw, h:20, dugum:true});
@@ -2800,7 +2827,7 @@ function isimleriYerlestir(adaylar){
     const {n,p,r,depthK,depthAlpha,oncelik,isViewer,sel,hov,hl,onSpine,isFounder}=c;
     const t=dispName(n.name);
     const temelFs = isViewer?14.5 : isFounder?14 : onSpine?13 : oncelik===2?12.5 : 11.5;
-    const fs = Math.max(10, Math.min(19, Math.round(temelFs*Math.max(0.85,depthK))));
+    const fs = Math.round(Math.max(10, Math.min(19, Math.round(temelFs*Math.max(0.85,depthK))))*YAZI_K);
     const kalin = isViewer||onSpine||isFounder||sel||hov ? 700 : 500;
     ctx.font=`${kalin} ${fs}px Google Sans Flex, system-ui, sans-serif`;
     const tw=ctx.measureText(t).width, padX=fs*0.5, h=fs*1.45, w=tw+padX*2, ara=r+5;
@@ -3332,6 +3359,28 @@ function openInspector(n){
   iMeta.textContent=`${gen}. nesil · ${byId[n.id]?n.id:""}${damga(n.ekleyen,"ekleyen")}${n.duzenleyen&&(!n.ekleyen||n.duzenleyen.kisi!==n.ekleyen.kisi||n.duzenleyen.zaman!==n.ekleyen.zaman)?damga(n.duzenleyen,"son değiştiren"):""}`;
 
   iBody.innerHTML="";
+  // SICAK GİRİŞ: bu kişi bana neyin olur + kısa hikâye + hızlı eylemler (docs/kolay.md)
+  { const ben=benId&&byId[benId]?benId:null;
+    const giris=document.createElement("div"); giris.className="kisiGiris";
+    const an = ben && ben!==n.id && typeof akrabalikAnlatisi==="function" ? akrabalikAnlatisi(ben, n.id) : null;
+    const yasam = (()=>{ const y=window.AgacLib&&AgacLib.dogumYili?AgacLib.dogumYili({profile:getProfile(n.id)}):null;
+      return y ? (n.alive===false?`${y} doğumlu · rahmetli`:`${y} doğumlu · ${new Date().getFullYear()-y} yaşında`) : (n.alive===false?"Rahmetli":""); })();
+    const cumle=esCocukCumlesi(n), ani=(getProfile(n.id).memories||[]).length;
+    // ikinci tekil ("Kadir, senin deden.") — bilinmeyen yakınlıkta aile büyüğü anlatımı
+    const soz = ben && ben!==n.id && window.AgacLib && AgacLib.yakinlikSozu ? AgacLib.yakinlikSozu(AgacLib.grafKur(currentGraphJSON()), ben, n.id) : "";
+    const bag = soz ? `${dispName(n.name)}, senin ${soz}.` : (an&&an.ozet) || "";
+    giris.innerHTML=`${ben===n.id?`<div class="kgBag">Bu sensin 🌿</div>`:bag?`<div class="kgBag">${escapeHtml(bag)}</div>`:""}
+      ${yasam||cumle?`<div class="kgOzet">${escapeHtml([yasam,cumle].filter(Boolean).join(" · "))}</div>`:""}
+      <div class="kgEylem">
+        <button class="tbtn" data-yolculuk>⏳ ${ben===n.id?"Yolculuğum":"Köküne yolculuk"}</button>
+        <button class="tbtn" data-ani>📝 ${ani?ani+" anı":"Anı ekle"}</button>
+        ${ben&&ben!==n.id?`<button class="tbtn" data-yol>🔗 Bağımız</button>`:""}
+      </div>`;
+    iBody.appendChild(giris);
+    giris.querySelector("[data-yolculuk]").onclick=()=>{ if(!window.SoyTarihi) return; closeInspector(); soyTuru(SoyTarihi.soyYolculugu(currentGraphJSON(), n.id)); };
+    giris.querySelector("[data-ani]").onclick=()=>{ const h=[...iBody.querySelectorAll(".section-title")].find(x=>/Anılar/i.test(x.textContent)); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); };
+    const yb=giris.querySelector("[data-yol]"); if(yb) yb.onclick=()=>{ closeInspector(); yolBul(ben, n.id); };
+  }
   // düzenlenebilir alanlar
   const f=document.createElement("div");
   f.innerHTML=`
@@ -4689,6 +4738,37 @@ function gorevKartiAc(){
 }
 document.getElementById("tamamlaBtn").onclick=()=>{ const k=document.getElementById("gorevKart"); if(k) k.remove(); else gorevKartiAc(); };
 setInterval(tamamlaRozetGuncelle, 15000); setTimeout(tamamlaRozetGuncelle, 3000);
+
+// ============================ İLK ADIMLAR (3 adım, bir kez) ============================
+// Kişi kendini seçince: 1) sen buradasın 2) dokun / uzun bas 3) tünel ve tamamla. İlgili düğme parlar.
+const ILK_ADIM_KEY="kok_ilk_adim";
+function ilkAdimlar(zorla){
+  try{ if(!zorla && localStorage.getItem(ILK_ADIM_KEY)==="1") return; localStorage.setItem(ILK_ADIM_KEY,"1"); }catch(e){}
+  const ben=byId[benId]; if(!ben) return;
+  const baba=ben._parent||byId[ben.mother];
+  const ADIM=[
+    { b:`Hoş geldin, ${dispName(ben.name)} 🌿`, m:`Altın renkli nokta sensin. Kökten sana uzanan turuncu çizgi senin soy hattın: ${typeof chainOf==="function"?chainOf(ben).length:""} nesil, 1615’ten bugüne.`,
+      git:()=>{ focusCenter(ben); CANLI_PARILTI.set(ben.id,performance.now()+6000); }, parla:null },
+    { b:"Dokun, tanış", m:`Bir kişiye <b>dokununca</b> kısa kartı çıkar; <b>uzun basınca</b> (ya da çift tık) tüm hikâyesi: bu kişi senin neyin olur, fotoğrafları, anıları.${baba?` Dene: ${escapeHtml(dispName(baba.name))}.`:""}`,
+      git:()=>{ if(baba){ focusCenter(baba); CANLI_PARILTI.set(baba.id,performance.now()+6000); } }, parla:null },
+    { b:"Geçmişe yolculuk, ağaca katkı", m:"<b>⏳ Tünel</b>: Molla Memiş’ten sana nesil nesil, dönemin olaylarıyla. <b>🌱 Tamamla</b>: sana göre küçük sorular; bildiğini tek dokunuşla ekle. <b>● Canlı</b>: kim burada, ağaçta ne oldu.",
+      git:()=>focusCenter(ben), parla:["tunelBtn","tamamlaBtn","canliBtn"] },
+  ];
+  let i=0;
+  document.getElementById("ilkAdim")?.remove();
+  const k=document.createElement("div"); k.id="ilkAdim"; document.body.appendChild(k);
+  const temizle=()=>document.querySelectorAll(".parla").forEach(x=>x.classList.remove("parla"));
+  const kapat=()=>{ temizle(); k.remove(); };
+  const ciz=()=>{ temizle(); const a=ADIM[i]; a.git(); (a.parla||[]).forEach(id=>document.getElementById(id)?.classList.add("parla"));
+    k.innerHTML=`<div class="iaNo">${i+1} / ${ADIM.length}</div><h3>${escapeHtml(a.b)}</h3><p>${a.m}</p>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px">
+        <button class="tbtn" data-gec>Geç</button>
+        <button class="tbtn" data-ileri style="background:var(--accent);color:var(--on-accent);border-color:var(--accent-text);font-weight:600">${i<ADIM.length-1?"Devam →":"Başlayalım 🌱"}</button></div>`;
+    k.querySelector("[data-gec]").onclick=kapat;
+    k.querySelector("[data-ileri]").onclick=()=>{ if(i<ADIM.length-1){ i++; ciz(); } else kapat(); };
+  };
+  ciz();
+}
 
 // ============================ KÖKEN / MİRAS (babanın 1956 çizimi) ============================
 (function bindKoken(){
@@ -6320,7 +6400,7 @@ function startAs(id){
   welcome.style.transition="opacity .5s"; welcome.style.opacity="0";
   setTimeout(()=>welcome.remove(),500);
   fit();
-  if(id){ selectNode(byId[id]); }
+  if(id){ selectNode(byId[id]); setTimeout(()=>ilkAdimlar(false), 1400); }
   // İpucu yetkiye göre DÜRÜST olmalı: ikisi de "düzenle" diyordu, ama isim
   // seçmek şifre istemiyor ve şifresiz kullanıcı hiçbir şey kaydedemiyor.
   // Yanlış vaat vermek yerine ne yapabileceğini söylüyoruz.
@@ -6825,6 +6905,8 @@ function canliPanelCiz(){
   pen.querySelectorAll(".canliOlay").forEach(el=>el.onclick=()=>{ const n=el.dataset.ids.split(",").map(i=>byId[i]).find(Boolean);
     if(n){ pen.remove(); CANLI_PARILTI.set(n.id, performance.now()+6000); focusCenter(n); } });
 }
+try{ yaziUygula(localStorage.getItem("kok_iri_yazi")==="1"); }catch(e){}
+document.getElementById("yaziBtn").onclick=()=>{ yaziUygula(YAZI_K===1); toast(YAZI_K>1?"İri yazı açık":"Normal yazı"); };
 document.getElementById("canliBtn").onclick=()=>{ const p=document.getElementById("canliPen"); if(p) p.remove(); else canliPanelCiz(); };
 // Tam ağaç yoklaması yedek olarak kalır (nabız düşerse); asıl tetik nabız.
 setInterval(bulutYokla, 60000);
@@ -6887,6 +6969,7 @@ function hesapMenusu(hedef){
     ${sessionToken||isAdmin?`<button data-meydan>🏡 Aile Meydanı</button>`:""}
     ${sessionToken||isAdmin?`<button data-tanis>🤝 Tanışmalarım</button>`:""}
     <button data-kilavuz>📖 Kullanma kılavuzu</button>
+    <button data-ilkadim>🌿 Tanıtımı yeniden göster</button>
     <button data-degistir>🔄 Ben değilim — kişiyi değiştir</button>
     <button data-cikis style="color:var(--danger)">⎋ Çıkış yap</button>`;
   document.body.appendChild(m);
@@ -6905,6 +6988,7 @@ function hesapMenusu(hedef){
   const md=m.querySelector("[data-meydan]"); if(md) md.onclick=()=>{ kapat(); meydanAc(); };
   const tn=m.querySelector("[data-tanis]"); if(tn) tn.onclick=()=>{ kapat(); tanismalarimAc(); };
   m.querySelector("[data-kilavuz]").onclick=()=>{ kapat(); window.open("/kilavuz.html","_blank","noopener"); };
+  m.querySelector("[data-ilkadim]").onclick=()=>{ kapat(); if(benId) ilkAdimlar(true); else toast("Önce kendini seç: “Bu evrene kim bakıyor?”"); };
   const ck=m.querySelector("[data-cift]"); if(ck) ck.onclick=()=>{ kapat(); ciftKayitlariAc(); };
   const dn=m.querySelector("[data-denetim]"); if(dn) dn.onclick=()=>{ kapat(); veriDenetimiAc(); };
   const y=m.querySelector("[data-yonetici]");

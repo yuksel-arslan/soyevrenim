@@ -22,6 +22,7 @@ kendini denetler, çelişkide ilgilileri uyarır.
 - **Canlı ağaç** — değişiklik birkaç saniyede herkeste; “● N burada” ve ağaçta son olanlar akışı · [docs/canli.md](docs/canli.md)
 - **Zaman tüneli** — 1615’ten bugüne nesil nesil, dönemin olaylarıyla; kendi soy yolculuğunu anlatımlı izle · [docs/zaman-tuneli.md](docs/zaman-tuneli.md)
 - **Kendini tamamlayan ağaç** — eksik bilgiler sana göre küçük sorular (“Deden Kadir’in doğum yılını biliyor musun?”), ağaç doluluk yüzdesi · [docs/tamamla.md](docs/tamamla.md)
+- **Kolay ve sıcak kullanım** — iri yazı (AA), kişi kartında “Kadir, senin deden.” girişi, 3 adımlı ilk tanıtım · [docs/kolay.md](docs/kolay.md)
 - **Ailemizin bu ayı** — kota, katkılar, hikâye şeridi · [docs/kullanim.md](docs/kullanim.md)
 
 ## Teknoloji
